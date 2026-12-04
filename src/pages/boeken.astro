@@ -1,0 +1,351 @@
+---
+import Base from '../layouts/PlainBase.astro';
+import MainLayout from '../layouts/MainLayout.astro';
+import SiterealImage from '../components/sitereal/Image.astro';
+import '../styles/generated/framework.css';
+import '../styles/generated/global.css';
+import '../styles/generated/templates/tpl-mwtp7yvl-1.css';
+import '../styles/generated/pages/boeken.css';
+import '../styles/generated/popups/film-modal.css';
+import '../styles/generated/popups/pop-mwumc74j-1.css';
+import '../styles/generated/snippets/snip-pagina-overgang-kijkgat.css';
+import '../styles/generated/lang-switch.css';
+import FilmModalPopup from '../components/popups/FilmModalPopup.astro';
+import LanguageSuggestionPopup from '../components/popups/LanguageSuggestionPopup.astro';
+import DonkerVanafHetEersteBeeldSnippet from '../components/snippets/DonkerVanafHetEersteBeeldSnippet.astro';
+import { emdashVoorstellingen } from "../data/sources/emdash-voorstellingen.js";
+import verhuur3EntriesData from "../data/verhuur.json";
+import verhuur4EntriesData from "../data/verhuur.json";
+import verhuur5EntriesData from "../data/verhuur.json";
+import verhuur6EntriesData from "../data/verhuur.json";
+import verhuur7EntriesData from "../data/verhuur.json";
+import { speellijstOverzicht } from "../data/sources/speellijst-overzicht.js";
+let emdashvoorstellingenEntries: Record<string, any>[] = [...(await emdashVoorstellingen())];
+emdashvoorstellingenEntries = emdashvoorstellingenEntries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.slug ?? e.slug)) === "ensemble");
+let emdashvoorstellingen2Entries: Record<string, any>[] = [...(await emdashVoorstellingen())];
+emdashvoorstellingen2Entries = emdashvoorstellingen2Entries.slice().sort((a, b) => -1 * ((x, y) => typeof x === 'number' && typeof y === 'number' ? x - y : ((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(x).localeCompare(((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(y)))((a.data?.jaar_van_productie ?? a.jaar_van_productie), (b.data?.jaar_van_productie ?? b.jaar_van_productie)));
+let verhuur3Entries: Record<string, any>[] = verhuur3EntriesData;
+verhuur3Entries = verhuur3Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.categorie ?? e.categorie)) === "entrees");
+verhuur3Entries = verhuur3Entries.sort((a, b) => 1 * ((x, y) => typeof x === 'number' && typeof y === 'number' ? x - y : ((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(x).localeCompare(((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(y)))((a.data?.volgorde ?? a.volgorde), (b.data?.volgorde ?? b.volgorde)));
+let verhuur4Entries: Record<string, any>[] = verhuur4EntriesData;
+verhuur4Entries = verhuur4Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.categorie ?? e.categorie)) === "decors");
+verhuur4Entries = verhuur4Entries.sort((a, b) => 1 * ((x, y) => typeof x === 'number' && typeof y === 'number' ? x - y : ((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(x).localeCompare(((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(y)))((a.data?.volgorde ?? a.volgorde), (b.data?.volgorde ?? b.volgorde)));
+let verhuur5Entries: Record<string, any>[] = verhuur5EntriesData;
+verhuur5Entries = verhuur5Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.categorie ?? e.categorie)) === "woonwagens");
+verhuur5Entries = verhuur5Entries.sort((a, b) => 1 * ((x, y) => typeof x === 'number' && typeof y === 'number' ? x - y : ((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(x).localeCompare(((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(y)))((a.data?.volgorde ?? a.volgorde), (b.data?.volgorde ?? b.volgorde)));
+let verhuur6Entries: Record<string, any>[] = verhuur6EntriesData;
+verhuur6Entries = verhuur6Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.categorie ?? e.categorie)) === "overig");
+verhuur6Entries = verhuur6Entries.sort((a, b) => 1 * ((x, y) => typeof x === 'number' && typeof y === 'number' ? x - y : ((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(x).localeCompare(((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(y)))((a.data?.volgorde ?? a.volgorde), (b.data?.volgorde ?? b.volgorde)));
+let verhuur7Entries: Record<string, any>[] = verhuur7EntriesData;
+verhuur7Entries = verhuur7Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.categorie ?? e.categorie)) === "tenten");
+verhuur7Entries = verhuur7Entries.sort((a, b) => 1 * ((x, y) => typeof x === 'number' && typeof y === 'number' ? x - y : ((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(x).localeCompare(((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(y)))((a.data?.volgorde ?? a.volgorde), (b.data?.volgorde ?? b.volgorde)));
+let speellijstoverzicht8Entries: Record<string, any>[] = [...(await speellijstOverzicht())];
+speellijstoverzicht8Entries = speellijstoverzicht8Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.groep ?? e.groep)) === "terug");
+---
+<Base title="Boeken" description="Stel je eigen Circusdrome-programma samen: kies acts en decoraties uit onze verhuur en vraag een voorstel aan. We antwoorden zo snel mogelijk." image="https://nieuw.circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://nieuw.circusdrome.nl/boeken" lang="nl">
+  <Fragment slot="head">
+    <link rel="icon" href="/favicon.svg?v=cc4296c154" type="image/svg+xml" />
+    <meta name="theme-color" content="#b42428" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta name="author" content="Circusdrome" />
+    <link rel="privacy-policy" href="/privacy" />
+    <link rel="alternate" hreflang="nl" href="https://nieuw.circusdrome.nl/boeken" />
+    <link rel="alternate" hreflang="en" href="https://nieuw.circusdrome.nl/en/boeken" />
+    <link rel="alternate" hreflang="de" href="https://nieuw.circusdrome.nl/de/boeken" />
+    <link rel="alternate" hreflang="fr" href="https://nieuw.circusdrome.nl/fr/boeken" />
+    <link rel="alternate" hreflang="es" href="https://nieuw.circusdrome.nl/es/boeken" />
+    <link rel="alternate" hreflang="x-default" href="https://nieuw.circusdrome.nl/boeken" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <DonkerVanafHetEersteBeeldSnippet />
+  </Fragment>
+  <MainLayout>
+    <section class="boeken-kop" builder-data-element="section">
+      <div class="boeken-kop__container" builder-data-element="div">
+        <p class="boeken-kop__label eyebrow" builder-data-element="text">Boeken</p>
+        <h1 class="boeken-kop__titel display-title display-title--affiche" builder-data-element="heading">Stel je aanvraag samen</h1>
+        <p class="boeken-kop__lead" builder-data-element="text">Kies je acts en decoraties en vertel waar en wanneer. Douwe stuurt je zo snel mogelijk een voorstel met prijs.</p>
+      </div>
+    </section>
+    <section class="boeken" builder-data-element="section">
+      <div class="boeken__container" builder-data-element="div">
+        <form class="boeken-form" builder-data-element="form" method="post" data-form="form-boeken" action="/api/forms/form-boeken" data-form-sent="Dank je wel! Douwe heeft je programma ontvangen en stuurt je zo snel mogelijk een voorstel." data-form-failed="Er ging iets mis bij het versturen. Probeer het opnieuw, of mail ons op info@circusdrome.nl.">
+          <div class="boeken-form__stappen" builder-data-element="form-steps" data-form-part="steps">
+            <ol class="boeken-form__wijzer" builder-data-element="form-step-indicator" data-form-part="indicator">
+              <li builder-data-element="text">Acts</li>
+              <li builder-data-element="text">Decoraties</li>
+              <li builder-data-element="text">Je evenement</li>
+              <li builder-data-element="text">Je gegevens</li>
+              <li builder-data-element="text">Overzicht</li>
+            </ol>
+            <fieldset class="boeken-stap" builder-data-element="form-step" data-form-part="step">
+              <legend class="boeken-stap__kop">Kies je acts</legend>
+              <p class="boeken-stap__uitleg" builder-data-element="text">Optioneel. Elke act speelt in zijn eigen wagen of tent, en Ensemble brengt er vijf tegelijk.</p>
+              <div class="boeken-acts" builder-data-element="div">
+                {emdashvoorstellingenEntries.map((v) => (
+                  <div class="boeken-act boeken-act--alles" builder-data-element="div">
+                    <label class="boeken-act__keuze" builder-data-element="form-check" data-kijkers={v.capaciteit} data-acts="5">
+                      <input class="boeken-act__vink accessibly-hidden" builder-data-element="form-check-input" type="checkbox" name="voorstellingen" value={v.title} data-slug={v.slug} />
+                      <SiterealImage src={v.image} sizing={{ width: 640 }} resolution={v?.image_resolution} remoteSrcset={v?.image_srcset || undefined} remoteWidth={v?.image_width || undefined} remoteHeight={v?.image_height || undefined} class="boeken-act__foto" builder-data-element="image" sizes="(min-width: 56rem) 20rem, 100vw" loading="lazy" alt={v?.image_alt ?? ''} style={v?.image_focus ? `object-position: ${v?.image_focus}` : undefined} />
+                      <span class="boeken-act__wat" builder-data-element="span">Alles tegelijk</span>
+                      <span class="boeken-act__naam" builder-data-element="span">{v.title}</span>
+                      <span class="boeken-act__maat" builder-data-element="span">Vijf voorstellingen tegelijk op je terrein: een heus minifestival.</span>
+                    </label>
+                    {(v.technische_fiche) && (
+                      <a class="boeken-act__fiche" builder-data-element="link" href={v.technische_fiche} target="_blank" rel="noopener">Dossier (pdf)</a>
+                    )}
+                  </div>
+                ))}
+                {emdashvoorstellingen2Entries.map((v) => (
+                  <div class="boeken-act-plek" builder-data-element="div">
+                    {(v.slug !== 'ensemble') && (
+                      <div class="boeken-act" builder-data-element="div">
+                        <label class="boeken-act__keuze" builder-data-element="form-check" data-kijkers={v.capaciteit}>
+                          <input class="boeken-act__vink accessibly-hidden" builder-data-element="form-check-input" type="checkbox" name="voorstellingen" value={v.title} data-slug={v.slug} />
+                          <SiterealImage src={v.image} sizing={{ width: 480 }} resolution={v?.image_resolution} remoteSrcset={v?.image_srcset || undefined} remoteWidth={v?.image_width || undefined} remoteHeight={v?.image_height || undefined} class="boeken-act__foto" builder-data-element="image" sizes="(min-width: 56rem) 14rem, 50vw" loading="lazy" alt={v?.image_alt ?? ''} style={v?.image_focus ? `object-position: ${v?.image_focus}` : undefined} />
+                          <span class="boeken-act__wat" builder-data-element="span">{v.pitch}</span>
+                          <span class="boeken-act__naam" builder-data-element="span">{v.title}</span>
+                          {(v.duur) && (
+                            <span class="boeken-act__maat" builder-data-element="span">{v.duur} min, {v.capaciteit} kijkers, vanaf {v.leeftijd_vanaf} jaar</span>
+                          )}
+                        </label>
+                        {(v.technische_fiche) && (
+                          <a class="boeken-act__fiche" builder-data-element="link" href={v.technische_fiche} target="_blank" rel="noopener">Technische fiche (pdf)</a>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset class="boeken-stap" builder-data-element="form-step" data-form-part="step">
+              <legend class="boeken-stap__kop">Kies je decoraties</legend>
+              <p class="boeken-stap__uitleg" builder-data-element="text">Optioneel. Zet je programma neer in echte circussfeer, met decoratie uit onze verhuur. De prijzen zijn een indicatie.</p>
+              <div class="boeken-decos" builder-data-element="div">
+                {verhuur3Entries.map((d) => (
+                  <label class="boeken-deco" builder-data-element="form-check">
+                    <input class="boeken-deco__vink accessibly-hidden" builder-data-element="form-check-input" type="checkbox" name="decoraties" value={d.title} data-prijs={d.prijs} data-slug={d.slug} />
+                    <SiterealImage src={d.foto} sizing={{ width: 160 }} resolution={d?.foto_resolution} remoteSrcset={d?.foto_srcset || undefined} remoteWidth={d?.foto_width || undefined} remoteHeight={d?.foto_height || undefined} class="boeken-deco__foto" builder-data-element="image" sizes="4.5rem" loading="lazy" alt={d?.foto_alt ?? ''} style={d?.foto_focus ? `object-position: ${d?.foto_focus}` : undefined} />
+                    <span class="boeken-deco__tekst" builder-data-element="span">
+                      <span class="boeken-deco__naam" builder-data-element="span">{d.title}</span>
+                      <span class="boeken-deco__kort" builder-data-element="span">{d.kort}</span>
+                      <span class="boeken-deco__prijs" builder-data-element="span">{d.prijs}</span>
+                    </span>
+                  </label>
+                ))}
+                {verhuur4Entries.map((d) => (
+                  <label class="boeken-deco" builder-data-element="form-check">
+                    <input class="boeken-deco__vink accessibly-hidden" builder-data-element="form-check-input" type="checkbox" name="decoraties" value={d.title} data-prijs={d.prijs} data-slug={d.slug} />
+                    <SiterealImage src={d.foto} sizing={{ width: 160 }} resolution={d?.foto_resolution} remoteSrcset={d?.foto_srcset || undefined} remoteWidth={d?.foto_width || undefined} remoteHeight={d?.foto_height || undefined} class="boeken-deco__foto" builder-data-element="image" sizes="4.5rem" loading="lazy" alt={d?.foto_alt ?? ''} style={d?.foto_focus ? `object-position: ${d?.foto_focus}` : undefined} />
+                    <span class="boeken-deco__tekst" builder-data-element="span">
+                      <span class="boeken-deco__naam" builder-data-element="span">{d.title}</span>
+                      <span class="boeken-deco__kort" builder-data-element="span">{d.kort}</span>
+                      <span class="boeken-deco__prijs" builder-data-element="span">{d.prijs}</span>
+                    </span>
+                  </label>
+                ))}
+                {verhuur5Entries.map((d) => (
+                  <label class="boeken-deco" builder-data-element="form-check">
+                    <input class="boeken-deco__vink accessibly-hidden" builder-data-element="form-check-input" type="checkbox" name="decoraties" value={d.title} data-prijs={d.prijs} data-slug={d.slug} />
+                    <SiterealImage src={d.foto} sizing={{ width: 160 }} resolution={d?.foto_resolution} remoteSrcset={d?.foto_srcset || undefined} remoteWidth={d?.foto_width || undefined} remoteHeight={d?.foto_height || undefined} class="boeken-deco__foto" builder-data-element="image" sizes="4.5rem" loading="lazy" alt={d?.foto_alt ?? ''} style={d?.foto_focus ? `object-position: ${d?.foto_focus}` : undefined} />
+                    <span class="boeken-deco__tekst" builder-data-element="span">
+                      <span class="boeken-deco__naam" builder-data-element="span">{d.title}</span>
+                      <span class="boeken-deco__kort" builder-data-element="span">{d.kort}</span>
+                      <span class="boeken-deco__prijs" builder-data-element="span">{d.prijs}</span>
+                    </span>
+                  </label>
+                ))}
+                {verhuur6Entries.map((d) => (
+                  <label class="boeken-deco" builder-data-element="form-check">
+                    <input class="boeken-deco__vink accessibly-hidden" builder-data-element="form-check-input" type="checkbox" name="decoraties" value={d.title} data-prijs={d.prijs} data-slug={d.slug} />
+                    <SiterealImage src={d.foto} sizing={{ width: 160 }} resolution={d?.foto_resolution} remoteSrcset={d?.foto_srcset || undefined} remoteWidth={d?.foto_width || undefined} remoteHeight={d?.foto_height || undefined} class="boeken-deco__foto" builder-data-element="image" sizes="4.5rem" loading="lazy" alt={d?.foto_alt ?? ''} style={d?.foto_focus ? `object-position: ${d?.foto_focus}` : undefined} />
+                    <span class="boeken-deco__tekst" builder-data-element="span">
+                      <span class="boeken-deco__naam" builder-data-element="span">{d.title}</span>
+                      <span class="boeken-deco__kort" builder-data-element="span">{d.kort}</span>
+                      <span class="boeken-deco__prijs" builder-data-element="span">{d.prijs}</span>
+                    </span>
+                  </label>
+                ))}
+                {verhuur7Entries.map((d) => (
+                  <label class="boeken-deco" builder-data-element="form-check">
+                    <input class="boeken-deco__vink accessibly-hidden" builder-data-element="form-check-input" type="checkbox" name="decoraties" value={d.title} data-prijs={d.prijs} data-slug={d.slug} />
+                    <SiterealImage src={d.foto} sizing={{ width: 160 }} resolution={d?.foto_resolution} remoteSrcset={d?.foto_srcset || undefined} remoteWidth={d?.foto_width || undefined} remoteHeight={d?.foto_height || undefined} class="boeken-deco__foto" builder-data-element="image" sizes="4.5rem" loading="lazy" alt={d?.foto_alt ?? ''} style={d?.foto_focus ? `object-position: ${d?.foto_focus}` : undefined} />
+                    <span class="boeken-deco__tekst" builder-data-element="span">
+                      <span class="boeken-deco__naam" builder-data-element="span">{d.title}</span>
+                      <span class="boeken-deco__kort" builder-data-element="span">{d.kort}</span>
+                      <span class="boeken-deco__prijs" builder-data-element="span">{d.prijs}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+              <a class="boeken-stap__meer" builder-data-element="link" href="/verhuur">Bekijk alle verhuur</a>
+            </fieldset>
+            <fieldset class="boeken-stap" builder-data-element="form-step" data-form-part="step">
+              <legend class="boeken-stap__kop">Je evenement</legend>
+              <p class="boeken-stap__uitleg" builder-data-element="text">Een aanvraag kan altijd: we spelen met meerdere teams tegelijk.</p>
+              <div class="boeken-velden" builder-data-element="div">
+                <div class="boeken-veld" builder-data-element="form-field" data-form-part="field">
+                  <label class="boeken-veld__label" builder-data-element="form-label" for="bo-festival">Festival of evenement</label>
+                  <input class="boeken-veld__invoer" builder-data-element="form-input" id="bo-festival" type="text" name="festival" required="" aria-describedby="bo-festival-fout" />
+                  <span class="boeken-veld__fout" builder-data-element="form-error" id="bo-festival-fout" data-form-part="error"></span>
+                </div>
+                <div class="boeken-veld" builder-data-element="form-field" data-form-part="field">
+                  <label class="boeken-veld__label" builder-data-element="form-label" for="bo-plaats">Plaats en land</label>
+                  <input class="boeken-veld__invoer" builder-data-element="form-input" id="bo-plaats" type="text" name="plaats" required="" aria-describedby="bo-plaats-fout" />
+                  <span class="boeken-veld__fout" builder-data-element="form-error" id="bo-plaats-fout" data-form-part="error"></span>
+                </div>
+                <div class="boeken-veld" builder-data-element="form-field" data-form-part="field">
+                  <label class="boeken-veld__label" builder-data-element="form-label" for="bo-van">Eerste dag</label>
+                  <input class="boeken-veld__invoer" builder-data-element="form-date" id="bo-van" type="date" name="van" required="" aria-describedby="bo-van-fout" />
+                  <span class="boeken-veld__fout" builder-data-element="form-error" id="bo-van-fout" data-form-part="error"></span>
+                </div>
+                <div class="boeken-veld" builder-data-element="form-field" data-form-part="field">
+                  <label class="boeken-veld__label" builder-data-element="form-label" for="bo-tot">Laatste dag (optioneel)</label>
+                  <input class="boeken-veld__invoer" builder-data-element="form-date" id="bo-tot" type="date" name="tot" aria-describedby="bo-tot-fout" />
+                  <span class="boeken-veld__fout" builder-data-element="form-error" id="bo-tot-fout" data-form-part="error"></span>
+                </div>
+                <div class="boeken-veld" builder-data-element="form-field" data-form-part="field">
+                  <label class="boeken-veld__label" builder-data-element="form-label" for="bo-speeldagen">Aantal speeldagen</label>
+                  <input class="boeken-veld__invoer" builder-data-element="form-number" id="bo-speeldagen" type="number" name="speeldagen" value="1" min="1" max="60" step="1" inputmode="numeric" required="" aria-describedby="bo-speeldagen-fout" />
+                  <span class="boeken-veld__fout" builder-data-element="form-error" id="bo-speeldagen-fout" data-form-part="error"></span>
+                </div>
+                <div class="boeken-veld" builder-data-element="form-field" data-form-part="field">
+                  <label class="boeken-veld__label" builder-data-element="form-label" for="bo-publiek">Verwacht publiek (optioneel)</label>
+                  <input class="boeken-veld__invoer" builder-data-element="form-input" id="bo-publiek" type="text" name="publiek" aria-describedby="bo-publiek-fout" />
+                  <span class="boeken-veld__fout" builder-data-element="form-error" id="bo-publiek-fout" data-form-part="error"></span>
+                </div>
+                <div class="boeken-veld boeken-veld--breed" builder-data-element="form-field" data-form-part="field">
+                  <label class="boeken-veld__label" builder-data-element="form-label" for="bo-bericht">Nog iets dat we moeten weten? (optioneel)</label>
+                  <textarea class="boeken-veld__invoer boeken-veld__invoer--tekst" builder-data-element="form-textarea" id="bo-bericht" name="bericht" rows="3" aria-describedby="bo-bericht-fout"></textarea>
+                  <span class="boeken-veld__fout" builder-data-element="form-error" id="bo-bericht-fout" data-form-part="error"></span>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="boeken-stap" builder-data-element="form-step" data-form-part="step">
+              <legend class="boeken-stap__kop">Je gegevens</legend>
+              <p class="boeken-stap__uitleg" builder-data-element="text">Douwe beantwoordt je aanvraag zelf, zo snel mogelijk.</p>
+              <div class="boeken-velden" builder-data-element="div">
+                <div class="boeken-veld" builder-data-element="form-field" data-form-part="field">
+                  <label class="boeken-veld__label" builder-data-element="form-label" for="bo-naam">Je naam</label>
+                  <input class="boeken-veld__invoer" builder-data-element="form-input" id="bo-naam" type="text" name="naam" required="" autocomplete="name" aria-describedby="bo-naam-fout" />
+                  <span class="boeken-veld__fout" builder-data-element="form-error" id="bo-naam-fout" data-form-part="error"></span>
+                </div>
+                <div class="boeken-veld" builder-data-element="form-field" data-form-part="field">
+                  <label class="boeken-veld__label" builder-data-element="form-label" for="bo-organisatie">Organisatie (optioneel)</label>
+                  <input class="boeken-veld__invoer" builder-data-element="form-input" id="bo-organisatie" type="text" name="organisatie" autocomplete="organization" aria-describedby="bo-organisatie-fout" />
+                  <span class="boeken-veld__fout" builder-data-element="form-error" id="bo-organisatie-fout" data-form-part="error"></span>
+                </div>
+                <div class="boeken-veld" builder-data-element="form-field" data-form-part="field">
+                  <label class="boeken-veld__label" builder-data-element="form-label" for="bo-email">E-mailadres</label>
+                  <input class="boeken-veld__invoer" builder-data-element="form-email" id="bo-email" type="email" name="email" required="" autocomplete="email" aria-describedby="bo-email-fout" />
+                  <span class="boeken-veld__fout" builder-data-element="form-error" id="bo-email-fout" data-form-part="error"></span>
+                </div>
+                <div class="boeken-veld" builder-data-element="form-field" data-form-part="field">
+                  <label class="boeken-veld__label" builder-data-element="form-label" for="bo-telefoon">Telefoon (optioneel)</label>
+                  <input class="boeken-veld__invoer" builder-data-element="form-tel" id="bo-telefoon" type="tel" name="telefoon" autocomplete="tel" aria-describedby="bo-telefoon-fout" />
+                  <span class="boeken-veld__fout" builder-data-element="form-error" id="bo-telefoon-fout" data-form-part="error"></span>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="boeken-stap" builder-data-element="form-step" data-form-part="step">
+              <legend class="boeken-stap__kop">Klopt dit?</legend>
+              <p class="boeken-stap__uitleg" builder-data-element="text">Alles op een rij. Wil je iets aanpassen, klik dan op het blok.</p>
+              <div class="boeken-overzicht" builder-data-element="div">
+                <button class="boeken-blok" builder-data-element="button" type="button" data-naar="0">
+                  <span class="boeken-blok__kop" builder-data-element="span">Acts</span>
+                  <span class="boeken-blok__inhoud" builder-data-element="span" data-inhoud="acts"></span>
+                </button>
+                <button class="boeken-blok" builder-data-element="button" type="button" data-naar="1">
+                  <span class="boeken-blok__kop" builder-data-element="span">Decoraties</span>
+                  <span class="boeken-blok__inhoud" builder-data-element="span" data-inhoud="decoraties"></span>
+                </button>
+                <button class="boeken-blok" builder-data-element="button" type="button" data-naar="2">
+                  <span class="boeken-blok__kop" builder-data-element="span">Je evenement</span>
+                  <span class="boeken-blok__inhoud" builder-data-element="span" data-inhoud="waar"></span>
+                </button>
+                <button class="boeken-blok" builder-data-element="button" type="button" data-naar="3">
+                  <span class="boeken-blok__kop" builder-data-element="span">Je gegevens</span>
+                  <span class="boeken-blok__inhoud" builder-data-element="span" data-inhoud="wie"></span>
+                </button>
+              </div>
+            </fieldset>
+          </div>
+          <div builder-data-element="form-trap" data-form-part="trap" aria-hidden="true">
+            <label builder-data-element="form-label" for="bo-company">Company</label>
+            <input builder-data-element="form-input" id="bo-company" type="text" name="company" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="boeken-form__melding" builder-data-element="form-note" data-form-part="note" role="status" aria-live="polite"></div>
+          <div class="boeken-form__knoppen" builder-data-element="div">
+            <button class="boeken-form__terug btn btn--white btn--text btn--l onderlijn" builder-data-element="form-prev" type="button" data-form-step-nav="prev">Terug</button>
+            <button class="boeken-form__verder btn btn--accent btn--pill btn--l" builder-data-element="form-next" type="button" data-form-step-nav="next">Verder</button>
+            <button class="boeken-form__verstuur btn btn--accent btn--pill btn--l" builder-data-element="form-submit" type="submit">Vraag een voorstel aan</button>
+          </div>
+        </form>
+        <aside class="boeken-kaartje" builder-data-element="div" aria-label="Jouw programma" hidden="">
+          <p class="boeken-kaartje__kop" builder-data-element="text">Jouw aanvraag</p>
+          <ul class="boeken-kaartje__lijst" builder-data-element="list" data-lijst="acts" role="list"></ul>
+          <p class="boeken-kaartje__leeg" builder-data-element="text" data-leeg="acts">Nog geen acts gekozen.</p>
+          <div class="boeken-kaartje__cijfers" builder-data-element="div">
+            <p class="boeken-kaartje__cijfer" builder-data-element="text">
+              <strong data-tel="acts">0</strong>
+              <span builder-data-element="span">acts</span>
+            </p>
+            <p class="boeken-kaartje__cijfer" builder-data-element="text">
+              <strong data-tel="dagen">1</strong>
+              <span builder-data-element="span">speeldagen</span>
+            </p>
+          </div>
+          <ul class="boeken-kaartje__lijst boeken-kaartje__lijst--decor" builder-data-element="list" data-lijst="decoraties" role="list"></ul>
+          <p class="boeken-kaartje__leeg" builder-data-element="text" data-leeg="decoraties">Geen decoratie gekozen (optioneel).</p>
+          <p class="boeken-kaartje__prijs" builder-data-element="text">Prijs op aanvraag. Je krijgt zo snel mogelijk een voorstel.</p>
+        </aside>
+      </div>
+    </section>
+    <section class="boeken-trouw" builder-data-element="section" aria-labelledby="boeken-trouw-titel">
+      <div class="boeken-trouw__container" builder-data-element="div">
+        {speellijstoverzicht8Entries.map((t) => (
+          <>
+            <div class="boeken-trouw__kop" builder-data-element="div">
+              <p class="boeken-trouw__label eyebrow" builder-data-element="text">Ze vragen ons terug</p>
+              <h2 class="boeken-trouw__titel display-title" builder-data-element="heading" id="boeken-trouw-titel">Festivals die ons jaar na jaar terugvragen</h2>
+            </div>
+            <ul class="boeken-trouw__lijst" builder-data-element="div" role="list">
+              {((t.items ?? []) as any[]).map((f) => (
+                <li class="boeken-trouw__festival" builder-data-element="div">
+                  <p class="boeken-trouw__jaren" builder-data-element="text">
+                    <strong class="boeken-trouw__getal" builder-data-element="span" data-optellen="">{f.jaren}</strong>
+                    <span class="boeken-trouw__eenheid" builder-data-element="span">jaar</span>
+                  </p>
+                  <p class="boeken-trouw__naam" builder-data-element="text">
+                    {(f.website) && (
+                      <a class="boeken-trouw__link" builder-data-element="link" href={f.website} target="_blank" rel="noopener">{f.evenement}</a>
+                    )}
+                    {(!f.website) && (
+                      <span builder-data-element="span">{f.evenement}</span>
+                    )}
+                  </p>
+                  <p class="boeken-trouw__plaats" builder-data-element="text">{f.plaats}</p>
+                </li>
+              ))}
+            </ul>
+          </>
+        ))}
+      </div>
+    </section>
+  </MainLayout>
+  <script is:inline src="/scripts/snippets/snip-smooth-scroll-and-magnetic-buttons.js"></script>
+  <script is:inline src="/scripts/snippets/snip-cinematic-video-and-hero-scroll.js"></script>
+  <script is:inline src="/scripts/snippets/snip-booking-prefill.js"></script>
+  <script is:inline src="/scripts/snippets/snip-sterren-scheef.js"></script>
+  <script is:inline src="/scripts/snippets/snip-cijfers-tellen-op.js"></script>
+  <script is:inline src="/scripts/snippets/snip-lampjes-op-rode-knoppen.js"></script>
+  <script is:inline src="/scripts/snippets/snip-programma-samenstellen.js"></script>
+  <FilmModalPopup />
+  <LanguageSuggestionPopup />
+  <script is:inline src="/scripts/nav.js" defer></script>
+  <script is:inline src="/scripts/popup.js" defer></script>
+  <script is:inline src="/scripts/form.js" defer></script>
+  <script is:inline src="/scripts/lang-switch.js" defer></script>
+</Base>

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__sitereal__sitereal_edit",
+      "Bash(node cdp/measure.mjs \"http://localhost:55038/\" 1440 900 '\\(\\(\\)=>{const f=s=>{const u=document.querySelector\\(s\\);const r=u.getBoundingClientRect\\(\\);return [getComputedStyle\\(u\\).flexDirection,Math.round\\(r.width\\),Math.round\\(r.height\\)]};return {footer:f\\(\".site-footer__social .social-links\"\\),rail:f\\(\".site-social .social-links\"\\),menu:f\\(\".site-nav__social .social-links\"\\)}}\\)\\(\\)')"
+    ]
+  }
+}

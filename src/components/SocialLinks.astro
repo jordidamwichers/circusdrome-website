@@ -1,0 +1,108 @@
+---
+---
+<ul class="social-links" builder-data-element="list" role="list">
+  <li class="social-links__item" builder-data-element="text">
+    <a class="social-links__link" builder-data-element="link" href="https://www.facebook.com/circusdrome" target="_blank" rel="noopener">
+      <svg class="social-links__icon" builder-data-element="icon" data-icon="lucide:facebook" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      <span class="social-links__label" builder-data-element="span">Facebook</span>
+      <span class="accessibly-hidden" builder-data-element="span">(opent in een nieuw venster)</span>
+    </a>
+  </li>
+  <li class="social-links__item" builder-data-element="text">
+    <a class="social-links__link" builder-data-element="link" href="https://www.youtube.com/channel/UC7sSXS8r2UWauAEFshSAvCg" target="_blank" rel="noopener">
+      <svg class="social-links__icon" builder-data-element="icon" data-icon="lucide:youtube" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2.5 17a24.1 24.1 0 0 1 0-10a2 2 0 0 1 1.4-1.4a49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10a2 2 0 0 1-1.4 1.4a49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15l5-3l-5-3z"/></g></svg>
+      <span class="social-links__label" builder-data-element="span">YouTube</span>
+      <span class="accessibly-hidden" builder-data-element="span">(opent in een nieuw venster)</span>
+    </a>
+  </li>
+  <li class="social-links__item" builder-data-element="text">
+    <a class="social-links__link" builder-data-element="link" href="#nieuwsbrief-aanmelden">
+      <svg class="social-links__icon" builder-data-element="icon" data-icon="lucide:newspaper" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M15 18h-5m8-4h-8m-6 8h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/></g></svg>
+      <span class="social-links__label" builder-data-element="span">Nieuwsbrief</span>
+    </a>
+  </li>
+  <li class="social-links__item" builder-data-element="text">
+    <a class="social-links__link" builder-data-element="link" href="mailto:info@circusdrome.nl">
+      <svg class="social-links__icon" builder-data-element="icon" data-icon="lucide:mail" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg>
+      <span class="social-links__label" builder-data-element="span">Mail ons</span>
+    </a>
+  </li>
+</ul>
+<style>
+  /* SocialLinks */
+  .social-links {
+    /* Where it is placed sets --social-direction, --social-gap, --social-border and --social-icon (the rail does), so no rule order between stylesheets decides its look. */
+    display: flex;
+    flex-direction: var(--social-direction, row);
+    flex-wrap: wrap;
+    gap: var(--social-gap, var(--space-xs));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .social-links__item {
+    margin: 0;
+  }
+
+  .social-links__link {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: var(--tap-target);
+    block-size: var(--tap-target);
+    border: var(--border-width) solid var(--social-border, var(--white-20));
+    border-radius: 999px;
+    color: var(--white-80);
+    text-decoration: none;
+    transition: color var(--motion-duration) var(--motion-ease), border-color var(--motion-duration) var(--motion-ease), background-color var(--motion-duration) var(--motion-ease);
+
+    &:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    &:focus-visible {
+      outline: var(--focus-width) var(--focus-style) var(--focus-color);
+      outline-offset: var(--focus-offset);
+    }
+  }
+
+  .social-links__icon {
+    inline-size: var(--social-icon, 1.15rem);
+    block-size: var(--social-icon, 1.15rem);
+  }
+
+  .social-links__label {
+    /* The name is read aloud, and shows as a small tag on hover or keyboard focus.
+       Beside the button by default; a row sets the --tip-* properties to put it above. */
+    position: absolute;
+    inset-block-start: var(--tip-top, 50%);
+    inset-block-end: var(--tip-bottom, auto);
+    inset-inline-start: var(--tip-start, auto);
+    inset-inline-end: var(--tip-end, calc(100% + var(--space-xs)));
+    z-index: 1;
+    padding: var(--space-xxs) var(--space-xs);
+    border-radius: var(--radius-s);
+    background: var(--neutral);
+    color: var(--white);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    translate: var(--tip-from, var(--space-xxs) -50%);
+    clip-path: inset(50%);
+    transition: opacity var(--motion-duration) var(--motion-ease), translate var(--motion-duration) var(--motion-ease);
+
+    .social-links__link:is(:hover, :focus-visible) & {
+      opacity: 1;
+      translate: var(--tip-to, 0 -50%);
+      clip-path: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+</style>

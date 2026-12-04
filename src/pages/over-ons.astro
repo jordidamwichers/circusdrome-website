@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/PlainBase.astro';
+import MainLayout from '../layouts/MainLayout.astro';
+import Afsluiter from '../components/Afsluiter.astro';
+import { Image } from 'astro:assets';
+import _img_bombardo_avond_1u9hbig from '../../public/images/bombardo-avond.jpg';
+import _img_bombardo_publiek_oa90t2 from '../../public/images/bombardo-publiek.jpg';
+import _img_douwe_en_jordi_624xxs from '../../public/images/douwe-en-jordi.jpg';
+import _img_douwe_portret_por5bq from '../../public/images/douwe-portret.jpg';
+import _img_jordi_portret_p63zpc from '../../public/images/jordi-portret.jpg';
+import _img_maharadja_5oxnuc from '../../public/images/maharadja.jpg';
+import _img_morna_douwe_barcelona_b1kjqd from '../../public/images/morna-douwe-barcelona.jpg';
+import _img_morna_wagen_publiek_1cqs338 from '../../public/images/morna-wagen-publiek.jpg';
+import '../styles/generated/framework.css';
+import '../styles/generated/global.css';
+import '../styles/generated/templates/tpl-mwtp7yvl-1.css';
+import '../styles/generated/pages/over-ons.css';
+import '../styles/generated/popups/film-modal.css';
+import '../styles/generated/popups/pop-mwumc74j-1.css';
+import '../styles/generated/snippets/snip-pagina-overgang-kijkgat.css';
+import '../styles/generated/lang-switch.css';
+import FilmModalPopup from '../components/popups/FilmModalPopup.astro';
+import LanguageSuggestionPopup from '../components/popups/LanguageSuggestionPopup.astro';
+import DonkerVanafHetEersteBeeldSnippet from '../components/snippets/DonkerVanafHetEersteBeeldSnippet.astro';
+import { speellijstOverzicht } from "../data/sources/speellijst-overzicht.js";
+let speellijstoverzichtEntries: Record<string, any>[] = [...(await speellijstOverzicht())];
+speellijstoverzichtEntries = speellijstoverzichtEntries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.groep ?? e.groep)) === "stats");
+---
+<Base title="Over ons" description="Circusdrome maakt kleine wonderen op het grensvlak van straattheater en circus. Sinds 2007 reist onze karavaan langs festivals in binnen- en buitenland." image="https://nieuw.circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://nieuw.circusdrome.nl/over-ons" lang="nl">
+  <Fragment slot="head">
+    <link rel="icon" href="/favicon.svg?v=cc4296c154" type="image/svg+xml" />
+    <meta name="theme-color" content="#b42428" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta name="author" content="Circusdrome" />
+    <link rel="privacy-policy" href="/privacy" />
+    <link rel="alternate" hreflang="nl" href="https://nieuw.circusdrome.nl/over-ons" />
+    <link rel="alternate" hreflang="en" href="https://nieuw.circusdrome.nl/en/over-ons" />
+    <link rel="alternate" hreflang="de" href="https://nieuw.circusdrome.nl/de/over-ons" />
+    <link rel="alternate" hreflang="fr" href="https://nieuw.circusdrome.nl/fr/over-ons" />
+    <link rel="alternate" hreflang="es" href="https://nieuw.circusdrome.nl/es/over-ons" />
+    <link rel="alternate" hreflang="x-default" href="https://nieuw.circusdrome.nl/over-ons" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <script is:inline>(function(){var d=document.documentElement;if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.setAttribute('data-motion-armed','');var s=document.createElement('style');s.textContent='[data-motion-armed] [data-motion],[data-motion-armed] [data-motion-stagger] *{opacity:0}';document.head.appendChild(s);setTimeout(function(){d.removeAttribute('data-motion-armed')},2500)})();</script>
+    <DonkerVanafHetEersteBeeldSnippet />
+  </Fragment>
+  <MainLayout>
+    <section class="about-hero" builder-data-element="section" data-hero="">
+      <div class="about-hero__media" builder-data-element="div">
+        <Image src={_img_douwe_en_jordi_624xxs} widths={[480, 768, 1200, 1600, 2000]} class="about-hero__image" builder-data-element="image" alt="Douwe van Oven en Jordi Damwichers met pet, hemd en bretels, arm in arm in warm rood licht" sizes="(min-width: 48.0625rem) 65vw, 100vw" loading="eager" fetchpriority="high" />
+      </div>
+      <div class="about-hero__overlay" builder-data-element="div" aria-hidden="true"></div>
+      <div class="about-hero__container" builder-data-element="container">
+        <div class="about-hero__content" builder-data-element="div">
+          <p class="about-hero__label eyebrow" builder-data-element="text" data-motion="fade" data-motion-trigger="load">Over ons</p>
+          <h1 class="about-hero__title display-title display-title--affiche" builder-data-element="heading" data-motion="rise" data-motion-trigger="load" data-motion-delay="150">Het gezelschap</h1>
+          <p class="about-hero__lead" builder-data-element="text" data-motion="rise" data-motion-trigger="load" data-motion-delay="300">Circusdrome maakt kleine wonderen op het grensvlak van straattheater en circus. Sinds 2008 trekt onze karavaan van festival naar festival, van Groningen tot de pleinen van Spanje.</p>
+        </div>
+      </div>
+    </section>
+    <section class="about-story" builder-data-element="section">
+      <div class="about-story__container" builder-data-element="container">
+        <div class="about-story__text" builder-data-element="div">
+          <p class="about-story__label eyebrow" builder-data-element="text" data-motion="fade">Ons verhaal</p>
+          <h2 class="about-story__title display-title" builder-data-element="heading" data-motion="rise">Humor, illusie en nostalgische circuskunst</h2>
+          <p class="about-story__body" builder-data-element="text" data-motion="rise" data-motion-delay="100">Douwe van Oven en Jordi Damwichers zijn al die jaren het gezicht van het gezelschap.</p>
+          <p class="about-story__body" builder-data-element="text" data-motion="rise" data-motion-delay="160">Onze voorstellingen zijn kleine wondertjes: <a class="about-story__link" href="/voorstellingen/metamorfoso">Ludmilla the gorilla woman</a>, <a class="about-story__link" href="/voorstellingen/bombardo">Jimmy Bombardo, de levende kanonskogel</a>, <a class="about-story__link" href="/voorstellingen/levita">Levita, het zwevende meisje</a>. Geen grote zaal, maar een nostalgisch gedecoreerde wagen of tent met lichtjes waar je met je neus bovenop de actie staat.</p>
+          <p class="about-story__body" builder-data-element="text" data-motion="rise" data-motion-delay="220">Door de jaren heen is er een enthousiast team van gastacteurs ontstaan. Samen spelen we soms meerdere voorstellingen tegelijk: een minifestival vol verbazing, verwondering en betovering.</p>
+        </div>
+        <figure class="about-story__figure" builder-data-element="figure" data-motion="zoom" data-motion-delay="120">
+          <Image src={_img_bombardo_avond_1u9hbig} widths={[480, 768, 1200, 1600, 2000]} class="about-story__image" builder-data-element="image" alt="Een speler van Bombardo vertelt bij avond aan het publiek voor de verlichte wagen" sizes="(min-width: 56.25rem) 50vw, 100vw" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+    <section class="about-duo" builder-data-element="section">
+      <div class="about-duo__container" builder-data-element="div">
+        <div class="about-duo__persoon" builder-data-element="div" data-motion="rise">
+          <Image src={_img_douwe_portret_por5bq} widths={[480, 768, 1200, 1600, 2000]} class="about-duo__foto" builder-data-element="image" alt="" sizes="7rem" loading="lazy" />
+          <p class="about-duo__rol eyebrow" builder-data-element="text">Oprichter</p>
+          <h3 class="about-duo__naam" builder-data-element="heading">Douwe van Oven</h3>
+          <p class="about-duo__tekst" builder-data-element="text">Douwe was altijd al gek op circus. Als kind ging hij bij het circus, waar hij veel avonturen beleefde. In 2007 richtte hij Circusdrome op.</p>
+        </div>
+        <div class="about-duo__persoon" builder-data-element="div" data-motion="rise" data-motion-delay="120">
+          <Image src={_img_jordi_portret_p63zpc} widths={[480, 768, 1200, 1600, 2000]} class="about-duo__foto" builder-data-element="image" alt="" sizes="7rem" loading="lazy" />
+          <p class="about-duo__rol eyebrow" builder-data-element="text">Kunstenaar</p>
+          <h3 class="about-duo__naam" builder-data-element="heading">Jordi Damwichers</h3>
+          <p class="about-duo__tekst" builder-data-element="text">Jordi is van huis uit kunstenaar en een liefhebber van comedy. In 2007 sloot hij zich aan bij Circusdrome.</p>
+        </div>
+        <p class="about-duo__ook" builder-data-element="text" data-motion="rise" data-motion-delay="200">Je kent ons misschien ook van de Circustheaterdagen, die we vroeger op Schiermonnikoog organiseerden. Of van Carnivale Groningen, dat we nog steeds organiseren, al is het niet ieder jaar.</p>
+      </div>
+    </section>
+    <section class="about-values" builder-data-element="section">
+      <div class="about-values__container" builder-data-element="container">
+        <div class="about-values__header" builder-data-element="div">
+          <p class="about-values__label eyebrow" builder-data-element="text" data-motion="fade">Zo werken we</p>
+          <h2 class="about-values__title display-title" builder-data-element="heading" data-motion="rise">Intiem, ambachtelijk en internationaal</h2>
+        </div>
+        <ol class="about-values__list" builder-data-element="div" data-motion="rise" data-motion-stagger="120">
+          <li class="about-value" builder-data-element="div">
+            <h3 class="about-value__title display-title" builder-data-element="heading">Intiem</h3>
+            <p class="about-value__text" builder-data-element="text">Kleine publieksgroepen in nostalgische wagens en tentjes. Geen afstand tot het podium: je staat er met je neus bovenop!</p>
+          </li>
+          <li class="about-value" builder-data-element="div">
+            <h3 class="about-value__title display-title" builder-data-element="heading">Ambachtelijk</h3>
+            <p class="about-value__text" builder-data-element="text">Wagens en attributen met een eigen verhaal, zoals de Bombardo, een prachtige achthoekige pagode met rijk gedecoreerde façade.</p>
+          </li>
+          <li class="about-value" builder-data-element="div">
+            <h3 class="about-value__title display-title" builder-data-element="heading">Internationaal</h3>
+            <p class="about-value__text" builder-data-element="text">Van dorpsfeest tot internationaal festival, we reizen heel Europa door en spelen onze voorstellingen in vijf talen.</p>
+          </li>
+        </ol>
+        <dl class="about-values__stats" builder-data-element="div" data-motion="rise">
+          {speellijstoverzichtEntries.map((stats) => (
+            <>
+              <div class="about-stat" builder-data-element="div">
+                <dt class="about-stat__term" builder-data-element="text">speeldagen</dt>
+                <dd class="about-stat__value display-title" builder-data-element="text" data-optellen="">{stats.aantal}</dd>
+              </div>
+              <div class="about-stat" builder-data-element="div">
+                <dt class="about-stat__term" builder-data-element="text">festivals &amp; podia</dt>
+                <dd class="about-stat__value display-title" builder-data-element="text" data-optellen="">{stats.festivals}</dd>
+              </div>
+              <div class="about-stat" builder-data-element="div">
+                <dt class="about-stat__term" builder-data-element="text">landen</dt>
+                <dd class="about-stat__value display-title" builder-data-element="text" data-optellen="">{stats.landen}</dd>
+              </div>
+            </>
+          ))}
+        </dl>
+      </div>
+    </section>
+    <section class="about-gallery" builder-data-element="section">
+      <div class="about-gallery__grid" builder-data-element="div" data-motion="rise" data-motion-stagger="90">
+        <figure class="about-gallery__item" builder-data-element="figure">
+          <Image src={_img_bombardo_publiek_oa90t2} widths={[480, 768, 1200, 1600, 2000]} class="about-gallery__image" builder-data-element="image" alt="Twee spelers lachen met het publiek voor de wagen van Bombardo" sizes="(min-width: 56rem) 25vw, (min-width: 30rem) 50vw, 100vw" loading="lazy" />
+        </figure>
+        <figure class="about-gallery__item" builder-data-element="figure">
+          <Image src={_img_morna_douwe_barcelona_b1kjqd} widths={[480, 768, 1200, 1600, 2000]} class="about-gallery__image" builder-data-element="image" alt="Een speler op het trapje van de wagen van Morna, 's avonds tussen kinderen die staan te kijken" sizes="(min-width: 56rem) 25vw, (min-width: 30rem) 50vw, 100vw" loading="lazy" />
+        </figure>
+        <figure class="about-gallery__item" builder-data-element="figure">
+          <Image src={_img_morna_wagen_publiek_1cqs338} widths={[480, 768, 1200, 1600, 2000]} class="about-gallery__image" builder-data-element="image" alt="Een speler roept het publiek bij de wagen van Morna, in een park vol lichtjes" sizes="(min-width: 56rem) 25vw, (min-width: 30rem) 50vw, 100vw" loading="lazy" />
+        </figure>
+        <figure class="about-gallery__item" builder-data-element="figure">
+          <Image src={_img_maharadja_5oxnuc} widths={[480, 768, 1200, 1600, 2000]} class="about-gallery__image" builder-data-element="image" alt="De Maharadja spreekt het publiek toe voor zijn verlichte wagen" sizes="(min-width: 56rem) 25vw, (min-width: 30rem) 50vw, 100vw" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+    <Afsluiter />
+  </MainLayout>
+  <script is:inline src="/scripts/snippets/snip-smooth-scroll-and-magnetic-buttons.js"></script>
+  <script is:inline src="/scripts/snippets/snip-cinematic-video-and-hero-scroll.js"></script>
+  <script is:inline src="/scripts/snippets/snip-booking-prefill.js"></script>
+  <script is:inline src="/scripts/snippets/snip-sterren-scheef.js"></script>
+  <script is:inline src="/scripts/snippets/snip-cijfers-tellen-op.js"></script>
+  <script is:inline src="/scripts/snippets/snip-lampjes-op-rode-knoppen.js"></script>
+  <script is:inline src="/scripts/snippets/snip-programma-samenstellen.js"></script>
+  <FilmModalPopup />
+  <LanguageSuggestionPopup />
+  <script is:inline src="/scripts/nav.js" defer></script>
+  <script is:inline src="/scripts/motion.js" defer></script>
+  <script is:inline src="/scripts/popup.js" defer></script>
+  <script is:inline src="/scripts/lang-switch.js" defer></script>
+</Base>

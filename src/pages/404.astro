@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/PlainBase.astro';
+import MainLayout from '../layouts/MainLayout.astro';
+import { Image } from 'astro:assets';
+import _img_karavaan_festival_ildxef from '../../public/images/karavaan-festival.jpg';
+import '../styles/generated/framework.css';
+import '../styles/generated/global.css';
+import '../styles/generated/templates/tpl-mwtp7yvl-1.css';
+import '../styles/generated/pages/niet-gevonden.css';
+import '../styles/generated/popups/film-modal.css';
+import '../styles/generated/popups/pop-mwumc74j-1.css';
+import '../styles/generated/snippets/snip-pagina-overgang-kijkgat.css';
+import '../styles/generated/lang-switch.css';
+import FilmModalPopup from '../components/popups/FilmModalPopup.astro';
+import LanguageSuggestionPopup from '../components/popups/LanguageSuggestionPopup.astro';
+import DonkerVanafHetEersteBeeldSnippet from '../components/snippets/DonkerVanafHetEersteBeeldSnippet.astro';
+---
+<Base title="Pagina niet gevonden" description="Deze pagina bestaat niet (meer). Ga naar de voorstellingen, de speellijst of de homepage van Circusdrome." image="https://nieuw.circusdrome.nl/images/karavaan-festival.jpg" noindex siteName="Circusdrome" canonical="https://nieuw.circusdrome.nl/niet-gevonden" lang="nl">
+  <Fragment slot="head">
+    <link rel="icon" href="/favicon.svg?v=cc4296c154" type="image/svg+xml" />
+    <meta name="theme-color" content="#b42428" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta name="author" content="Circusdrome" />
+    <link rel="privacy-policy" href="/privacy" />
+    <DonkerVanafHetEersteBeeldSnippet />
+  </Fragment>
+  <MainLayout>
+    <section class="verdwaald" builder-data-element="section">
+      <Image src={_img_karavaan_festival_ildxef} widths={[480, 768, 1200, 1600, 2000]} class="verdwaald__foto" builder-data-element="image" alt="" aria-hidden="true" sizes="100vw" loading="eager" />
+      <div class="verdwaald__container" builder-data-element="div">
+        <p class="verdwaald__label eyebrow" builder-data-element="text">404 · Pagina niet gevonden</p>
+        <h1 class="verdwaald__titel display-title display-title--affiche" builder-data-element="heading">De karavaan is doorgetrokken</h1>
+        <p class="verdwaald__tekst" builder-data-element="text">Op dit adres staat (nog) geen tent. Misschien is de pagina verhuisd, of zat er een tikfout in de link.</p>
+        <p class="verdwaald__engels" builder-data-element="text" lang="en">This page does not exist (any more). Try the shows or the homepage.</p>
+        <div class="verdwaald__knoppen" builder-data-element="div">
+          <a class="verdwaald__home btn btn--accent btn--pill btn--l" builder-data-element="link" href="/" data-magnetic="">Naar de homepage</a>
+          <a class="verdwaald__link btn btn--white btn--text btn--l onderlijn" builder-data-element="link" href="/voorstellingen">Bekijk de voorstellingen</a>
+          <a class="verdwaald__link btn btn--white btn--text btn--l onderlijn" builder-data-element="link" href="/speellijst">Naar de speellijst</a>
+        </div>
+      </div>
+    </section>
+  </MainLayout>
+  <script is:inline src="/scripts/snippets/snip-smooth-scroll-and-magnetic-buttons.js"></script>
+  <script is:inline src="/scripts/snippets/snip-cinematic-video-and-hero-scroll.js"></script>
+  <script is:inline src="/scripts/snippets/snip-booking-prefill.js"></script>
+  <script is:inline src="/scripts/snippets/snip-sterren-scheef.js"></script>
+  <script is:inline src="/scripts/snippets/snip-cijfers-tellen-op.js"></script>
+  <script is:inline src="/scripts/snippets/snip-lampjes-op-rode-knoppen.js"></script>
+  <script is:inline src="/scripts/snippets/snip-programma-samenstellen.js"></script>
+  <FilmModalPopup />
+  <LanguageSuggestionPopup />
+  <script is:inline src="/scripts/nav.js" defer></script>
+  <script is:inline src="/scripts/popup.js" defer></script>
+  <script is:inline src="/scripts/lang-switch.js" defer></script>
+</Base>

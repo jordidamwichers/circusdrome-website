@@ -1,0 +1,363 @@
+# DESIGN.md: Circusdrome
+
+## Huisstijl (site-breed, vastgelegd 2 december 2026)
+
+Vijf regels, zodat stijlkeuzes niet meer door elkaar lopen.
+
+1. **Lettertypen.** Koppen in Bebas Neue (`.display-title`), tekst in Bricolage Grotesque.
+   Monospace alleen voor het menu en kleine labels (`.eyebrow`, datums, badges). Rye (van de
+   proefpagina /kermis) is op 3 december 2026 opgeruimd.
+2. **Hoofdknop: de rode pil, magnetisch.** Elke rode hoofdactie is `.btn.btn--accent.btn--pill`
+   met `data-magnetic`: hij buigt licht mee naar de muis (snippet "Magnetic buttons" plus de
+   gedeelde regel `[data-magnetic]` in de globale stijlen). Alleen "Boek ons" rechtsboven heeft
+   daarnaast de rand van kermislampjes; dat is de signatuur van de site. Kaartje en lampjes op
+   andere knoppen zijn vervallen.
+3. **Tweede knop: tekst met een gouden lijn.** `.btn.btn--white.btn--text.onderlijn`: gewone
+   tekst met een kort gouden streepje eronder dat bij aanwijzen of focus doortekent onder het
+   hele label. Geen witte omlijnde pillen meer.
+4. **Labels zonder nummers.** `.eyebrow` met alleen het woord ("Onderweg"), geen "01 —". Ervoor staat een
+   gouden vijfpuntig sterretje (1,5 × de letterhoogte), per label een paar graden scheef en af en toe
+   schitterend, elk op een eigen moment (snippet "Sterren scheef"; stil bij minder beweging). Op een
+   foto of film krijgt het label een donker plaatje: `.eyebrow--plaat`.
+5. **Hoeken.** Kaarten en foto's licht afgerond (`--radius-m`); knoppen als kaartje.
+
+**Kleuren.** Accent is bordrood `#b42428` (uit het logo) voor vlakken: knoppen, labels met
+witte tekst, kalenderblokjes. Secondary is lampgoud `#e9c46a` voor kleine dingen op donker:
+focusranden, onderstrepingen, lijntjes, hover-kleur van links. Rood nooit als kleine tekst op
+zwart (3:1); goud nooit als vlak achter tekst.
+
+---
+
+# /kermis (proefpagina voor een nieuwe homepage; verwijderd op 3 december 2026, dit blijft als achtergrond)
+
+Dit document hoort bij de proefpagina `/kermis`. De rest van de site volgt voorlopig gewoon het
+ontwerpsysteem van sitereal. Op `/kermis` wijken we bewust af (eigen palet, eigen beweging met
+GSAP); dat is met Jordi afgesproken op 1 december 2026. Bevalt het, dan beslissen we later of
+het site-breed wordt.
+
+## 0. Brief
+
+- **Wie:** Circusdrome, reizend paradetheater uit Groningen, sinds 2008 op pad. Gezicht: Douwe van
+  Oven en Jordi Damwichers, met een vaste kring gastacteurs.
+- **Wat:** kleine voorstellingen in eigen wagens en kramen, elk een "wereldwonder": Morna (het
+  kleinste levende wezen, 20 cm, in een vissenkom), Bombardo (de levende kanonskogel),
+  Metamorfoso (Ludmilla wordt een gorilla), Levita (het zwevende meisje), Maharadja, Homo
+  Vitalis, La Fuente del Amor, Drown the clown, Showtime, De sleutel van het circus, Ensemble.
+  Vaak gepresenteerd door het personage Davido Drome.
+- **Schaal:** 10 tot 45 toeschouwers per voorstelling, 5 tot 15 minuten, 3 tot 4 rondes per dag.
+  Hun eigen slogan: *verwondering op de vierkante centimeter*.
+- **Publiek:** festivalprogrammeurs (boeken), daarna festivalbezoekers (waar staan ze), pers.
+- **Taak van de pagina:** geboekt worden. Binnen 3 seconden: wie dit is, wat ze doen, waar je
+  boekt.
+- **Materiaal dat er is:** per voorstelling foto's, een logo, een videolus en een trailer
+  (EmDash); de showreel; de verlichte Bombardo-gevel bij avond; het logo (tentnok, rood bord,
+  crème Tuscan-letters).
+- **Aannames:** de teksten op de proefpagina zijn van mij en gemarkeerd als voorlopig; echte
+  paradetaal van Douwe vervangt ze.
+
+## 1. Concepten
+
+| | A. Het kijkgat | B. Het wonderkabinet | C. De kermisstraat |
+|---|---|---|---|
+| Gebied | hun eigen slogan (naam/identiteit) | hoe ze werken (Davido Drome toont wonderen) | plaats (de festivalstraat) |
+| Idee | Verwondering op de vierkante centimeter, letterlijk: je ziet hun wereld eerst door een vierkant gaatje van precies 1 cm², en wie dichterbij komt krijgt meer te zien | De site is de collectie van Davido Drome: elk wonder een object met museumlabel, en een loep laat het levend zien | Je loopt langs de kramen; elke gevel wordt wakker als je passeert |
+| Anker | de slogan, en het feit dat hun publiek per voorstelling 10 tot 45 mensen is: dichtbij, klein, intiem | het personage Davido Drome en de "wereldwonderen" | de wagens en gevels op festivals |
+| Layout | zwart vlak met één vierkante opening; daarna een wand van gesloten luiken, elk met een kijkgat | vitrines en labels in een raster | horizontale straat van gevels |
+| Bewegingswerkwoord | gluren, dan openzwaaien | uitlichten | voorbijlopen |
+| Signatuur | het kijkgat groeit bij het scrollen van 1 cm² (ware grootte) tot het hele scherm | de loep over de vitrine | doek en lampjes bij elke kraam |
+| Screenshot | een zwart scherm met één gaatje van een vierkante centimeter waarin Morna in haar vissenkom zwemt, met eronder "1 cm², ware grootte" | een vitrine met handgeschreven label | een rij verlichte gevels bij nacht |
+| Swaptest | een andere goochelaar heeft deze slogan niet: blijft bij Circusdrome | een rariteitenkabinet past bij elk freakshow-thema | elke kermis of circus kan dit |
+| O / F / Fe / P | **5 / 5 / 4 / 1** | 4 / 4 / 4 / 3 | 3 / 5 / 4 / 4 |
+
+**Keuze: A, het kijkgat.** Het is het enige concept dat uit hun eigen woorden komt, en het
+bepaalt alles: de opening is de layout, de beweging, de hover, de boekingsknop en de 404.
+Van C nemen we de gevels mee als beeldmateriaal achter de luiken; van B de labels met echte
+gegevens (duur, publiek, rondes) onder elk luik.
+
+Een kanttekening bij C: een horizontale galerij als enige idee staat op de lijst van dingen die
+de skill afraadt. Daarom is de straat geen structuur meer, maar een decor.
+
+## Concept Card
+
+```
+Idee:          Verwondering op de vierkante centimeter: je ziet hun wereld eerst door een
+               vierkant kijkgat van 1 cm², en wie dichterbij komt krijgt meer te zien.
+Metafoor:      het kijkgat in het luik van een kermiskraam (peepshow, kijkkast).
+Signatuur:     het kijkgat van precies 1 cm² op het scherm (37,8 px) groeit bij het scrollen tot
+               het hele scherm vult en de showreel vrijgeeft (gepinde sectie, clip-path inset,
+               één driver: scrollvoortgang 0 tot 1). In rust ademt het gaatje een paar pixels
+               en volgt het de muis een beetje: iemand gluurt terug.
+Emotie:        nieuwsgierigheid. Eerst "wat is dat?", dan "o, zo groot".
+Werkwoord:     gluren, dan openzwaaien. Dingen openen zich vanuit een klein vierkant, nooit
+               door te faden.
+Screenshot:    zwart scherm, één verlicht vierkantje, "1 cm² · ware grootte".
+```
+
+## 2. Art direction
+
+### Palet (uit het logo en de kraam bij nacht)
+
+| Rol | Naam | Hex | Bron |
+|---|---|---|---|
+| ground | nachtzwart | `#0c0a09` | het binnenste van een kraam; warm, niet blauw |
+| ink | affichecrème | `#f1ebbf` | de letters van het logo |
+| muted | vergeeld | `#b8b18c` | crème bij lamplicht; AA op ground (9,1:1) |
+| line | crème 14% | `rgba(241,235,191,.14)` | haarlijnen, randen van luiken |
+| accent | bordrood | `#b42428` | het bord van het logo; alleen als vlak (knop, doek), nooit als tekst op zwart |
+| light | lampgoud | `#e9c46a` | gloeilampen, focusring, het kijkgat zelf |
+
+Crème op bordrood haalt 5,4:1, dus de boekingsknop is rood met crème tekst. Daarmee is het
+contrastprobleem van het huidige oranje weg.
+
+### Typografie
+
+- **Display (beeld):** Rye (Google, OFL), een Tuscan-houtletter zoals op circusaffiches en in
+  het logo. Alleen voor de namen van de wonderen en één regel per scherm; nooit voor lopende
+  tekst.
+- **Tekst en grote uitspraken:** Bricolage Grotesque (al op de site). Groot gezet met optische
+  grootte en strakke spatiëring voor uitspraken, normaal voor tekst.
+- Geen monospace-labels en geen eyebrow boven elke kop (allebei generieke tells). Labels zijn
+  klein kapitaal van Bricolage en dragen echte informatie (duur, publiek, 1 cm²).
+- Schaal: `--t-mega clamp(3.5rem, 1rem + 11vw, 12rem)`, `--t-xl`, `--t-l`, `--t-m`, tekst 17 px.
+
+### Raster en ritme
+
+12 kolommen, drie lijnen waar alles aan hangt (kolom 1, 5 en 9). Sectieruimte wisselt bewust:
+hero is één gepinde viewport, de wand ademt ruim, de feiten zitten krap.
+
+### Vorm
+
+Eén regel: **vierkant**. Geen afgeronde hoeken, behalve de knop (een kaartje: afgeronde
+inkepingen). Het kijkgat is altijd een vierkant.
+
+### Beweging
+
+Eén easing (`expo.out`-achtig, `cubic-bezier(.16,1,.3,1)`), één klok (GSAP-ticker). Groot
+beweegt traag (900 ms), klein snel (250 ms). Openen gebeurt altijd met een clip-path vanuit een
+vierkantje.
+
+### Compositie
+
+```
+1. HET KIJKGAT (scene, gepind, 250vh scroll)
+┌──────────────────────────────────────────┐
+│                                          │  nachtzwart
+│                   ▪  ← 1 cm², showreel   │
+│                 1 cm² · ware grootte     │
+│                                          │
+│ Verwondering op de          Boek ons ▸   │  Rye + Bricolage, onderin
+│ vierkante centimeter                     │
+└──────────────────────────────────────────┘
+scroll → het vierkant groeit tot full bleed; de kop schuift op en wordt crème op beeld
+
+2. DE WAND (gallery wall: luiken van verschillende maten, niet drie gelijke kaarten)
+┌────────────┐ ┌──────┐
+│  ▪         │ │  ▪   │   elk luik: gevelfoto, gesloten; een kijkgat met de videolus
+│ BOMBARDO   │ │MORNA │   hover/focus/in beeld op de telefoon: het gat zwaait open tot het hele luik
+│ 15 min · 45│ └──────┘   label: naam (Rye), wat het is, duur/publiek/rondes
+└────────────┘
+
+3. DE FEITEN (data, krap)        4. DE MAKERS (asymmetrisch paar)    5. FINALE (affiche)
+685 speeldagen · 14 landen       foto door een groot vierkant         "Boek een kijkje"
+                                                                      reuzegroot, rode knop
+```
+
+Voor de proef bouwen we **1 en 2**. 3 tot en met 5 volgen als de proef bevalt.
+
+### Telefoon (390 px)
+
+Het kijkgat groeit nog steeds met scrollen (geen hover nodig). De wand wordt één kolom; een luik
+zwaait open zodra het midden in beeld staat. Tikdoelen minimaal 44 px.
+
+### Minder beweging
+
+Geen pin en geen groei: het kijkgat staat al half open met een stilstaand beeld; de luiken zijn
+open met een foto; alle tekst direct zichtbaar.
+
+## Genericiteitstoets
+
+- "Zou een generiek model hier uitkomen?" Een donkere site met video en oranje knop: ja. Daarom
+  rood en crème uit het logo in plaats van oranje, en Rye in plaats van alleen Bebas.
+- Gecentreerde hero boven een kleurverloop (de eerste /kermis-poging): vervangen door één
+  vierkantje in het zwart.
+- Drie gelijke kaarten: vervangen door luiken van verschillende maten.
+- Eyebrow boven elke kop: geschrapt.
+
+---
+
+# /home-3: De aanprijzer (derde homepage, proef; verwijderd op 3 december 2026, de secties "Sinds 2008 op pad" en "Het gezelschap" leven voort op /home-4)
+
+Gekozen uit drie geschetste concepten (aanprijzer, karavaan, klokbord) op 2 december 2026.
+Vrij in stijl, met rood en goud van het logo. De huidige homepage en /home-nieuw blijven staan.
+
+## Concept Card
+
+```
+Idee:        de homepage is de aanprijzer: hij roept de wonderen een voor een om in letters
+             van gloeilampjes, zoals op het front van een kermiskraam, en bij elke naam licht
+             de voorstelling erachter op.
+Metafoor:    de parade voor de kraam; lichtreclame met gloeilampen.
+Signatuur:   lampjesborden (svg-tekst, de omtrek als een snoer lampjes). Een bord gaat aan
+             als het midden in beeld komt: de lampjes springen van links naar rechts aan en
+             lopen daarna rond. Eén aanstuurder: in beeld = aan.
+Emotie:      "Dames en heren!": nieuwsgierig, warm licht in een donkere avond.
+Werkwoord:   aangaan. Dingen schuiven niet in beeld; ze gaan aan, lampje voor lampje.
+Screenshot:  BOMBARDO in brandende lampjesletters over de nachtfoto van de kraam.
+```
+
+## Art direction
+
+- **Palet:** nachtzwart `#0c0a09` (grond), affichecrème `#f1ebbf` (inkt), vergeeld `#b8b18c`
+  (gedempt), bordrood `#b42428` (vlakken, gloed), lampgoud `#e9c46a` (lampjes, lijnen).
+- **Type:** Bebas Neue voor de lampjesborden en koppen (smal, dus veel lampjes per letter),
+  Bricolage Grotesque voor tekst.
+- **Ritme:** een opening (poster), dan per voorstelling een eigen scherm (full-bleed beeld met
+  een bord), dan feiten en speeldagen (data), het gezelschap (asymmetrisch paar) en een
+  afsluiter (poster). Elk blok een andere indeling.
+- **Vorm:** foto's zonder hoeken, knoppen als rode pil (huisstijl), lampjes alleen op de borden
+  en op "Boek ons" in de header.
+- **Beweging:** aangaan in sprongen (steps), rondlopen in rust (stappen van een derde lampje),
+  foto's lichten op en zakken een fractie terug. Bij "minder beweging": borden branden,
+  niets loopt, niets springt.
+
+## Genericiteitstoets
+
+Een gewone kaartengrid voor voorstellingen is vervangen door een omroep: elke voorstelling een
+eigen scherm met een eigen bord. De hero is geen video met een kop, maar een bord.
+
+## /home-3: besluiten tijdens de bouw
+
+- Het bord is een component (LichtBord): de tekst staat als data-tekst op het bord, het script tekent
+  de letters als SVG (rode vlakken, gouden lampjes op de omtrek), past ze in het vak op een of twee
+  regels, en zet het bord aan zodra het midden in beeld komt. Het bord is decoratie (aria-hidden); de
+  kop ernaast draagt dezelfde woorden als tekst.
+- Ensemble is een bundel, geen voorstelling: in de omroep krijgt het een korte tussenregel in plaats
+  van een eigen scherm.
+- Per voorstelling de eerste alinea uit EmDash (max. drie regels); elk derde scherm is gesplitst
+  (beeld rechts) om het ritme te breken. Op telefoons speelt geen filmlus (data), op grotere schermen
+  wel, alleen zolang het bord brandt.
+- Rust: het rondlopen van de lampjes is de enige beweging in rust, alleen op een brandend bord in beeld.
+- Lampjes (na feedback, 2 december 2026): dezelfde maten als de "Boek ons"-knop in de header. Kleine
+  lampjes (ongeveer 3 px) langs de omtrek van de letter, zo'n vijf lampjes uit elkaar, gedimd wit; brandend
+  loopt ieder derde lampje rond, iets groter en fel wit met gloed (0,45 s per ronde, als de knop). De
+  letter is Bebas Neue met een eigen rode rand van 6% van de korpsgrootte, zodat hij steviger staat en
+  de lampjes in het bord zitten. Bij minder beweging branden alle lampjes fel en loopt er niets.
+- Huisstijlregel blijft: de lampjesrand op knoppen alleen op "Boek ons" in de header (de critic vroeg
+  dat op alle rode knoppen; bewust niet gedaan).
+- Geprobeerd en teruggedraaid: één rij lampjes over het midden van elke letterhaal (middenlijn uitgerekend
+  met een skelet op een canvas). Dat werd niet mooi; de lampjes blijven langs de omtrek.
+- Gekozen na schets (2 december 2026), variant A "Lichtkader": de lampjes zaten op de letters ten koste
+  van de leesbaarheid. Nu is de titel gewone tekst in crème (--k-inkt) met een rode geschilderde
+  schaduw, in een kader van kleine lampjes dat het script strak om de langste regel tekent. Lampjes en
+  looplicht als de "Boek ons"-knop: gedimd wit, ieder derde lampje loopt rond (0,45 s), aangaan van
+  links naar rechts in sprongen. Dit vervangt de lampjes langs de letteromtrek hierboven.
+
+---
+
+# De homepage (/), was /home-4: eigen mix van Jordi, 3 december 2026
+
+Op 3 december 2026 is de oude homepage verwijderd en is /home-4 naar / verplaatst. Vertaald naar
+Engels, Duits, Frans en Spaans (machinevertaling, nog na te kijken). Geen noindex meer.
+
+- **Lampjes op alle rode knoppen** (besluit van Jordi na de jury, 3 december 2026): op /home-4 krijgt
+  elke rode knop (`.btn--accent`) een ring lampjes zoals "Boek ons" in de header: gedimd in rust, ieder
+  derde lampje loopt rond bij aanwijzen of toetsenbordfocus. Het paginascript tekent de ring op maat van
+  de knop (een lampje per ongeveer 14 px). Dit wijkt af van huisstijlregel 2; site-breed doorvoeren
+  is een aparte stap (snippet en stijlregel naar alle pagina's).
+- **Opening:** kop op `--display-2` (twee regels op een laptop), zodat beide knoppen in het eerste
+  scherm staan. Kop en openingstekst komen meteen in beeld, zonder animatie (laadtijd).
+- **Film in de opening:** op telefoons, bij databesparing en bij "minder beweging" alleen een stilstaand
+  beeld uit de film (`/images/showreel-lus-still.jpg`, poster); de filmloop van 4,5 MB laadt dan niet.
+- **Titels in twee niveaus** (3 december 2026): affiche (crème met rode schaduw) alleen voor de opening en
+  de lampjesborden; alle sectietitels één kleur crème (`--k-inkt`) zonder schaduw. Geen tweekleurige titels.
+- **Ensemble-bord** groter (tot 7rem), maar kleiner dan het slotbord, dat het grootste blijft.
+- **Voorstellingskaart** (was WandKaart): de film opent bij aanwijzen als een kijkgat,
+  van een vierkantje van ongeveer een centimeter in het midden tot de hele kaart, terwijl het beeld van 1,3
+  naar 1 zoomt. Het openen begint traag, zodat het vierkantje te zien is. Bij minder beweging staat de film
+  er meteen.
+- **/home-nieuw verwijderd** (3 december 2026, op verzoek van Jordi). Terug te halen uit de geschiedenis in sitereal.
+- **Wand zonder panorama:** paren die afwisselen, breed + smal en smal + breed; een losse laatste kaart staat
+  gecentreerd. Volgorde: `jaar_van_productie` uit EmDash, nieuwste eerst.
+- **Opgeruimd na /kermis** (3 december 2026): de componenten Kijkgat, Luik en KermisKraam, de afbeeldingen
+  in `public/images/kermis/`, het lettertype Rye en de kermisvariabelen. Alleen `--k-inkt` (affichecrème)
+  blijft, in de groep Kleuren: de titels en lichtborden gebruiken hem.
+- **Na jury-ronde 3** (3 december 2026):
+  - Paginakoppen (H1) op alle pagina's in affichestijl: `.display-title--affiche` (crème met rode schaduw).
+  - Pagina-overgang als kijkgat: de nieuwe pagina opent vanuit een vierkantje in het midden, de header
+    blijft staan (snippet "Pagina-overgang kijkgat", cross-document View Transitions; zonder steun gewoon laden).
+  - Voorstellingskaart: een film die wazig begint, start verderop (lijst `BEGIN` in het script van het
+    component; nu Drown the clown op 6 s). Netter is later een veld in EmDash.
+  - Homepage: geen vlak achter "Bekijk de voorstellingen", speeldagen over de volle breedte, geen lijn en
+    lege strook boven het slotbord.
+- **Footer in de kermisstijl** (3 december 2026, hele site): warme donkere grond (`--neutral`) in plaats
+  van zwart, bovenaan de golvende tentrand van de header in spiegelbeeld (met dezelfde lichte rand),
+  nieuwsbrief zonder kaart met titel in crème, invulvelden als donkere vlakken met een lijn die goud wordt
+  bij focus en een gouden vinkje, kolomkoppen als labels met sterretje, links met de gouden lijn.
+- **Menu** (3 december 2026): menulinks zonder zijruimte (36 px tussen de items). Onder het woord een rij
+  kleine lampjes zoals op "Boek ons": bij aanwijzen springen ze van links naar rechts aan en loopt ieder
+  derde lampje; onder de huidige pagina branden ze stil.
+- **Slotkop en Ensemble-bord** (3 december 2026): de afsluiter heeft een zichtbare kop in afficheletters
+  (crème met rode schaduw, even groot als de kop van de opening), zonder bord of lampjes. Het Ensemble-bord
+  blijft een lampjesbord (LichtBord). Het geschilderde uithangbord is geprobeerd en afgewezen.
+- **Voorstellingspagina's in lijn met de homepage** (3 december 2026, component ShowDetail): feitenbalk met
+  getallen in afficheletters boven een woord (minuten, kijkers tegelijk, leeftijd), die optellen; "Ontdek ook"
+  met dezelfde Voorstellingskaarten als de homepage (3/2/1 kolommen, nieuwste eerst); logo groter en scheef;
+  minder lege ruimte. Lampjes op alle rode knoppen site-breed (snippet "Lampjes op rode knoppen", stijl in het
+  sjabloon). Boekingsblok (BookingForm, ook op contact): titel in crème zonder afbreken, portret van Douwe.
+  De velden rondes en minuten per ronde zijn uit EmDash verwijderd en worden nergens meer gebruikt.
+- **Over ons in lijn met de homepage** (3 december 2026): titels in crème, overal de warme donkere grond
+  (geen zwarte banden of lijnen tussen secties). Waarden zonder nummers en zonder kaarten: een dunne gouden
+  lijn boven elke waarde, de naam in crème. Cijfers zoals op de homepage (crème met rode schaduw, gouden lijn,
+  optellen), naast elkaar op elk scherm. De tijdlijn (mijlpalen) is eraf gehaald. "Zo werken we" volgt het
+  verhaal zonder eigen ruimte bovenaan, zodat er geen dubbele witruimte tussen zit. Vier foto's scheef als afdrukken op een bord (zoals op de
+  voorstellingspagina's) in plaats van de collage. Onderaan het component Afsluiter.
+- **Afsluiter als component** (3 december 2026, component Afsluiter): de slotsectie van de homepage staat nu
+  één keer, op de homepage en op Over ons. De feiten (duur en publiek, van kort tot lang) komen uit de
+  stats-rij van de bron Speellijst overzicht (duurMin, duurMax, pubMin, pubMax; Ensemble telt niet mee).
+- **Speellijst uit EmDash** (3 december 2026): EmDash weigert soms een paar van de ~800 losse verzoeken voor
+  de koppelingen. Zo'n verzoek wordt nu tot vier keer opnieuw gesteld; komen er dan nog koppelingen niet
+  binnen, dan gebruikt de build de laatste volledige lijst in plaats van een halve (handmatige aanpassing in
+  src/data/sources/emdash-speellijst.js).
+- **Over ons: Douwe en Jordi** (3 december 2026): onder "Ons verhaal" staan Douwe (oprichter) en Jordi
+  (kunstenaar) elk met het ronde portret met gouden ring (public/images/douwe-portret.jpg en
+  jordi-portret.jpg, uit dezelfde foto bij het kanon) en hun eigen twee zinnen, met daaronder over de hele
+  breedte de regel over de Circustheaterdagen en Carnivale Groningen. De voorstellingen in het verhaal
+  linken naar hun pagina (in elke taal naar de pagina in die taal). De foto bij het verhaal is een afdruk
+  zoals de vier foto's verderop.
+- **Boekingspagina /boeken, fase 1** (3 december 2026): "Stel je programma samen" in vijf stappen (Acts,
+  Decoraties, Waar en wanneer, Jij, Overzicht) met sitereal's eigen formulierstappen (controle per stap).
+  Acts en decoraties zijn allebei optioneel. Ensemble staat bovenaan over de volle breedte en telt als vijf
+  acts; het is Ensemble of losse acts (met Ensemble aan worden de losse acts grijs en onkiesbaar). Decoraties
+  komen uit de verhuurcollectie met prijsindicatie; prijzen van voorstellingen op aanvraag. Naast het formulier
+  het crème toegangskaartje "Jouw programma" (acts, speeldagen, decoraties); op tablet en telefoon een balk
+  onderin. Onder het formulier "Ze vragen ons terug": de festivals die ons de meeste jaren boekten, berekend in
+  de bron Speellijst overzicht (opties en onze eigen Carnivale Groningen tellen niet). Formulier form-boeken
+  mailt naar info@circusdrome.nl. Script: snippet "Programma samenstellen". "Boek ons", de homepageknop, de
+  afsluiter en de verhuurknoppen gaan naar /boeken; "Offerte aanvragen" op een verhuurkaart vinkt dat item aan
+  (data-book-decor). Overal "zo snel mogelijk" in plaats van "binnen twee werkdagen".
+- **Eén plek om te boeken** (3 december 2026): het oude boekingsformulier (component BookingForm, op contact en
+  onder elke voorstellingspagina) is vervangen door een crème kaartje "Stel je programma samen" met de vier
+  stappen en een knop naar /boeken; op een voorstellingspagina "Boek deze voorstelling", met die act al
+  aangevinkt. Ook "Boek deze voorstelling" bovenaan de voorstellingspagina gaat naar /boeken. Het oude formulier
+  (form-oa321l) en zijn adres zijn weg. Stap 3 en 4 van /boeken heten "Je evenement" en "Je gegevens".
+- **Referenties op /boeken** (3 december 2026): "Festivals die ons jaar na jaar terugvragen" toont acht festivals
+  die Circusdrome zelf koos (Olala, Tentaculaires (vroeger Fête dans la ville), Noorderzon, Sint Rosa Festival,
+  Cir&Co, León vive la Magia, Sinksen, Theater aan Twater). De keuze staat in de bron Speellijst overzicht
+  (REFERENTIES); het aantal jaren rekent de bron uit de speellijst uit. Een festival met meerdere namen in EmDash
+  telt samen: Tentaculaires = Fête dans la ville + La Rue est à Amiens + Les Tentaculaires + Tentaculaires.
+  León vive la Magia telt ook "Festival de Magia" (León) mee: dat is dezelfde, onder een verkeerde naam.
+- **Oude voorstellingen op de speellijst** (3 december 2026): voorstellingen die niet meer gespeeld worden
+  (Davido's Circustheater, De Clown) en presentaties ("Circusdrome") staan niet als voorstelling in EmDash. Een
+  boeking zonder gekoppelde voorstelling krijgt op de speellijst de naam uit haar titel ("Voorstelling –
+  Evenement"), als gewone tekst zonder link (GigRow). Ze tellen mee in de cijfers.
+- **Boekingsblok op voorstellingspagina's** (3 december 2026, component BookingForm): de kop noemt de voorstelling
+  ("Bombardo op jouw festival?"); links het cijfer uit de speellijst, de compacte lijst "Ze vragen ons terug"
+  (dezelfde acht festivals als op /boeken, met link en aantal jaren) en Douwe; rechts het crème kaartje met de
+  feiten van die voorstelling (duur, kijkers, leeftijd) en de technische fiche, plus de knop naar /boeken.
+- **Footer** (3 december 2026): de nieuwsbrief als één smalle band ("Nieuws van de karavaan": velden en knop op
+  één rij, op de telefoon onder elkaar met eerst het vinkje en dan de knop), daaronder logo met tagline en
+  social-icoontjes en drie kolommen: Circusdrome (Voorstellingen, Speellijst, Over ons, Verhuur), Boeken &
+  contact (Boek ons, mail, telefoon, adres), Stichting (Organisatie (ANBI), Pers, Privacyverklaring), en één
+  onderste regel (copyright links, terug naar boven rechts). De zwevende social-balk rechts is weg. De pagina
+  /speellijst heet overal "Speellijst" (een tussenstap met "Tour" is teruggedraaid); in het Engels "Tour dates",
+  Duits "Tourdaten", Frans "Tournée", Spaans "Gira". Nieuwe pagina /privacy (privacyverklaring).

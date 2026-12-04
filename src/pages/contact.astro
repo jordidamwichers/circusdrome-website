@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/PlainBase.astro';
+import MainLayout from '../layouts/MainLayout.astro';
+import BookingForm from '../components/BookingForm.astro';
+import { Image } from 'astro:assets';
+import _img_morna_wagen_publiek_1cqs338 from '../../public/images/morna-wagen-publiek.jpg';
+import '../styles/generated/framework.css';
+import '../styles/generated/global.css';
+import '../styles/generated/templates/tpl-mwtp7yvl-1.css';
+import '../styles/generated/pages/contact.css';
+import '../styles/generated/popups/film-modal.css';
+import '../styles/generated/popups/pop-mwumc74j-1.css';
+import '../styles/generated/snippets/snip-pagina-overgang-kijkgat.css';
+import '../styles/generated/lang-switch.css';
+import FilmModalPopup from '../components/popups/FilmModalPopup.astro';
+import LanguageSuggestionPopup from '../components/popups/LanguageSuggestionPopup.astro';
+import DonkerVanafHetEersteBeeldSnippet from '../components/snippets/DonkerVanafHetEersteBeeldSnippet.astro';
+---
+<Base title="Contact" description="Neem contact op met Circusdrome of vraag direct een boeking aan voor je festival of evenement. We reageren zo snel mogelijk." image="https://nieuw.circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://nieuw.circusdrome.nl/contact" lang="nl">
+  <Fragment slot="head">
+    <link rel="icon" href="/favicon.svg?v=cc4296c154" type="image/svg+xml" />
+    <meta name="theme-color" content="#b42428" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta name="author" content="Circusdrome" />
+    <link rel="privacy-policy" href="/privacy" />
+    <link rel="alternate" hreflang="nl" href="https://nieuw.circusdrome.nl/contact" />
+    <link rel="alternate" hreflang="en" href="https://nieuw.circusdrome.nl/en/contact" />
+    <link rel="alternate" hreflang="de" href="https://nieuw.circusdrome.nl/de/contact" />
+    <link rel="alternate" hreflang="fr" href="https://nieuw.circusdrome.nl/fr/contact" />
+    <link rel="alternate" hreflang="es" href="https://nieuw.circusdrome.nl/es/contact" />
+    <link rel="alternate" hreflang="x-default" href="https://nieuw.circusdrome.nl/contact" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <script is:inline>(function(){var d=document.documentElement;if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.setAttribute('data-motion-armed','');var s=document.createElement('style');s.textContent='[data-motion-armed] [data-motion],[data-motion-armed] [data-motion-stagger] *{opacity:0}';document.head.appendChild(s);setTimeout(function(){d.removeAttribute('data-motion-armed')},2500)})();</script>
+    <DonkerVanafHetEersteBeeldSnippet />
+  </Fragment>
+  <MainLayout>
+    <section class="contact-hero" builder-data-element="section" data-hero="">
+      <div class="contact-hero__media" builder-data-element="div">
+        <Image src={_img_morna_wagen_publiek_1cqs338} widths={[480, 768, 1200, 1600, 2000]} class="contact-hero__image" builder-data-element="image" alt="Een speler van Morna vertelt vanuit de deur van de woonwagen aan een groot publiek op een festival" sizes="(min-width: 48.0625rem) 65vw, 100vw" loading="eager" fetchpriority="high" />
+      </div>
+      <div class="contact-hero__overlay" builder-data-element="div" aria-hidden="true"></div>
+      <div class="contact-hero__container" builder-data-element="container">
+        <div class="contact-hero__head" builder-data-element="div">
+          <p class="contact-hero__label eyebrow" builder-data-element="text" data-motion="fade" data-motion-trigger="load">Contact</p>
+          <h1 class="contact-hero__title display-title display-title--affiche" builder-data-element="heading" data-motion="rise" data-motion-trigger="load" data-motion-delay="150">Laten we praten</h1>
+          <p class="contact-hero__lead" builder-data-element="text" data-motion="rise" data-motion-trigger="load" data-motion-delay="300">Een boeking, een vraag of gewoon kennismaken? Neem contact op met Douwe, hij hoort graag van je en leest alles zelf.</p>
+        </div>
+        <ul class="contact-cards" builder-data-element="div" data-motion="rise" data-motion-trigger="load" data-motion-delay="450" data-motion-stagger="100">
+          <li class="contact-card" builder-data-element="div">
+            <svg class="contact-card__icon" builder-data-element="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="lucide:mail"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg>
+            <p class="contact-card__term" builder-data-element="text">E-mail</p>
+            <a class="contact-card__value" builder-data-element="link" href="mailto:info@circusdrome.nl">info@circusdrome.nl</a>
+          </li>
+          <li class="contact-card" builder-data-element="div">
+            <svg class="contact-card__icon" builder-data-element="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="lucide:phone"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></svg>
+            <p class="contact-card__term" builder-data-element="text">Telefoon</p>
+            <a class="contact-card__value" builder-data-element="link" href="tel:+31654604996">+31 (0)6 54 604 996</a>
+          </li>
+          <li class="contact-card" builder-data-element="div">
+            <svg class="contact-card__icon" builder-data-element="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="lucide:map-pin"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></svg>
+            <p class="contact-card__term" builder-data-element="text">Post</p>
+            <p class="contact-card__value" builder-data-element="text">Stichting Circusdrome<br>van Schendelstraat 7A<br>9721 GV Groningen</p>
+          </li>
+        </ul>
+      </div>
+      <p class="contact-hero__credit" builder-data-element="text">Foto: Corné Sparidaens</p>
+    </section>
+    <BookingForm title="Haal het circus naar je festival" />
+  </MainLayout>
+  <script is:inline src="/scripts/snippets/snip-smooth-scroll-and-magnetic-buttons.js"></script>
+  <script is:inline src="/scripts/snippets/snip-cinematic-video-and-hero-scroll.js"></script>
+  <script is:inline src="/scripts/snippets/snip-booking-prefill.js"></script>
+  <script is:inline src="/scripts/snippets/snip-sterren-scheef.js"></script>
+  <script is:inline src="/scripts/snippets/snip-cijfers-tellen-op.js"></script>
+  <script is:inline src="/scripts/snippets/snip-lampjes-op-rode-knoppen.js"></script>
+  <script is:inline src="/scripts/snippets/snip-programma-samenstellen.js"></script>
+  <FilmModalPopup />
+  <LanguageSuggestionPopup />
+  <script is:inline src="/scripts/nav.js" defer></script>
+  <script is:inline src="/scripts/motion.js" defer></script>
+  <script is:inline src="/scripts/popup.js" defer></script>
+  <script is:inline src="/scripts/lang-switch.js" defer></script>
+</Base>

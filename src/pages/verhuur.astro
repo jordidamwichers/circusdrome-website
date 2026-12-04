@@ -1,0 +1,202 @@
+---
+import Base from '../layouts/PlainBase.astro';
+import MainLayout from '../layouts/MainLayout.astro';
+import RentalCard from '../components/RentalCard.astro';
+import { Image } from 'astro:assets';
+import _img_hero_tent_bsv57z from '../../public/images/verhuur/hero-tent.jpg';
+import '../styles/generated/framework.css';
+import '../styles/generated/global.css';
+import '../styles/generated/templates/tpl-mwtp7yvl-1.css';
+import '../styles/generated/pages/verhuur.css';
+import '../styles/generated/popups/film-modal.css';
+import '../styles/generated/popups/pop-mwumc74j-1.css';
+import '../styles/generated/snippets/snip-pagina-overgang-kijkgat.css';
+import '../styles/generated/lang-switch.css';
+import FilmModalPopup from '../components/popups/FilmModalPopup.astro';
+import LanguageSuggestionPopup from '../components/popups/LanguageSuggestionPopup.astro';
+import DonkerVanafHetEersteBeeldSnippet from '../components/snippets/DonkerVanafHetEersteBeeldSnippet.astro';
+import verhuurEntriesData from "../data/verhuur.json";
+import verhuur2EntriesData from "../data/verhuur.json";
+import verhuur3EntriesData from "../data/verhuur.json";
+import verhuur4EntriesData from "../data/verhuur.json";
+import verhuur5EntriesData from "../data/verhuur.json";
+let verhuurEntries: Record<string, any>[] = verhuurEntriesData;
+verhuurEntries = verhuurEntries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.categorie ?? e.categorie)) === "tenten");
+verhuurEntries = verhuurEntries.sort((a, b) => 1 * ((x, y) => typeof x === 'number' && typeof y === 'number' ? x - y : ((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(x).localeCompare(((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(y)))((a.data?.volgorde ?? a.volgorde), (b.data?.volgorde ?? b.volgorde)));
+let verhuur2Entries: Record<string, any>[] = verhuur2EntriesData;
+verhuur2Entries = verhuur2Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.categorie ?? e.categorie)) === "woonwagens");
+verhuur2Entries = verhuur2Entries.sort((a, b) => 1 * ((x, y) => typeof x === 'number' && typeof y === 'number' ? x - y : ((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(x).localeCompare(((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(y)))((a.data?.volgorde ?? a.volgorde), (b.data?.volgorde ?? b.volgorde)));
+let verhuur3Entries: Record<string, any>[] = verhuur3EntriesData;
+verhuur3Entries = verhuur3Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.categorie ?? e.categorie)) === "entrees");
+verhuur3Entries = verhuur3Entries.sort((a, b) => 1 * ((x, y) => typeof x === 'number' && typeof y === 'number' ? x - y : ((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(x).localeCompare(((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(y)))((a.data?.volgorde ?? a.volgorde), (b.data?.volgorde ?? b.volgorde)));
+let verhuur4Entries: Record<string, any>[] = verhuur4EntriesData;
+verhuur4Entries = verhuur4Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.categorie ?? e.categorie)) === "decors");
+verhuur4Entries = verhuur4Entries.sort((a, b) => 1 * ((x, y) => typeof x === 'number' && typeof y === 'number' ? x - y : ((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(x).localeCompare(((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(y)))((a.data?.volgorde ?? a.volgorde), (b.data?.volgorde ?? b.volgorde)));
+let verhuur5Entries: Record<string, any>[] = verhuur5EntriesData;
+verhuur5Entries = verhuur5Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.categorie ?? e.categorie)) === "overig");
+verhuur5Entries = verhuur5Entries.sort((a, b) => 1 * ((x, y) => typeof x === 'number' && typeof y === 'number' ? x - y : ((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(x).localeCompare(((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(y)))((a.data?.volgorde ?? a.volgorde), (b.data?.volgorde ?? b.volgorde)));
+---
+<Base title="Verhuur" description="Huur een stukje circus: theatertenten, nostalgische woonwagens, entrees met lampenbogen, circusdecors, tribunes en een draaiorgel. Voor binnen en buiten, op iedere locatie." image="https://nieuw.circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://nieuw.circusdrome.nl/verhuur" lang="nl">
+  <Fragment slot="head">
+    <link rel="icon" href="/favicon.svg?v=cc4296c154" type="image/svg+xml" />
+    <meta name="theme-color" content="#b42428" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta name="author" content="Circusdrome" />
+    <link rel="privacy-policy" href="/privacy" />
+    <link rel="alternate" hreflang="nl" href="https://nieuw.circusdrome.nl/verhuur" />
+    <link rel="alternate" hreflang="en" href="https://nieuw.circusdrome.nl/en/verhuur" />
+    <link rel="alternate" hreflang="de" href="https://nieuw.circusdrome.nl/de/verhuur" />
+    <link rel="alternate" hreflang="fr" href="https://nieuw.circusdrome.nl/fr/verhuur" />
+    <link rel="alternate" hreflang="es" href="https://nieuw.circusdrome.nl/es/verhuur" />
+    <link rel="alternate" hreflang="x-default" href="https://nieuw.circusdrome.nl/verhuur" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <script is:inline>(function(){var d=document.documentElement;if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.setAttribute('data-motion-armed','');var s=document.createElement('style');s.textContent='[data-motion-armed] [data-motion],[data-motion-armed] [data-motion-stagger] *{opacity:0}';document.head.appendChild(s);setTimeout(function(){d.removeAttribute('data-motion-armed')},2500)})();</script>
+    <DonkerVanafHetEersteBeeldSnippet />
+  </Fragment>
+  <MainLayout>
+    <section class="rent-hero" builder-data-element="section" data-hero="">
+      <div class="rent-hero__media" builder-data-element="div">
+        <Image src={_img_hero_tent_bsv57z} widths={[480, 768, 1200, 1600, 2000]} class="rent-hero__image" builder-data-element="image" alt="Het dak van een circustent van binnen, met rode en witte banen en lichtjes" sizes="100vw" loading="eager" fetchpriority="high" />
+      </div>
+      <div class="rent-hero__overlay" builder-data-element="div" aria-hidden="true"></div>
+      <div class="rent-hero__container" builder-data-element="container">
+        <div class="rent-hero__content" builder-data-element="div">
+          <p class="rent-hero__label eyebrow" builder-data-element="text" data-motion="fade" data-motion-trigger="load">Verhuur</p>
+          <h1 class="rent-hero__title display-title display-title--affiche" builder-data-element="heading" data-motion="rise" data-motion-trigger="load" data-motion-delay="150">Het circus te huur</h1>
+          <p class="rent-hero__lead" builder-data-element="text" data-motion="rise" data-motion-trigger="load" data-motion-delay="300">Een personeelsfeest in paradesfeer, een televisie-uitzending in een circusdecor of een festival à la Carnivale. Circusdrome verhuurt exclusieve theatertenten, woonwagens en circusdecoraties — voor binnen en buiten, op iedere locatie.</p>
+          <div class="rent-hero__actions" builder-data-element="flex" data-motion="rise" data-motion-trigger="load" data-motion-delay="450">
+            <a class="rent-hero__cta btn btn--accent btn--pill btn--l" builder-data-element="button" href="#aanbod" data-magnetic="">Bekijk het aanbod</a>
+            <a class="rent-hero__brochure btn btn--white btn--text btn--l onderlijn" builder-data-element="button" href="/downloads/circusdrome-verhuur-brochure.pdf" download="">Download de brochure</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <nav class="rent-cats" builder-data-element="div" id="aanbod" aria-label="Verhuur per categorie">
+      <ul class="rent-cats__list" builder-data-element="div" role="list">
+        <li builder-data-element="div">
+          <a class="rent-cats__link" builder-data-element="link" href="#tenten">Tenten</a>
+        </li>
+        <li builder-data-element="div">
+          <a class="rent-cats__link" builder-data-element="link" href="#woonwagens">Woonwagens</a>
+        </li>
+        <li builder-data-element="div">
+          <a class="rent-cats__link" builder-data-element="link" href="#entrees">Entrees</a>
+        </li>
+        <li builder-data-element="div">
+          <a class="rent-cats__link" builder-data-element="link" href="#decors">Pistes &amp; decors</a>
+        </li>
+        <li builder-data-element="div">
+          <a class="rent-cats__link" builder-data-element="link" href="#overig">Tribunes &amp; meer</a>
+        </li>
+      </ul>
+    </nav>
+    <section class="rent-group" builder-data-element="section" id="tenten">
+      <div class="rent-group__container" builder-data-element="container">
+        <div class="rent-group__header" builder-data-element="div">
+          <p class="rent-group__label eyebrow" builder-data-element="text" data-motion="fade">Tenten</p>
+          <h2 class="rent-group__title display-title" builder-data-element="heading" data-motion="rise">Theatertenten</h2>
+          <p class="rent-group__intro" builder-data-element="text" data-motion="rise" data-motion-delay="120">Tenten met nostalgische houten fronten: als minitheater, kassa of bar — of als complete circustent.</p>
+        </div>
+        <ul class="rent-grid" builder-data-element="div" role="list" data-motion="rise" data-motion-stagger="80">
+          {verhuurEntries.map((item) => (
+            <li class="rent-grid__item" builder-data-element="div">
+              <RentalCard item={item} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+    <section class="rent-group" builder-data-element="section" id="woonwagens">
+      <div class="rent-group__container" builder-data-element="container">
+        <div class="rent-group__header" builder-data-element="div">
+          <p class="rent-group__label eyebrow" builder-data-element="text" data-motion="fade">Woonwagens</p>
+          <h2 class="rent-group__title display-title" builder-data-element="heading" data-motion="rise">Woonwagens</h2>
+          <p class="rent-group__intro" builder-data-element="text" data-motion="rise" data-motion-delay="120">Nostalgische houten woonwagens als minitheater, kassa of verkoopwagen.</p>
+        </div>
+        <ul class="rent-grid" builder-data-element="div" role="list" data-motion="rise" data-motion-stagger="80">
+          {verhuur2Entries.map((item) => (
+            <li class="rent-grid__item" builder-data-element="div">
+              <RentalCard item={item} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+    <section class="rent-group" builder-data-element="section" id="entrees">
+      <div class="rent-group__container" builder-data-element="container">
+        <div class="rent-group__header" builder-data-element="div">
+          <p class="rent-group__label eyebrow" builder-data-element="text" data-motion="fade">Entrees</p>
+          <h2 class="rent-group__title display-title" builder-data-element="heading" data-motion="rise">Entrees</h2>
+          <p class="rent-group__intro" builder-data-element="text" data-motion="rise" data-motion-delay="120">Het visitekaartje van je terrein: lampenbogen, circushekken en banners.</p>
+        </div>
+        <ul class="rent-grid" builder-data-element="div" role="list" data-motion="rise" data-motion-stagger="80">
+          {verhuur3Entries.map((item) => (
+            <li class="rent-grid__item" builder-data-element="div">
+              <RentalCard item={item} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+    <section class="rent-group" builder-data-element="section" id="decors">
+      <div class="rent-group__container" builder-data-element="container">
+        <div class="rent-group__header" builder-data-element="div">
+          <p class="rent-group__label eyebrow" builder-data-element="text" data-motion="fade">Pistes &amp; decors</p>
+          <h2 class="rent-group__title display-title" builder-data-element="heading" data-motion="rise">Pistes &amp; decors</h2>
+          <p class="rent-group__intro" builder-data-element="text" data-motion="rise" data-motion-delay="120">Rood velours, gouden baleinen en een verlichte piste: zo wordt elke ruimte een circus.</p>
+        </div>
+        <ul class="rent-grid" builder-data-element="div" role="list" data-motion="rise" data-motion-stagger="80">
+          {verhuur4Entries.map((item) => (
+            <li class="rent-grid__item" builder-data-element="div">
+              <RentalCard item={item} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+    <section class="rent-group" builder-data-element="section" id="overig">
+      <div class="rent-group__container" builder-data-element="container">
+        <div class="rent-group__header" builder-data-element="div">
+          <p class="rent-group__label eyebrow" builder-data-element="text" data-motion="fade">Tribunes &amp; meer</p>
+          <h2 class="rent-group__title display-title" builder-data-element="heading" data-motion="rise">Tribunes &amp; meer</h2>
+          <p class="rent-group__intro" builder-data-element="text" data-motion="rise" data-motion-delay="120">Tribunes, een houten speelvloer, een draaiorgel en circusposters om het geheel compleet te maken.</p>
+        </div>
+        <ul class="rent-grid" builder-data-element="div" role="list" data-motion="rise" data-motion-stagger="80">
+          {verhuur5Entries.map((item) => (
+            <li class="rent-grid__item" builder-data-element="div">
+              <RentalCard item={item} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+    <section class="rent-cta" builder-data-element="section">
+      <div class="rent-cta__container" builder-data-element="container">
+        <p class="rent-cta__label eyebrow" builder-data-element="text" data-motion="fade">Op maat</p>
+        <h2 class="rent-cta__title display-title" builder-data-element="heading" data-motion="rise">Een compleet<br>circusterrein?</h2>
+        <p class="rent-cta__text" builder-data-element="text" data-motion="rise" data-motion-delay="120">Combineer tenten, woonwagens, een entree en tribunes tot je eigen circusterrein. Vertel ons wat je zoekt, dan maken we een voorstel op maat.</p>
+        <div class="rent-cta__actions" builder-data-element="flex" data-motion="rise" data-motion-delay="240">
+          <a class="rent-cta__button btn btn--accent btn--pill btn--l" builder-data-element="button" href="/boeken" data-magnetic="">Vraag een offerte aan</a>
+          <a class="rent-cta__brochure btn btn--white btn--text onderlijn" builder-data-element="button" href="/downloads/circusdrome-verhuur-brochure.pdf" download="">Download de brochure (pdf)</a>
+        </div>
+        <p class="rent-cta__note" builder-data-element="text" data-motion="fade" data-motion-delay="300">De genoemde prijzen zijn een indicatie. Je ontvangt altijd een offerte op maat.</p>
+      </div>
+    </section>
+  </MainLayout>
+  <script is:inline src="/scripts/snippets/snip-smooth-scroll-and-magnetic-buttons.js"></script>
+  <script is:inline src="/scripts/snippets/snip-cinematic-video-and-hero-scroll.js"></script>
+  <script is:inline src="/scripts/snippets/snip-booking-prefill.js"></script>
+  <script is:inline src="/scripts/snippets/snip-sterren-scheef.js"></script>
+  <script is:inline src="/scripts/snippets/snip-cijfers-tellen-op.js"></script>
+  <script is:inline src="/scripts/snippets/snip-lampjes-op-rode-knoppen.js"></script>
+  <script is:inline src="/scripts/snippets/snip-programma-samenstellen.js"></script>
+  <FilmModalPopup />
+  <LanguageSuggestionPopup />
+  <script is:inline src="/scripts/nav.js" defer></script>
+  <script is:inline src="/scripts/motion.js" defer></script>
+  <script is:inline src="/scripts/popup.js" defer></script>
+  <script is:inline src="/scripts/lang-switch.js" defer></script>
+</Base>

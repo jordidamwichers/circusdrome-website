@@ -1,0 +1,225 @@
+---
+interface Props {
+  tekst?: string;
+  meteen?: boolean;
+}
+const { tekst = "Komt dat zien!", meteen = false } = Astro.props;
+---
+<span class="lichtbord" builder-data-element="span" data-tekst={tekst} data-meteen={meteen} aria-hidden="true">
+  <span class="lichtbord__tekst" builder-data-element="span">{tekst}</span>
+</span>
+<style>
+  /* LichtBord */
+  .lichtbord {
+    /* A fairground sign in the same light as the header's "Boek ons": the words in cream with a red painted shadow, clear and calm, inside a frame of small bulbs. Off: dim bulbs. Lit (.is-aan, set when the sign reaches the middle of the screen): the bulbs switch on from left to right in jumps, and every third one runs round the frame. The script draws the frame to fit and hugs the longest line (--bord-breedte), so a long name simply wraps.
+       Size: --bord-maat (the letter size) comes from where the sign is used. The sign is decoration (aria-hidden): the heading beside it carries the same words as text. */
+    --bord-lamp-uit: var(--white-40);
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    inline-size: var(--bord-breedte, auto);
+    max-inline-size: 100%;
+    padding: 0.24em 0.32em 0.2em;
+    font-size: var(--bord-maat, 4rem);
+  }
+
+  .lichtbord__tekst {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1em;
+    font-weight: 400;
+    line-height: 0.9;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    color: var(--k-inkt);
+    text-shadow: 0.045em 0.045em 0 var(--accent);
+  }
+
+  .lichtbord__lampen {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    pointer-events: none;
+
+    & rect {
+      fill: none;
+      stroke-linecap: round;
+    }
+  }
+
+  .lichtbord__rand {
+    /* A thin red line round the board, like the edge of a painted sign. */
+    stroke: var(--accent);
+    stroke-width: 2;
+    opacity: 0.9;
+  }
+
+  .lichtbord__uit {
+    stroke: var(--bord-lamp-uit);
+  }
+
+  .lichtbord__aan {
+    /* Lit: wiped on from left to right in jumps, then every third bulb runs round, bright white with a glow, as on the button. Under reduced motion every bulb simply burns. */
+    stroke: var(--white);
+    filter: drop-shadow(0 0 2px var(--white)) drop-shadow(0 0 7px var(--white-80));
+    clip-path: inset(-20% 101% -20% -1%);
+    animation: lichtbord-loop 0.45s steps(3, end) infinite;
+    animation-play-state: paused;
+    transition: clip-path 0.2s steps(2, end);
+
+    .lichtbord.is-aan & {
+      clip-path: inset(-20% -1% -20% -1%);
+      transition: clip-path 1s steps(10, end);
+    }
+
+    .lichtbord.is-aan.is-in-beeld & {
+      animation-play-state: running;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      stroke-dasharray: 0 3;
+      animation: none;
+      transition: none;
+
+      .lichtbord.is-aan & {
+        transition: none;
+      }
+    }
+  }
+
+  @keyframes lichtbord-loop {
+    to {
+      stroke-dashoffset: -9;
+    }
+  }
+</style>
+<script>
+  // @ts-nocheck — JavaScript; begin the script with // @ts-check to have astro check read it
+  /* LichtBord: draws a frame of bulbs round each sign, fitted to its words, and switches the sign on when it reaches the middle of the screen. A sign with data-meteen="true" (on the first screen) goes on as soon as it is drawn. Under reduced motion every sign is simply lit. Each change sends lichtbord:aan / lichtbord:uit up the page, so a section can follow its sign. The bulbs are spaced as on the header's "Boek ons": a rounded frame whose length is counted in bulbs (three units each), so a dash pattern of 0 3 puts a bulb on every unit and 0 9 lights every third. */
+  const NS = 'http://www.w3.org/2000/svg';
+  const stil = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const borden = [...document.querySelectorAll('.lichtbord')];
+
+  // The component's styles are scoped to its own markup: what the script draws wears the same scope attribute, so those rules reach it.
+  const scope = borden[0] ? [...borden[0].attributes].map((a) => a.name).filter((n) => n.startsWith('data-astro-cid')) : [];
+  const maak = (tag, attrs) => {
+    const el = document.createElementNS(NS, tag);
+    for (const n of scope) el.setAttribute(n, '');
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    return el;
+  };
+
+  // Hug the words: a balanced line break leaves the box as wide as its room, so measure the longest line and fit the frame to it.
+  const pasAan = (bord) => {
+    const tekst = bord.querySelector('.lichtbord__tekst');
+    if (!tekst) return;
+    bord.style.removeProperty('--bord-breedte');
+    const bereik = document.createRange();
+    bereik.selectNodeContents(tekst);
+    const regels = [...bereik.getClientRects()];
+    if (!regels.length) return;
+    const links = Math.min(...regels.map((r) => r.left));
+    const rechts = Math.max(...regels.map((r) => r.right));
+    const stijl = getComputedStyle(bord);
+    const rand = parseFloat(stijl.paddingLeft) + parseFloat(stijl.paddingRight);
+    const schaduw = parseFloat(stijl.fontSize) * 0.05;
+    bord.style.setProperty('--bord-breedte', `${Math.ceil(rechts - links + rand + schaduw + 2)}px`);
+  };
+
+  const teken = (bord) => {
+    pasAan(bord);
+    const w = bord.offsetWidth;
+    const h = bord.offsetHeight;
+    if (!w || !h) return;
+    let svg = bord.querySelector(':scope > .lichtbord__lampen');
+    if (!svg) {
+      svg = maak('svg', { class: 'lichtbord__lampen', 'aria-hidden': 'true', focusable: 'false' });
+      svg.append(maak('rect', { class: 'lichtbord__rand' }), maak('rect', { class: 'lichtbord__uit' }), maak('rect', { class: 'lichtbord__aan' }));
+      bord.prepend(svg);
+    }
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    const fs = parseFloat(getComputedStyle(bord).fontSize) || 64;
+    const lamp = Math.min(Math.max(fs * 0.035, 3), 5); // bulb size, as on the button: about 3 to 5 px
+    const afstand = Math.min(Math.max(fs * 0.13, 12), 20); // from bulb to bulb
+    const binnen = Math.max(lamp + 3, fs * 0.07); // the bulbs sit this far inside the edge
+    const [rand, uit, aan] = svg.querySelectorAll('rect');
+    rand.setAttribute('x', 1);
+    rand.setAttribute('y', 1);
+    rand.setAttribute('width', Math.max(0, w - 2));
+    rand.setAttribute('height', Math.max(0, h - 2));
+    rand.setAttribute('rx', Math.max(8, fs * 0.12));
+    const bw = Math.max(0, w - binnen * 2);
+    const bh = Math.max(0, h - binnen * 2);
+    const rx = Math.max(6, fs * 0.08);
+    const omtrek = 2 * (bw + bh) - (8 - 2 * Math.PI) * rx;
+    const aantal = Math.max(12, Math.round(omtrek / afstand));
+    for (const [r, breedte, patroon] of [[uit, lamp, '0 3'], [aan, lamp * 1.35, '0 9']]) {
+      r.setAttribute('x', binnen.toFixed(1));
+      r.setAttribute('y', binnen.toFixed(1));
+      r.setAttribute('width', bw.toFixed(1));
+      r.setAttribute('height', bh.toFixed(1));
+      r.setAttribute('rx', rx.toFixed(1));
+      r.setAttribute('pathLength', aantal * 3);
+      r.setAttribute('stroke-width', breedte.toFixed(2));
+      r.setAttribute('stroke-dasharray', patroon);
+    }
+    bord.classList.add('is-klaar');
+  };
+
+  const zet = (bord, aan) => {
+    if (bord.classList.contains('is-aan') === aan) return;
+    bord.classList.toggle('is-aan', aan);
+    bord.dispatchEvent(new CustomEvent(aan ? 'lichtbord:aan' : 'lichtbord:uit', { bubbles: true }));
+  };
+
+  const start = () => {
+    for (const bord of borden) teken(bord);
+
+    // Redraw when the room around a sign changes width (a rotated phone, a resized window): it is the room that is watched, since the sign sets its own width.
+    if ('ResizeObserver' in window) {
+      const breedtes = new WeakMap();
+      const ro = new ResizeObserver((entries) => {
+        for (const e of entries) {
+          const w = Math.round(e.contentRect.width);
+          if (breedtes.has(e.target) && breedtes.get(e.target) !== w) {
+            for (const bord of e.target.querySelectorAll(':scope > .lichtbord')) teken(bord);
+          }
+          breedtes.set(e.target, w);
+        }
+      });
+      for (const bord of borden) if (bord.parentElement) ro.observe(bord.parentElement);
+    }
+
+    if (stil || !('IntersectionObserver' in window)) {
+      for (const bord of borden) { bord.classList.add('is-in-beeld'); zet(bord, true); }
+      return;
+    }
+    // On: when the sign reaches the middle band of the screen. Off: once it has left the screen, so it lights up again on the way back.
+    const midden = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) zet(e.target, true);
+    }, { rootMargin: '-32% 0px -32% 0px' });
+    const beeld = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        e.target.classList.toggle('is-in-beeld', e.isIntersecting);
+        if (!e.isIntersecting && e.target.dataset.meteen !== 'true') zet(e.target, false);
+      }
+    });
+    for (const bord of borden) {
+      beeld.observe(bord);
+      if (bord.dataset.meteen === 'true') window.setTimeout(() => zet(bord, true), 300);
+      else midden.observe(bord);
+    }
+  };
+
+  if (borden.length) {
+    const familie = getComputedStyle(borden[0].querySelector('.lichtbord__tekst') || borden[0]).fontFamily;
+    Promise.race([
+      document.fonts.load(`100px ${familie}`),
+      new Promise((r) => window.setTimeout(r, 2500)),
+    ]).then(start, start);
+  }
+</script>
