@@ -5041,9 +5041,8 @@
               "name": "form",
               "attrs": {
                 "builder-data-element": "div",
-                "action": "https://circusdrome.us3.list-manage.com/subscribe/post?u=6f70db581b491bebbf3ba1317&id=fc0dc18588",
+                "action": "/api/nieuwsbrief",
                 "method": "post",
-                "target": "_blank",
                 "accept-charset": "UTF-8"
               },
               "children": [
@@ -5408,6 +5407,19 @@
                   },
                   "text": "Je ontvangt eerst een e-mail om je aanmelding te bevestigen. Afmelden kan altijd, via de link onderaan elke nieuwsbrief.",
                   "id": "p-mwtxjmqw-5020"
+                },
+                {
+                  "tag": "p",
+                  "classes": [
+                    "newsletter__status"
+                  ],
+                  "attrs": {
+                    "builder-data-element": "text",
+                    "role": "status",
+                    "aria-live": "polite"
+                  },
+                  "name": "status",
+                  "id": "p-mx8v9cul-1189"
                 }
               ],
               "id": "form-mwtxjmqw-5001"
@@ -5476,6 +5488,10 @@
             {
               "selector": ".newsletter__submit",
               "css": "/* In the row of fields on a wide screen. When narrow the fields stack and the button comes after the consent box, which has to be ticked first. */\njustify-self: start;"
+            },
+            {
+              "selector": ".newsletter__status",
+              "css": "/* The outcome of a signup, said on the page in the visitor's language: gold when it worked, red-tinted when not. Empty (and taking no room) until then. */\nflex: 1 1 100%;\nmargin: 0;\ncolor: var(--secondary);\n\n&:empty {\n  display: none;\n}\n\n&.is-fout {\n  color: var(--accent-200);\n}\n\n@container newsletter (max-width: 43.99rem) {\n  order: 5;\n}"
             }
           ]
         }
@@ -5925,7 +5941,7 @@
           }
         }
       },
-      "js": "// @ts-check\n/* NewsletterSignup: tells Mailchimp which language the visitor signed up in, so they land in the right language segment\n   (Nederlandstalig, Duitstalig, Franstalig, Engelstalig, Spaanstalig). The hidden field MC_LANGUAGE sets the contact's\n   language in Mailchimp; its value is the page's own language (<html lang>). Without scripts the field stays empty and the\n   contact lands in \"zonder taal\". */\nconst taal = (document.documentElement.lang || '').slice(0, 2).toLowerCase();\nconst mailchimp = { nl: 'nl', en: 'en', de: 'de', fr: 'fr', es: 'es' }[taal] || '';\nfor (const veld of document.querySelectorAll('.newsletter__taal')) {\n  if (veld instanceof HTMLInputElement) veld.value = mailchimp;\n}\n"
+      "js": "// @ts-check\n/* NewsletterSignup: signs up without leaving the page. The form posts to /api/nieuwsbrief, which signs the visitor up\n   through Mailchimp's API with the page's language as the contact's language (the audience's language segments are\n   built on it) and status pending, so Mailchimp sends its confirmation mail. The outcome is said in the status line, in\n   the page's language. Without scripts the form posts the same way and comes back to the page. */\nconst taal = (document.documentElement.lang || '').slice(0, 2).toLowerCase();\nconst code = ['nl', 'en', 'de', 'fr', 'es'].includes(taal) ? taal : 'nl';\n\nconst TEKST = {\n  nl: {\n    ok: 'Bijna klaar! Je krijgt een e-mail van ons: bevestig daarin je aanmelding.',\n    email: 'Dat e-mailadres lijkt niet te kloppen. Kijk het nog even na.',\n    'te-vaak': 'Je hebt je net al aangemeld. Kijk in je mailbox (en de spammap) voor de bevestigingsmail.',\n    fout: 'Er ging iets mis. Probeer het later nog eens, of mail ons op info@circusdrome.nl.',\n  },\n  en: {\n    ok: 'Almost there! We have sent you an email: please confirm your subscription in it.',\n    email: 'That email address does not seem right. Please check it.',\n    'te-vaak': 'You have just signed up. Look in your inbox (and spam folder) for the confirmation email.',\n    fout: 'Something went wrong. Please try again later, or email us at info@circusdrome.nl.',\n  },\n  de: {\n    ok: 'Fast geschafft! Wir haben dir eine E-Mail geschickt: Bitte bestätige darin deine Anmeldung.',\n    email: 'Diese E-Mail-Adresse scheint nicht zu stimmen. Bitte prüfe sie noch einmal.',\n    'te-vaak': 'Du hast dich gerade schon angemeldet. Schau in dein Postfach (und den Spamordner) nach der Bestätigungsmail.',\n    fout: 'Etwas ist schiefgegangen. Versuche es später noch einmal oder schreib uns an info@circusdrome.nl.',\n  },\n  fr: {\n    ok: 'Presque terminé ! Nous vous avons envoyé un e-mail : confirmez-y votre inscription.',\n    email: 'Cette adresse e-mail ne semble pas correcte. Merci de la vérifier.',\n    'te-vaak': 'Vous venez de vous inscrire. Cherchez l’e-mail de confirmation dans votre boîte (et vos spams).',\n    fout: 'Une erreur s’est produite. Réessayez plus tard, ou écrivez-nous à info@circusdrome.nl.',\n  },\n  es: {\n    ok: '¡Casi listo! Te hemos enviado un correo: confirma en él tu suscripción.',\n    email: 'Esa dirección de correo no parece correcta. Revísala, por favor.',\n    'te-vaak': 'Acabas de suscribirte. Busca el correo de confirmación en tu bandeja (y en spam).',\n    fout: 'Algo salió mal. Inténtalo más tarde o escríbenos a info@circusdrome.nl.',\n  },\n}[code];\n\nfor (const veld of document.querySelectorAll('.newsletter__taal')) {\n  if (veld instanceof HTMLInputElement) veld.value = code;\n}\n\nconst zeg = (/** @type {Element | null} */ regel, /** @type {string} */ reden) => {\n  if (!regel) return;\n  regel.textContent = TEKST[reden] ?? TEKST.fout;\n  regel.classList.toggle('is-fout', reden !== 'ok');\n};\n\n/* Back from a signup without scripts: the outcome is in the address. */\nconst uitkomst = new URLSearchParams(location.search).get('nieuwsbrief');\nif (uitkomst) zeg(document.querySelector('.newsletter__status'), uitkomst === 'bevestig' ? 'ok' : uitkomst);\n\nfor (const form of document.querySelectorAll('.newsletter__form')) {\n  if (!(form instanceof HTMLFormElement)) continue;\n  const regel = form.querySelector('.newsletter__status');\n  const knop = form.querySelector('.newsletter__submit');\n  form.addEventListener('submit', async (e) => {\n    e.preventDefault();\n    if (knop instanceof HTMLButtonElement) knop.disabled = true;\n    try {\n      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { accept: 'application/json' } });\n      const data = await res.json().catch(() => ({ ok: false, reden: 'fout' }));\n      zeg(regel, data.ok ? 'ok' : data.reden || 'fout');\n      if (data.ok) form.reset();\n    } catch {\n      zeg(regel, 'fout');\n    } finally {\n      if (knop instanceof HTMLButtonElement) knop.disabled = false;\n      for (const veld of form.querySelectorAll('.newsletter__taal')) if (veld instanceof HTMLInputElement) veld.value = code;\n    }\n  });\n}\n"
     },
     {
       "name": "PageDetail",
@@ -34049,11 +34065,11 @@
     "src/components/GigRow.es.astro": "6dd0da0712320341",
     "src/components/GigRow.fr.astro": "f9993ed05d591201",
     "src/components/LichtBord.astro": "8ed77f517d47b5bb",
-    "src/components/NewsletterSignup.astro": "a59bad1ac3850e7d",
-    "src/components/NewsletterSignup.de.astro": "25109b1486e2083c",
-    "src/components/NewsletterSignup.en.astro": "bf857cc5564afc87",
-    "src/components/NewsletterSignup.es.astro": "7ca41fffac9797e3",
-    "src/components/NewsletterSignup.fr.astro": "78c5698f770469f3",
+    "src/components/NewsletterSignup.astro": "37c881d0555ac870",
+    "src/components/NewsletterSignup.de.astro": "065c0cf0edcb7cbb",
+    "src/components/NewsletterSignup.en.astro": "8cf7940aae04b641",
+    "src/components/NewsletterSignup.es.astro": "05896a0cdaf46580",
+    "src/components/NewsletterSignup.fr.astro": "312d51547478cbc8",
     "src/components/PageDetail.astro": "96032e55ab62fbef*4ec1ec7cdab503a4",
     "src/components/PageDetail.de.astro": "0caf0ff9c97da86e*bb8f9e9cc1779c43",
     "src/components/PageDetail.en.astro": "a0c7243bf188f599*6fc6547f3f1bed19",

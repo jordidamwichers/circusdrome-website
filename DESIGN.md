@@ -405,5 +405,8 @@ Engels, Duits, Frans en Spaans (machinevertaling, nog na te kijken). Geen noinde
   no-store", zodat de Cloudflare-cacheregel voor circusdrome.nl nooit een tijdelijke 404 vasthoudt.
 - **Nieuwsbrief en Mailchimp** (4 december 2026): het aanmeldformulier vraagt de aanhef (verplicht in Mailchimp als
   "Geslacht", MERGE8; voor de aanhef in de nieuwsbrief). De keuzes zijn vertaald, de waarden blijven de Mailchimp-
-  waarden Vrouw, Man en Anders ("Liever neutraal"). Het verborgen veld MC_LANGUAGE geeft de taal van de pagina mee
-  (nl, en, de, fr, es) voor de taalsegmenten; of Mailchimp dat veld overneemt, moet nog met een testinschrijving blijken.
+  waarden Vrouw, Man en Anders ("Liever neutraal"). Mailchimp negeert een taal die van een extern formulier komt, dus het formulier
+  post naar /api/nieuwsbrief (src/pages/api/nieuwsbrief.ts), dat via de Mailchimp-API aanmeldt met de taal van de pagina
+  als contacttaal (de taalsegmenten zijn daarop gebouwd) en status "pending" (dubbele opt-in: Mailchimp stuurt de
+  bevestigingsmail). De uitkomst staat in een meldingsregel onder het formulier, in de taal van de pagina. Nodig:
+  MAILCHIMP_API_KEY in de .env van de site in xCloud.
