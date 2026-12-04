@@ -5,7 +5,6 @@
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import C_ShowDetail from "../ShowDetail.astro";
-import C_ShowCard from "../ShowCard.astro";
 import C_GigRow from "../GigRow.astro";
 import C_BookingForm from "../BookingForm.astro";
 import C_NewsletterSignup from "../NewsletterSignup.astro";
@@ -18,7 +17,7 @@ import C_Afsluiter from "../Afsluiter.astro";
 import C_Voorstellingenwand from "../Voorstellingenwand.astro";
 
 const { html = '' } = Astro.props;
-const COMPONENTS: Record<string, (props: any) => any> = { "cmp-showdetail": C_ShowDetail, "cmp-showcard": C_ShowCard, "cmp-gigrow": C_GigRow, "cmp-bookingform": C_BookingForm, "cmp-newslettersignup": C_NewsletterSignup, "cmp-pagedetail": C_PageDetail, "cmp-sociallinks": C_SocialLinks, "cmp-rentalcard": C_RentalCard, "cmp-wandkaart": C_Voorstellingskaart, "cmp-lichtbord": C_LichtBord, "cmp-afsluiter": C_Afsluiter, "cmp-voorstellingenwand": C_Voorstellingenwand };
+const COMPONENTS: Record<string, (props: any) => any> = { "cmp-showdetail": C_ShowDetail, "cmp-gigrow": C_GigRow, "cmp-bookingform": C_BookingForm, "cmp-newslettersignup": C_NewsletterSignup, "cmp-pagedetail": C_PageDetail, "cmp-sociallinks": C_SocialLinks, "cmp-rentalcard": C_RentalCard, "cmp-wandkaart": C_Voorstellingskaart, "cmp-lichtbord": C_LichtBord, "cmp-afsluiter": C_Afsluiter, "cmp-voorstellingenwand": C_Voorstellingenwand };
 const CONSENT = null;
 const images = import.meta.glob('../../../public/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}', { eager: true, import: 'default' }) as Record<string, ImageMetadata>;
 
