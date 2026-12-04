@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "prebuild": "node scripts/sources.mjs",
-    "start": "node ./dist/server/entry.mjs"
+    "start": "node server.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.15",

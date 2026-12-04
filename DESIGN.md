@@ -383,3 +383,7 @@ Engels, Duits, Frans en Spaans (machinevertaling, nog na te kijken). Geen noinde
   naar hun nieuwe plek; verhuuritems gaan naar hun categorie op /verhuur (#tenten, #woonwagens, #entrees,
   #decors, #overig). Ze staan in `redirects` in astro.config.mjs, niet in sitereal: sitereal schrijft
   doorverwijzingen alleen in de .htaccess van een statische export. Het site-adres is https://circusdrome.nl/.
+  Oude taaladressen (?lang=de achter elk adres) vangt server.mjs af, het startbestand dat xCloud draait (node
+  server.mjs, vóór Astro's eigen server): 301 naar dezelfde pagina in die taal, opgezocht via de hreflang-links
+  van de Nederlandse pagina (vertaalde voorstellingen hebben eigen slugs, bijv. showtime-2), anders naar de
+  Nederlandse pagina (/organisatie). De lijst oude adressen staat in redirects.mjs.
