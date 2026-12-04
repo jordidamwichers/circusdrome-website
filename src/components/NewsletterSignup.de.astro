@@ -251,11 +251,13 @@
 </style>
 <script>
   // @ts-check
-  /* NewsletterSignup: signs up without leaving the page. The form posts to /api/nieuwsbrief, which signs the visitor up
-     through Mailchimp's API with the page's language as the contact's language (the audience's language segments are
-     built on it) and status pending, so Mailchimp sends its confirmation mail. Someone already on the list gets no new
-     mail (only their details are brought up to date) and is told so. The outcome is said in the status line, in the
-     page's language. Without scripts the form posts the same way and comes back to the page. */
+  /* NewsletterSignup: signs up without leaving the page, with the site's own double opt-in in five languages.
+     1. The form posts to /api/nieuwsbrief. Someone already subscribed only has their details brought up to date and is
+        told so; anyone else gets a confirmation mail from Circusdrome in the page's language.
+     2. The link in that mail lands back here with ?nieuwsbrief-bevestig=<token>; this script then confirms it with a
+        POST, and only that puts the contact in Mailchimp. Mail filters open links but do not run this script, so they
+        cannot subscribe anyone.
+     The outcome is said in the status line, in the page's language. */
   const taal = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
   const code = ['nl', 'en', 'de', 'fr', 'es'].includes(taal) ? taal : 'nl';
 
@@ -263,6 +265,10 @@
     nl: {
       ok: 'Bijna klaar! Je krijgt een e-mail van ons: bevestig daarin je aanmelding.',
       'al-aangemeld': 'Je staat al op de lijst: je ontvangt onze nieuwsbrief al.',
+      bevestigd: 'Welkom! Je aanmelding is bevestigd: je ontvangt voortaan onze nieuwsbrief.',
+      opnieuw: 'Je had je eerder afgemeld. Mailchimp stuurt je nog één e-mail om je opnieuw aan te melden.',
+      verlopen: 'Deze bevestigingslink is verlopen. Meld je hieronder gewoon opnieuw aan.',
+      ongeldig: 'Deze bevestigingslink werkt niet. Meld je hieronder gewoon opnieuw aan.',
       email: 'Dat e-mailadres lijkt niet te kloppen. Kijk het nog even na.',
       'te-vaak': 'Je hebt je net al aangemeld. Kijk in je mailbox (en de spammap) voor de bevestigingsmail.',
       fout: 'Er ging iets mis. Probeer het later nog eens, of mail ons op info@circusdrome.nl.',
@@ -270,6 +276,10 @@
     en: {
       ok: 'Almost there! We have sent you an email: please confirm your subscription in it.',
       'al-aangemeld': 'You are already on the list: you already receive our newsletter.',
+      bevestigd: 'Welcome! Your subscription is confirmed: from now on you will receive our newsletter.',
+      opnieuw: 'You had unsubscribed before. Mailchimp will send you one more email to sign you up again.',
+      verlopen: 'This confirmation link has expired. Simply sign up again below.',
+      ongeldig: 'This confirmation link does not work. Simply sign up again below.',
       email: 'That email address does not seem right. Please check it.',
       'te-vaak': 'You have just signed up. Look in your inbox (and spam folder) for the confirmation email.',
       fout: 'Something went wrong. Please try again later, or email us at info@circusdrome.nl.',
@@ -277,6 +287,10 @@
     de: {
       ok: 'Fast geschafft! Wir haben dir eine E-Mail geschickt: Bitte bestätige darin deine Anmeldung.',
       'al-aangemeld': 'Du stehst schon auf der Liste: Du bekommst unseren Newsletter bereits.',
+      bevestigd: 'Willkommen! Deine Anmeldung ist bestätigt: Ab jetzt bekommst du unseren Newsletter.',
+      opnieuw: 'Du hattest dich früher abgemeldet. Mailchimp schickt dir noch eine E-Mail, um dich erneut anzumelden.',
+      verlopen: 'Dieser Bestätigungslink ist abgelaufen. Melde dich unten einfach erneut an.',
+      ongeldig: 'Dieser Bestätigungslink funktioniert nicht. Melde dich unten einfach erneut an.',
       email: 'Diese E-Mail-Adresse scheint nicht zu stimmen. Bitte prüfe sie noch einmal.',
       'te-vaak': 'Du hast dich gerade schon angemeldet. Schau in dein Postfach (und den Spamordner) nach der Bestätigungsmail.',
       fout: 'Etwas ist schiefgegangen. Versuche es später noch einmal oder schreib uns an info@circusdrome.nl.',
@@ -284,6 +298,10 @@
     fr: {
       ok: 'Presque terminé ! Nous vous avons envoyé un e-mail : confirmez-y votre inscription.',
       'al-aangemeld': 'Vous êtes déjà inscrit·e : vous recevez déjà notre bulletin.',
+      bevestigd: 'Bienvenue ! Votre inscription est confirmée : vous recevrez désormais notre bulletin.',
+      opnieuw: 'Vous vous étiez désinscrit·e. Mailchimp vous enverra encore un e-mail pour vous réinscrire.',
+      verlopen: 'Ce lien de confirmation a expiré. Inscrivez-vous simplement à nouveau ci-dessous.',
+      ongeldig: 'Ce lien de confirmation ne fonctionne pas. Inscrivez-vous simplement à nouveau ci-dessous.',
       email: 'Cette adresse e-mail ne semble pas correcte. Merci de la vérifier.',
       'te-vaak': 'Vous venez de vous inscrire. Cherchez l’e-mail de confirmation dans votre boîte (et vos spams).',
       fout: 'Une erreur s’est produite. Réessayez plus tard, ou écrivez-nous à info@circusdrome.nl.',
@@ -291,6 +309,10 @@
     es: {
       ok: '¡Casi listo! Te hemos enviado un correo: confirma en él tu suscripción.',
       'al-aangemeld': 'Ya estás en la lista: ya recibes nuestro boletín.',
+      bevestigd: '¡Te damos la bienvenida! Tu suscripción está confirmada: a partir de ahora recibirás nuestro boletín.',
+      opnieuw: 'Te habías dado de baja antes. Mailchimp te enviará un correo más para volver a suscribirte.',
+      verlopen: 'Este enlace de confirmación ha caducado. Vuelve a suscribirte abajo.',
+      ongeldig: 'Este enlace de confirmación no funciona. Vuelve a suscribirte abajo.',
       email: 'Esa dirección de correo no parece correcta. Revísala, por favor.',
       'te-vaak': 'Acabas de suscribirte. Busca el correo de confirmación en tu bandeja (y en spam).',
       fout: 'Algo salió mal. Inténtalo más tarde o escríbenos a info@circusdrome.nl.',
@@ -301,16 +323,32 @@
     if (veld instanceof HTMLInputElement) veld.value = code;
   }
 
-  const GOED = ['ok', 'al-aangemeld'];
+  const GOED = ['ok', 'al-aangemeld', 'bevestigd', 'opnieuw'];
   const zeg = (/** @type {Element | null} */ regel, /** @type {string} */ reden) => {
     if (!regel) return;
     regel.textContent = TEKST[reden] ?? TEKST.fout;
     regel.classList.toggle('is-fout', !GOED.includes(reden));
   };
+  const status = document.querySelector('.newsletter__status');
 
-  /* Back from a signup without scripts: the outcome is in the address. */
-  const uitkomst = new URLSearchParams(location.search).get('nieuwsbrief');
-  if (uitkomst) zeg(document.querySelector('.newsletter__status'), uitkomst === 'bevestig' ? 'ok' : uitkomst);
+  /* Back from the form without scripts, or from a link that could not be read: the outcome is in the address. */
+  const adres = new URL(location.href);
+  const uitkomst = adres.searchParams.get('nieuwsbrief');
+  if (uitkomst) zeg(status, uitkomst === 'bevestig' ? 'ok' : uitkomst);
+
+  /* The confirmation link from the mail: confirm it, then take the token out of the address bar. */
+  const token = adres.searchParams.get('nieuwsbrief-bevestig');
+  if (token) {
+    adres.searchParams.delete('nieuwsbrief-bevestig');
+    history.replaceState(null, '', adres.pathname + adres.search + adres.hash);
+    const body = new FormData();
+    body.append('t', token);
+    fetch('/api/nieuwsbrief/bevestig', { method: 'POST', body, headers: { accept: 'application/json' } })
+      .then((r) => r.json())
+      .then((data) => zeg(status, data.reden || (data.ok ? 'bevestigd' : 'fout')))
+      .catch(() => zeg(status, 'fout'))
+      .finally(() => status?.closest('.newsletter')?.scrollIntoView({ block: 'center' }));
+  }
 
   for (const form of document.querySelectorAll('.newsletter__form')) {
     if (!(form instanceof HTMLFormElement)) continue;

@@ -404,9 +404,12 @@ Engels, Duits, Frans en Spaans (machinevertaling, nog na te kijken). Geen noinde
   mislukte build de vorige versie draaien. Foutantwoorden (404, 500) krijgen van server.mjs "cache-control:
   no-store", zodat de Cloudflare-cacheregel voor circusdrome.nl nooit een tijdelijke 404 vasthoudt.
 - **Nieuwsbrief en Mailchimp** (4 december 2026): het aanmeldformulier vraagt de aanhef (verplicht in Mailchimp als
-  "Geslacht", MERGE8; voor de aanhef in de nieuwsbrief). De keuzes zijn vertaald, de waarden blijven de Mailchimp-
-  waarden Vrouw, Man en Anders ("Liever neutraal"). Mailchimp negeert een taal die van een extern formulier komt, dus het formulier
-  post naar /api/nieuwsbrief (src/pages/api/nieuwsbrief.ts), dat via de Mailchimp-API aanmeldt met de taal van de pagina
-  als contacttaal (de taalsegmenten zijn daarop gebouwd) en status "pending" (dubbele opt-in: Mailchimp stuurt de
-  bevestigingsmail). De uitkomst staat in een meldingsregel onder het formulier, in de taal van de pagina. Nodig:
-  MAILCHIMP_API_KEY in de .env van de site in xCloud.
+  "Geslacht", MERGE8; de keuzes zijn vertaald, de waarden blijven Vrouw, Man en Anders). Het formulier post naar
+  /api/nieuwsbrief. De site doet de dubbele opt-in zelf, omdat Mailchimp zijn bevestigingsmail altijd in de
+  standaardtaal (Nederlands) stuurt: een bevestigingsmail van Circusdrome in de taal van de pagina (via SMTP_URL), met
+  een ondertekende link (sleutel afgeleid van BEVESTIGING_TOKEN, een week geldig). De link landt op de homepage in die
+  taal; het script van het formulier bevestigt daar met een POST, zodat mailfilters die links openen niemand inschrijven.
+  Pas dan komt het contact in Mailchimp: ingeschreven, met contacttaal (Spaans als es_ES, Spanje), aanhef, toestemming
+  en de tijden en IP's van aanmelding en bevestiging. Wie al ingeschreven is, krijgt geen mail en de melding "je staat
+  al op de lijst". Code: src/lib/nieuwsbrief.ts, src/pages/api/nieuwsbrief.ts en src/pages/api/nieuwsbrief/bevestig.ts.
+  Nodig: MAILCHIMP_API_KEY in de .env van de site in xCloud.
