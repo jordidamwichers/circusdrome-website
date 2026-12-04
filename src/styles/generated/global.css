@@ -212,4 +212,10 @@
   --focus-color: var(--secondary);
   --link-color: var(--secondary);
   --link-color-hover: var(--white);
+
+  /* The fairground bulbs everywhere (light signs, the menu underline, "Boek ons" and the red buttons): lit in lamp gold, unlit in poster cream at half strength, a little brighter while the button is pointed at. */
+  --lamp-aan: var(--secondary);
+  --lamp-gloed: var(--secondary-70);
+  --lamp-uit: color-mix(in srgb, var(--k-inkt) 50%, transparent);
+  --lamp-uit-hover: color-mix(in srgb, var(--k-inkt) 70%, transparent);
 }

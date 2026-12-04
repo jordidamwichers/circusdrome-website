@@ -183,7 +183,7 @@
   &:hover, &[aria-current="page"] {
     color: var(--white);
   }
-  /* From laptops up the menu grows with the screen, from the small text size towards the regular small size. Under the word a row of small bulbs, as on the light signs: on hover (only with a real pointer, so a tap on a large touch screen leaves no bulbs burning) and keyboard focus they switch on from left to right in jumps, the unlit ones in poster cream, and every third one runs along in lamp gold with a glow; under the page you are on they simply burn. */
+  /* From laptops up the menu grows with the screen, from the small text size towards the regular small size. Under the word a row of small bulbs, as on the light signs: on hover (only with a real pointer, so a tap on a large touch screen leaves no bulbs burning) and keyboard focus they switch on from left to right in jumps, the unlit ones in soft poster cream, and every third one runs along in lamp gold with a glow (the site's --lamp-aan / --lamp-uit); under the page you are on they simply burn. */
   @media (min-width: 1001px) {
     font-size: clamp(var(--text-xs), 0.35rem + 0.6vw, var(--text-s));
     padding-block: var(--space-xxs);
@@ -194,9 +194,9 @@
       inset-inline: 0;
       inset-block-end: -3px;
       block-size: 5px;
-      background: radial-gradient(circle, var(--secondary) 1.4px, transparent 2px) 0 50% / calc(var(--lamp) * 3) 100% repeat-x,
-        radial-gradient(circle, var(--k-inkt) 1.1px, transparent 1.6px) 0 50% / var(--lamp) 100% repeat-x;
-      filter: drop-shadow(0 0 2px var(--secondary-80));
+      background: radial-gradient(circle, var(--lamp-aan) 1.4px, transparent 2px) 0 50% / calc(var(--lamp) * 3) 100% repeat-x,
+        radial-gradient(circle, var(--lamp-uit) 1.1px, transparent 1.6px) 0 50% / var(--lamp) 100% repeat-x;
+      filter: drop-shadow(0 0 2px var(--lamp-gloed));
       clip-path: inset(0 100% 0 0);
       transition: clip-path 0.3s steps(4, end);
     }
@@ -231,7 +231,7 @@
 }
 
 .site-header__cta {
-  /* The main action: the logo's sign red like the hero's button, with white lettering (6.5:1), ringed with fairground bulbs that chase on hover or keyboard focus (24 bulbs: pathLength 72, one every 3). As tall as --control-h. */
+  /* The main action: the logo's sign red like the hero's button, with white lettering (6.5:1), ringed with fairground bulbs that chase on hover or keyboard focus (24 bulbs: pathLength 72, one every 3), in the site's lamp colours: unlit soft cream, lit gold. As tall as --control-h. */
   --cta-h: var(--control-h);
   --bulb-inset: 4px;
   position: relative;
@@ -264,24 +264,24 @@
     fill: none;
     stroke-linecap: round;
   }
-  /* Unlit bulbs: always there, soft. */
+  /* Unlit bulbs: always there, soft cream. */
   & .site-header__bulbs-off {
-    stroke: var(--white-40);
+    stroke: var(--lamp-uit);
     stroke-width: 3;
     stroke-dasharray: 0 3;
     transition: stroke var(--hover-duur) ease;
   }
-  /* Lit bulbs: every third one, stepping round. */
+  /* Lit bulbs: every third one, stepping round in gold. */
   & .site-header__bulbs-on {
-    stroke: var(--white);
+    stroke: var(--lamp-aan);
     stroke-width: 4;
     stroke-dasharray: 0 9;
     opacity: 0;
-    filter: drop-shadow(0 0 2px var(--white)) drop-shadow(0 0 6px var(--white-70));
+    filter: drop-shadow(0 0 2px var(--lamp-aan)) drop-shadow(0 0 6px var(--lamp-gloed));
     transition: opacity 0.2s ease;
   }
   &:is(:hover, :focus-visible) .site-header__bulbs-off {
-    stroke: var(--white-60);
+    stroke: var(--lamp-uit-hover);
   }
   &:is(:hover, :focus-visible) .site-header__bulbs-on {
     opacity: 1;
@@ -768,24 +768,24 @@
 }
 
 .lampknop__uit {
-  /* Unlit bulbs: always there, soft. */
-  stroke: var(--white-40);
+  /* Unlit bulbs: always there, soft cream (the site's --lamp-uit). */
+  stroke: var(--lamp-uit);
   stroke-width: 3;
   stroke-dasharray: 0 3;
   transition: stroke var(--hover-duur) ease;
 
   .heeft-lampen:is(:hover, :focus-visible) & {
-    stroke: var(--white-60);
+    stroke: var(--lamp-uit-hover);
   }
 }
 
 .lampknop__aan {
-  /* Lit bulbs: every third one, stepping round on hover or keyboard focus. Under reduced motion every bulb simply burns. */
-  stroke: var(--white);
+  /* Lit bulbs: every third one, stepping round in gold on hover or keyboard focus. Under reduced motion every bulb simply burns. */
+  stroke: var(--lamp-aan);
   stroke-width: 4;
   stroke-dasharray: 0 9;
   opacity: 0;
-  filter: drop-shadow(0 0 2px var(--white)) drop-shadow(0 0 6px var(--white-70));
+  filter: drop-shadow(0 0 2px var(--lamp-aan)) drop-shadow(0 0 6px var(--lamp-gloed));
   transition: opacity 0.2s var(--motion-ease);
 
   .heeft-lampen:is(:hover, :focus-visible) & {

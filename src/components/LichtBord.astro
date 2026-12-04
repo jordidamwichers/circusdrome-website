@@ -11,10 +11,10 @@ const { tekst = "Komt dat zien!", meteen = false } = Astro.props;
 <style>
   /* LichtBord */
   .lichtbord {
-    /* A fairground sign in the same light as the header's "Boek ons": the words in cream with a red painted shadow, clear and calm, inside a frame of small bulbs. Off: bulbs in poster cream. Lit (.is-aan, set when the sign reaches the middle of the screen): the bulbs switch on from left to right in jumps, and every third one runs round the frame in lamp gold. The script draws the frame to fit and hugs the longest line (--bord-breedte), so a long name simply wraps.
+    /* A fairground sign in the same light as the header's "Boek ons": the words in cream with a red painted shadow, clear and calm, inside a frame of small bulbs. Off: bulbs in soft poster cream. Lit (.is-aan, set when the sign reaches the middle of the screen): the bulbs switch on from left to right in jumps, and every third one runs round the frame in lamp gold. The bulb colours are the site's (--lamp-aan, --lamp-uit in the global styles). The script draws the frame to fit and hugs the longest line (--bord-breedte), so a long name simply wraps.
        Size: --bord-maat (the letter size) comes from where the sign is used. The sign is decoration (aria-hidden): the heading beside it carries the same words as text. */
-    --bord-lamp-uit: var(--k-inkt);
-    --bord-lamp-aan: var(--secondary);
+    --bord-lamp-uit: var(--lamp-uit);
+    --bord-lamp-aan: var(--lamp-aan);
     position: relative;
     isolation: isolate;
     display: inline-block;
