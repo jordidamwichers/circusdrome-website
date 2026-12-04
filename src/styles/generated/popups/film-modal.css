@@ -13,12 +13,34 @@
 }
 
 .film-modal__close {
+  /* Always findable over any film, light or dark: a dark round plate with a white cross, and red on hover and focus like the main buttons. The popup's own close style (see-through, dimmed, dark text) disappeared against a dark frame. */
   position: absolute;
   inset-block-start: var(--space-s);
   inset-inline-end: var(--space-s);
   z-index: 1;
   min-inline-size: var(--tap-target);
   min-block-size: var(--tap-target);
+  padding: 0;
+  border-radius: 50%;
+  font-size: var(--text-l);
+  color: var(--white);
+  background: color-mix(in srgb, var(--black) 70%, transparent);
+  border: var(--border-width) solid var(--white-40);
+  opacity: 1;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: background-color var(--motion-duration) var(--motion-ease), border-color var(--motion-duration) var(--motion-ease);
+
+  &:is(:hover, :focus-visible) {
+    color: var(--white);
+    background: var(--accent);
+    border-color: var(--accent);
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 .film-modal__video {

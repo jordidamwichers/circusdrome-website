@@ -11141,7 +11141,7 @@
             },
             {
               "selector": ".film-modal__close",
-              "css": "position: absolute;\ninset-block-start: var(--space-s);\ninset-inline-end: var(--space-s);\nz-index: 1;\nmin-inline-size: var(--tap-target);\nmin-block-size: var(--tap-target);"
+              "css": "/* Always findable over any film, light or dark: a dark round plate with a white cross, and red on hover and focus like the main buttons. The popup's own close style (see-through, dimmed, dark text) disappeared against a dark frame. */\nposition: absolute;\ninset-block-start: var(--space-s);\ninset-inline-end: var(--space-s);\nz-index: 1;\nmin-inline-size: var(--tap-target);\nmin-block-size: var(--tap-target);\npadding: 0;\nborder-radius: 50%;\nfont-size: var(--text-l);\ncolor: var(--white);\nbackground: color-mix(in srgb, var(--black) 70%, transparent);\nborder: var(--border-width) solid var(--white-40);\nopacity: 1;\n-webkit-backdrop-filter: blur(6px);\nbackdrop-filter: blur(6px);\ntransition: background-color var(--motion-duration) var(--motion-ease), border-color var(--motion-duration) var(--motion-ease);\n\n&:is(:hover, :focus-visible) {\n  color: var(--white);\n  background: var(--accent);\n  border-color: var(--accent);\n  opacity: 1;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  transition: none;\n}"
             },
             {
               "selector": ".film-modal__video",
@@ -33908,7 +33908,7 @@
     "src/styles/generated/pages/speellijst.css": "ecfe5c1594b8c759",
     "src/styles/generated/pages/verhuur.css": "e4ba6bdf96a38ec1",
     "src/styles/generated/pages/voorstellingen.css": "0e78a034ea1f9318",
-    "src/styles/generated/popups/film-modal.css": "b4f13a4de1d6b12d",
+    "src/styles/generated/popups/film-modal.css": "2c10330449065ef5",
     "src/styles/generated/popups/pop-mwumc74j-1.css": "d058ed108db99aee",
     "src/styles/generated/snippets/snip-pagina-overgang-kijkgat.css": "19b568c63c786665",
     "src/styles/generated/templates/tpl-mwtp7yvl-1.css": "a276af372db15e8a"
