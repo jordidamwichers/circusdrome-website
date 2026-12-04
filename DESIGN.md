@@ -26,6 +26,24 @@ witte tekst, kalenderblokjes. Secondary is lampgoud `#e9c46a` voor kleine dingen
 focusranden, onderstrepingen, lijntjes, hover-kleur van links. Rood nooit als kleine tekst op
 zwart (3:1); goud nooit als vlak achter tekst.
 
+**Kleurrollen in sitereal (opgeruimd 4 december 2026).** Primary is hetzelfde rood als accent
+(`#b42428`, de huisstijlkleur in de instellingen), base is het zwart van de site (`#0b0b0d`). De
+focusrand en gewone links zijn goud via `:root` in de globale stijlen (`--focus-color`, `--link-color`),
+want rood valt op zwart te weinig op. De site zelf gebruikt accent, secondary, neutral, white en de
+variabele Affichecrème (`--k-inkt`).
+
+**Beweging (na de animatiereview van 4 december 2026).**
+- Hover op kleur, rand, achtergrond, schaduw: `var(--hover-duur) ease` (180ms). Kleine hoverbewegingen
+  (pijltjes, scheve foto's die rechttrekken): `var(--hover-beweging) var(--motion-ease)` (260ms). Niet
+  `--motion-duration` (700ms): die is voor het binnenkomen bij scrollen.
+- Scroll-reveals: 16px afstand, stagger 50–80ms (designsysteem); geen eigen stagger boven 80ms.
+- Bewegen bij aanwijzen alleen binnen `@media (hover: hover) and (pointer: fine)`; focus en `.is-open`
+  (aanraakschermen) erbuiten.
+- Geen `filter` in animaties of overgangen (repaint): dimmen met een laag die van opacity verandert,
+  geen blur op scrollende hero's. Geen eindeloze animatie op `background-position`.
+- Pagina-overgang (kijkgat) 0.45s, sterke ease-out. Film in een kaart: opent in ~0.6s, sluit in 0.25s.
+- De magnetische knop krijgt `translate` direct op de knop (snippet), geen variabele op de ouder.
+
 ---
 
 # /kermis (proefpagina voor een nieuwe homepage; verwijderd op 3 december 2026, dit blijft als achtergrond)
