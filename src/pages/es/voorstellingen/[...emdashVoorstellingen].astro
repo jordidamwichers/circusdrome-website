@@ -31,14 +31,14 @@ import FilmModalPopup from '../../../components/popups/FilmModalPopup.es.astro';
 import LanguageSuggestionPopup from '../../../components/popups/LanguageSuggestionPopup.astro';
 import DonkerVanafHetEersteBeeldSnippet from '../../../components/snippets/DonkerVanafHetEersteBeeldSnippet.astro';
 ---
-<Base title={entry.title} description={entry.pitch} image={`https://nieuw.circusdrome.nl${entry.image}`} siteName="Circusdrome" canonical={`https://nieuw.circusdrome.nl${entry.url}`} lang="es">
+<Base title={entry.title} description={entry.pitch} image={`https://circusdrome.nl${entry.image}`} siteName="Circusdrome" canonical={`https://circusdrome.nl${entry.url}`} lang="es">
   <Fragment slot="head">
     <link rel="icon" href="/favicon.svg?v=cc4296c154" type="image/svg+xml" />
     <meta name="theme-color" content="#b42428" />
     <meta property="og:locale" content="es_ES" />
     <meta name="author" content="Circusdrome" />
     <link rel="privacy-policy" href="/privacy" />
-    {Object.keys(((entry.urls ?? {}) as Record<string, string>)).length > 1 && [...Object.entries(((entry.urls ?? {}) as Record<string, string>)).map(([hreflang, href]) => <link rel="alternate" hreflang={hreflang} href={"https://nieuw.circusdrome.nl" + href} />), <link rel="alternate" hreflang="x-default" href={"https://nieuw.circusdrome.nl" + ((entry.urls ?? {}) as Record<string, string>)["nl"]} />]}
+    {Object.keys(((entry.urls ?? {}) as Record<string, string>)).length > 1 && [...Object.entries(((entry.urls ?? {}) as Record<string, string>)).map(([hreflang, href]) => <link rel="alternate" hreflang={hreflang} href={"https://circusdrome.nl" + href} />), <link rel="alternate" hreflang="x-default" href={"https://circusdrome.nl" + ((entry.urls ?? {}) as Record<string, string>)["nl"]} />]}
     <script is:inline>(function(){var d=document.documentElement;if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.setAttribute('data-motion-armed','');var s=document.createElement('style');s.textContent='[data-motion-armed] [data-motion],[data-motion-armed] [data-motion-stagger] *{opacity:0}';document.head.appendChild(s);setTimeout(function(){d.removeAttribute('data-motion-armed')},2500)})();</script>
     <DonkerVanafHetEersteBeeldSnippet />
   </Fragment>

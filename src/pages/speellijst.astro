@@ -23,19 +23,19 @@ speellijstoverzicht2Entries = speellijstoverzicht2Entries.filter((e) => ((x) => 
 let speellijstoverzicht4Entries: Record<string, any>[] = [...(await speellijstOverzicht())];
 speellijstoverzicht4Entries = speellijstoverzicht4Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.groep ?? e.groep)) === "archief");
 ---
-<Base title="Speellijst" description="Waar speelt Circusdrome? De komende speeldagen van de karavaan op festivals in binnen- en buitenland, en een archief van alle voorstellingen sinds 2008." image="https://nieuw.circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://nieuw.circusdrome.nl/speellijst" lang="nl">
+<Base title="Speellijst" description="Waar speelt Circusdrome? De komende speeldagen van de karavaan op festivals in binnen- en buitenland, en een archief van alle voorstellingen sinds 2008." image="https://circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://circusdrome.nl/speellijst" lang="nl">
   <Fragment slot="head">
     <link rel="icon" href="/favicon.svg?v=cc4296c154" type="image/svg+xml" />
     <meta name="theme-color" content="#b42428" />
     <meta property="og:locale" content="nl_NL" />
     <meta name="author" content="Circusdrome" />
     <link rel="privacy-policy" href="/privacy" />
-    <link rel="alternate" hreflang="nl" href="https://nieuw.circusdrome.nl/speellijst" />
-    <link rel="alternate" hreflang="en" href="https://nieuw.circusdrome.nl/en/speellijst" />
-    <link rel="alternate" hreflang="de" href="https://nieuw.circusdrome.nl/de/speellijst" />
-    <link rel="alternate" hreflang="fr" href="https://nieuw.circusdrome.nl/fr/speellijst" />
-    <link rel="alternate" hreflang="es" href="https://nieuw.circusdrome.nl/es/speellijst" />
-    <link rel="alternate" hreflang="x-default" href="https://nieuw.circusdrome.nl/speellijst" />
+    <link rel="alternate" hreflang="nl" href="https://circusdrome.nl/speellijst" />
+    <link rel="alternate" hreflang="en" href="https://circusdrome.nl/en/speellijst" />
+    <link rel="alternate" hreflang="de" href="https://circusdrome.nl/de/speellijst" />
+    <link rel="alternate" hreflang="fr" href="https://circusdrome.nl/fr/speellijst" />
+    <link rel="alternate" hreflang="es" href="https://circusdrome.nl/es/speellijst" />
+    <link rel="alternate" hreflang="x-default" href="https://circusdrome.nl/speellijst" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="de_DE" />
     <meta property="og:locale:alternate" content="fr_FR" />

@@ -2,4 +2,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://nieuw.circusdrome.nl/sitemap.xml
+Sitemap: https://circusdrome.nl/sitemap.xml

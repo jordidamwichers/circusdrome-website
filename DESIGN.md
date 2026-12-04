@@ -375,3 +375,11 @@ Engels, Duits, Frans en Spaans (machinevertaling, nog na te kijken). Geen noinde
   mailt via SMTP (nodemailer); de inloggegevens staan als SMTP_URL in de omgeving van de site in xCloud, nooit
   in de repo. Bij het bouwen is EMDASH_TOKEN nodig (of SITEREAL_ALLOW_SNAPSHOT=1 om met de laatste snapshot te
   bouwen). Cloudflare (adapter, wrangler) is eruit.
+  Push deploy staat aan (GitHub-webhook) en een cron job in xCloud start elke nacht om 04:00 (Amsterdam) een
+  deploy, zodat nieuwe boekingen uit EmDash op de speellijst komen. Formuliermail via xCloud Managed Email:
+  SMTP_URL met smtp:// op poort 587.
+- **Oude WordPress-adressen** (4 december 2026): de adressen uit de sitemap van de oude site (/acts/…, /tour,
+  /offerte-aanvragen, /verhuur/<item>, /product-categorie/…, winkelwagen en afrekenen) sturen met een 301 door
+  naar hun nieuwe plek; verhuuritems gaan naar hun categorie op /verhuur (#tenten, #woonwagens, #entrees,
+  #decors, #overig). Ze staan in `redirects` in astro.config.mjs, niet in sitereal: sitereal schrijft
+  doorverwijzingen alleen in de .htaccess van een statische export. Het site-adres is https://circusdrome.nl/.

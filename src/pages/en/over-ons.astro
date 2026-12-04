@@ -27,19 +27,19 @@ import { speellijstOverzicht } from "../../data/sources/speellijst-overzicht.js"
 let speellijstoverzichtEntries: Record<string, any>[] = [...(await speellijstOverzicht())];
 speellijstoverzichtEntries = speellijstoverzichtEntries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.groep ?? e.groep)) === "stats");
 ---
-<Base title="About us" description="Circusdrome creates small wonders on the border between street theatre and circus. Since 2007 our caravan has toured festivals at home and abroad." image="https://nieuw.circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://nieuw.circusdrome.nl/en/over-ons" lang="en">
+<Base title="About us" description="Circusdrome creates small wonders on the border between street theatre and circus. Since 2007 our caravan has toured festivals at home and abroad." image="https://circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://circusdrome.nl/en/over-ons" lang="en">
   <Fragment slot="head">
     <link rel="icon" href="/favicon.svg?v=cc4296c154" type="image/svg+xml" />
     <meta name="theme-color" content="#b42428" />
     <meta property="og:locale" content="en_US" />
     <meta name="author" content="Circusdrome" />
     <link rel="privacy-policy" href="/privacy" />
-    <link rel="alternate" hreflang="nl" href="https://nieuw.circusdrome.nl/over-ons" />
-    <link rel="alternate" hreflang="en" href="https://nieuw.circusdrome.nl/en/over-ons" />
-    <link rel="alternate" hreflang="de" href="https://nieuw.circusdrome.nl/de/over-ons" />
-    <link rel="alternate" hreflang="fr" href="https://nieuw.circusdrome.nl/fr/over-ons" />
-    <link rel="alternate" hreflang="es" href="https://nieuw.circusdrome.nl/es/over-ons" />
-    <link rel="alternate" hreflang="x-default" href="https://nieuw.circusdrome.nl/over-ons" />
+    <link rel="alternate" hreflang="nl" href="https://circusdrome.nl/over-ons" />
+    <link rel="alternate" hreflang="en" href="https://circusdrome.nl/en/over-ons" />
+    <link rel="alternate" hreflang="de" href="https://circusdrome.nl/de/over-ons" />
+    <link rel="alternate" hreflang="fr" href="https://circusdrome.nl/fr/over-ons" />
+    <link rel="alternate" hreflang="es" href="https://circusdrome.nl/es/over-ons" />
+    <link rel="alternate" hreflang="x-default" href="https://circusdrome.nl/over-ons" />
     <meta property="og:locale:alternate" content="nl_NL" />
     <meta property="og:locale:alternate" content="de_DE" />
     <meta property="og:locale:alternate" content="fr_FR" />

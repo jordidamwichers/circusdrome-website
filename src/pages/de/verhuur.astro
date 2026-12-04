@@ -37,19 +37,19 @@ let verhuur5Entries: Record<string, any>[] = verhuur5EntriesData;
 verhuur5Entries = verhuur5Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.categorie ?? e.categorie)) === "overig");
 verhuur5Entries = verhuur5Entries.sort((a, b) => 1 * ((x, y) => typeof x === 'number' && typeof y === 'number' ? x - y : ((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(x).localeCompare(((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(y)))((a.data?.volgorde ?? a.volgorde), (b.data?.volgorde ?? b.volgorde)));
 ---
-<Base title="Verleih" description="Ein Stück Zirkus mieten: Theaterzelte, nostalgische Wohnwagen, Eingänge mit Lichterbögen, Zirkuskulissen, Tribünen und eine Drehorgel. Drinnen und draußen, an jedem Ort." image="https://nieuw.circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://nieuw.circusdrome.nl/de/verhuur" lang="de">
+<Base title="Verleih" description="Ein Stück Zirkus mieten: Theaterzelte, nostalgische Wohnwagen, Eingänge mit Lichterbögen, Zirkuskulissen, Tribünen und eine Drehorgel. Drinnen und draußen, an jedem Ort." image="https://circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://circusdrome.nl/de/verhuur" lang="de">
   <Fragment slot="head">
     <link rel="icon" href="/favicon.svg?v=cc4296c154" type="image/svg+xml" />
     <meta name="theme-color" content="#b42428" />
     <meta property="og:locale" content="de_DE" />
     <meta name="author" content="Circusdrome" />
     <link rel="privacy-policy" href="/privacy" />
-    <link rel="alternate" hreflang="nl" href="https://nieuw.circusdrome.nl/verhuur" />
-    <link rel="alternate" hreflang="en" href="https://nieuw.circusdrome.nl/en/verhuur" />
-    <link rel="alternate" hreflang="de" href="https://nieuw.circusdrome.nl/de/verhuur" />
-    <link rel="alternate" hreflang="fr" href="https://nieuw.circusdrome.nl/fr/verhuur" />
-    <link rel="alternate" hreflang="es" href="https://nieuw.circusdrome.nl/es/verhuur" />
-    <link rel="alternate" hreflang="x-default" href="https://nieuw.circusdrome.nl/verhuur" />
+    <link rel="alternate" hreflang="nl" href="https://circusdrome.nl/verhuur" />
+    <link rel="alternate" hreflang="en" href="https://circusdrome.nl/en/verhuur" />
+    <link rel="alternate" hreflang="de" href="https://circusdrome.nl/de/verhuur" />
+    <link rel="alternate" hreflang="fr" href="https://circusdrome.nl/fr/verhuur" />
+    <link rel="alternate" hreflang="es" href="https://circusdrome.nl/es/verhuur" />
+    <link rel="alternate" hreflang="x-default" href="https://circusdrome.nl/verhuur" />
     <meta property="og:locale:alternate" content="nl_NL" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="fr_FR" />
