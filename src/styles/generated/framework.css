@@ -313,7 +313,7 @@
   font-weight: var(--text-weight);
   line-height: var(--text-line-height);
   letter-spacing: var(--text-letter-spacing);
-  background: var(--white);
+  background: var(--neutral);
   color: var(--text-color);
 }
 

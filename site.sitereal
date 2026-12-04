@@ -578,7 +578,7 @@
           }
         ]
       },
-      "bodyBg": "var(--white)",
+      "bodyBg": "var(--neutral)",
       "radius": "8px",
       "imageRadius": "0px",
       "shadowStrength": 0.18,
@@ -35035,7 +35035,7 @@
     "src/pages/voorstellingen/[...emdashVoorstellingen].astro": "3240f50bf114df10",
     "src/snippets/snip-donker-vanaf-het-eerste-beeld.html": "ca6bcba9c5277d37",
     "src/snippets/snip-lettertypes-voorladen-op-home-3.html": "cd51efbbf0d5cd07",
-    "src/styles/generated/framework.css": "798f1710ee2ff707",
+    "src/styles/generated/framework.css": "e8c9fc018ac5663c",
     "src/styles/generated/global.css": "f08b3f634c1f1438",
     "src/styles/generated/lang-switch.css": "d108b53bc4ff5c51",
     "src/styles/generated/pages/boeken.css": "c7a2bee950efd830",
