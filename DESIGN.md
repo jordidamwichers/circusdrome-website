@@ -387,3 +387,10 @@ Engels, Duits, Frans en Spaans (machinevertaling, nog na te kijken). Geen noinde
   server.mjs, vóór Astro's eigen server): 301 naar dezelfde pagina in die taal, opgezocht via de hreflang-links
   van de Nederlandse pagina (vertaalde voorstellingen hebben eigen slugs, bijv. showtime-2), anders naar de
   Nederlandse pagina (/organisatie). De lijst oude adressen staat in redirects.mjs.
+- **Bevestigingsmail aan de aanvrager** (4 december 2026): het formulier form-boeken heeft naast de mail aan
+  info@ een webhook-actie ("bevestiging-aanvrager") naar /api/bevestiging (src/pages/api/bevestiging.ts, eigen
+  code). Die stuurt de aanvrager een korte bedankmail met een overzicht van de aanvraag (festival, plaats, data,
+  speeldagen, publiek, acts, decoraties) in de taal van de pagina (nl, en, de, fr, es), afzender
+  info@circusdrome.nl, via dezelfde SMTP_URL. Beveiligd met BEVESTIGING_TOKEN (in de .env van de site in
+  xCloud); het vrije berichtveld wordt niet herhaald en één adres krijgt hooguit drie bevestigingen per dag.
+  Mislukt de bevestiging, dan komt de aanvraag nog steeds bij Douwe aan.

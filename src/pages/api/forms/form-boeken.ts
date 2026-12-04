@@ -370,6 +370,15 @@ async function sendMail(data: Record<string, string>, replyTo: string, values: R
   });
 }
 
+async function callWebhook(data: Record<string, string>): Promise<void> {
+  const res = await fetch("https://circusdrome.nl/api/bevestiging", {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env("BEVESTIGING_TOKEN") },
+    body: JSON.stringify({ form: FORM, name: NAME, when: new Date().toISOString(), data }),
+  });
+  if (!res.ok) throw new Error('The webhook answered ' + res.status);
+}
+
 export const POST: APIRoute = async ({ request }) => {
   const wantsJson = (request.headers.get('accept') ?? '').includes('application/json');
   const back = request.headers.get('referer') ?? '/';
@@ -427,6 +436,7 @@ export const POST: APIRoute = async ({ request }) => {
      only thing a form honestly knows. */
   const ran: Promise<unknown>[] = [];
   ran.push(sendMail(data, replyTo, values));
+  ran.push(callWebhook(data));
   const results = await Promise.allSettled(ran);
   const failed = results.filter((r) => r.status === 'rejected');
   for (const f of failed) console.error('[sitereal:' + FORM + ']', (f as PromiseRejectedResult).reason);

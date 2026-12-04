@@ -11590,6 +11590,12 @@
             "to": "info@circusdrome.nl",
             "subject": "Programma-aanvraag via circusdrome.nl",
             "replyTo": "email"
+          },
+          {
+            "id": "bevestiging-aanvrager",
+            "kind": "webhook",
+            "url": "https://circusdrome.nl/api/bevestiging",
+            "token": "BEVESTIGING_TOKEN"
           }
         ],
         "spam": {
@@ -34236,7 +34242,7 @@
     "src/layouts/Template404Layout.astro": "ae088b9e70092dc2",
     "src/pages/[...emdashPages].astro": "0d3d66a0de2ca263",
     "src/pages/404.astro": "31d9e282d4ffaf20",
-    "src/pages/api/forms/form-boeken.ts": "1e6c556690c2eaa1",
+    "src/pages/api/forms/form-boeken.ts": "f853afaa46c1f0e5",
     "src/pages/boeken.astro": "7e69c235e3625ad0",
     "src/pages/contact.astro": "c0ba08dfa9ae1eb0",
     "src/pages/de/[...emdashPages].astro": "db4e273ea8172196",

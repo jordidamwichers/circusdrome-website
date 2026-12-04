@@ -14852,41 +14852,6 @@
   "createdAt_text": "22 november 2026"
  },
  {
-  "title": "Drown the Clown – Carnivale",
-  "optie": 1,
-  "start": "2026-12-27T12:00:00.000Z",
-  "einde": "2026-12-30T12:00:00.000Z",
-  "voorstelling": {
-   "id": "01M81BNJX5JX5M5AQ4TWY47398"
-  },
-  "evenement": {
-   "id": "01M81GB1VP5TK3WRK1GWDTY6V5",
-   "slug": "carnivale-den-haag",
-   "title": "Carnivale",
-   "collection": "evenementen",
-   "url": ""
-  },
-  "id": "01M81AJ5M7K08BX8DD3PEYWKV4",
-  "slug": "carnivale-drown-the-clown",
-  "publishedAt": "2026-11-22T09:49:25.511Z",
-  "updatedAt": "2026-11-22T11:30:23.796Z",
-  "createdAt": "2026-11-22T09:49:25.511Z",
-  "author": "",
-  "author_slug": "",
-  "author_bio": "",
-  "authors": [],
-  "locale": "nl",
-  "translationGroup": "01M81AJ5M7K08BX8DD3PEYWKV4",
-  "meta_title": "Drown the Clown – Carnivale",
-  "meta_description": "",
-  "meta_image": "",
-  "start_text": "27 december 2026",
-  "einde_text": "30 december 2026",
-  "publishedAt_text": "22 november 2026",
-  "updatedAt_text": "22 november 2026",
-  "createdAt_text": "22 november 2026"
- },
- {
   "title": "La Fuente del Amor – León vive la Magia",
   "optie": 0,
   "start": "2026-12-26T12:00:00.000Z",
