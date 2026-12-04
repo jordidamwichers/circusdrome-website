@@ -1,4 +1,4 @@
-# build output (xCloud builds into dist-nieuw and swaps it in, see DESIGN.md)
+# build output (xCloud builds into dist-nieuw and swaps it in, see BEHEER.md)
 dist/
 dist-nieuw/
 dist-oud/

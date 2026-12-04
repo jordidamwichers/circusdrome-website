@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T17:29:36+00:00",
+  "title": "Design System: Circusdrome",
+  "extensions": {
+    "colorMeta": {
+      "bordrood": {
+        "role": "primary",
+        "displayName": "Bordrood",
+        "canonical": "#b42428",
+        "tonalRamp": [
+          "#341819",
+          "#6e1619",
+          "#9d1f23",
+          "#cc292d",
+          "#dd5559",
+          "#e7888b",
+          "#edbfc0",
+          "#f7eeee"
+        ]
+      },
+      "bordrood-diep": {
+        "role": "primary",
+        "displayName": "Diep bordrood",
+        "canonical": "#911d20",
+        "tonalRamp": [
+          "#341819",
+          "#6e1618",
+          "#9d1f23",
+          "#cc292d",
+          "#dd5559",
+          "#e7888a",
+          "#edbfc0",
+          "#f7eeee"
+        ]
+      },
+      "lampgoud": {
+        "role": "secondary",
+        "displayName": "Lampgoud",
+        "canonical": "#e9c46a",
+        "tonalRamp": [
+          "#362d17",
+          "#745711",
+          "#a47c18",
+          "#d5a01f",
+          "#e5b94d",
+          "#edce83",
+          "#f0e1bc",
+          "#f7f4ed"
+        ]
+      },
+      "affichecreme": {
+        "role": "tertiary",
+        "displayName": "Affichecrème",
+        "canonical": "#f1ebbf",
+        "tonalRamp": [
+          "#343019",
+          "#6d6318",
+          "#9b8c22",
+          "#c9b62c",
+          "#dacb58",
+          "#e5da8a",
+          "#ece7c0",
+          "#f7f6ee"
+        ]
+      },
+      "nachtzwart": {
+        "role": "neutral",
+        "displayName": "Nachtzwart",
+        "canonical": "#0b0b0d",
+        "tonalRamp": [
+          "#242428",
+          "#3d3d48",
+          "#565666",
+          "#707085",
+          "#9090a2",
+          "#b2b2be",
+          "#d3d3d9",
+          "#f2f2f3"
+        ]
+      },
+      "diepzwart": {
+        "role": "neutral",
+        "displayName": "Diepzwart",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "wit": {
+        "role": "neutral",
+        "displayName": "Wit",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Paginakop en slotkop, crème met rode geschilderde schaduw."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Sectietitels in één kleur crème; feitencijfers."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Namen op kaarten, waarden in lijsten."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Lopende tekst in wit 80%."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Openingsalinea's en pitches."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Labels met sterretje, datums, kolomkoppen."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Hoofdmenu."
+      }
+    },
+    "shadows": [
+      {
+        "name": "afdruk",
+        "value": "0 0.75rem 2rem rgba(0,0,0,0.6)",
+        "purpose": "Foto's als afdruk op een bord."
+      },
+      {
+        "name": "kaartje",
+        "value": "0 1.2rem 2.5rem rgba(0,0,0,0.6)",
+        "purpose": "Het crème toegangskaartje."
+      },
+      {
+        "name": "gloed-rood",
+        "value": "0 0 1.5rem color-mix(in srgb, #b42428 55%, transparent)",
+        "purpose": "Rond 'Boek ons' bij aanwijzen."
+      },
+      {
+        "name": "gloed-lamp",
+        "value": "drop-shadow(0 0 2px #e9c46a) drop-shadow(0 0 6px rgba(233,196,106,0.7))",
+        "purpose": "Rond brandende lampjes."
+      }
+    ],
+    "motion": [
+      {
+        "name": "motion-ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "De huiscurve (sterke ease-out) voor binnenkomen en bewegen."
+      },
+      {
+        "name": "hover-duur",
+        "value": "180ms",
+        "purpose": "Hover op kleur, rand, achtergrond, schaduw (met ease)."
+      },
+      {
+        "name": "hover-beweging",
+        "value": "260ms",
+        "purpose": "Kleine hoverbewegingen: pijltjes, scheve foto's die rechttrekken."
+      },
+      {
+        "name": "motion-duration",
+        "value": "700ms",
+        "purpose": "Binnenkomen bij scrollen (16px, stagger 50 tot 80ms)."
+      },
+      {
+        "name": "lampjes-loop",
+        "value": "0.45s steps(3) infinite",
+        "purpose": "Rondlopende lampjes."
+      },
+      {
+        "name": "kijkgat-pagina",
+        "value": "0.45s cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Pagina-overgang vanuit een vierkantje."
+      },
+      {
+        "name": "kijkgat-kaart",
+        "value": "open 0.6s cubic-bezier(0.77, 0, 0.175, 1), dicht 0.25s cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Film in een voorstellingskaart."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "telefoon",
+        "value": "30rem"
+      },
+      {
+        "name": "wand-een-kolom",
+        "value": "48rem"
+      },
+      {
+        "name": "raster-twee-kolommen",
+        "value": "56rem"
+      },
+      {
+        "name": "menu-ingeklapt",
+        "value": "1000px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Hoofdknop",
+      "kind": "button",
+      "refersTo": "knop-hoofd",
+      "description": "De rode pil voor de hoofdactie, met een ring lampjes die bij aanwijzen in goud rondloopt.",
+      "html": "<a class=\"ds-knop\" href=\"#\">Boek ons <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 12h14m-7-7l7 7l-7 7\"/></svg></a>",
+      "css": ".ds-knop{position:relative;display:inline-flex;align-items:center;gap:.5em;padding:.9em 1.6em;border-radius:999px;background:var(--accent,#b42428);color:#fff;font:600 1.125rem/1.2 'Bricolage Grotesque',sans-serif;text-decoration:none;transition:background-color 180ms ease,box-shadow 180ms ease}.ds-knop::before{content:'';position:absolute;inset:4px;border-radius:999px;background:radial-gradient(circle,color-mix(in srgb,var(--k-inkt,#f1ebbf) 50%,transparent) 1.2px,transparent 1.8px) 0 0/10px 10px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:2px;pointer-events:none}.ds-knop:hover,.ds-knop:focus-visible{background:var(--accent-600,#911d20);box-shadow:0 0 1.5rem color-mix(in srgb,#b42428 55%,transparent)}.ds-knop:hover::before,.ds-knop:focus-visible::before{background-image:radial-gradient(circle,var(--secondary,#e9c46a) 1.4px,transparent 2px);filter:drop-shadow(0 0 2px rgba(233,196,106,.7))}.ds-knop:focus-visible{outline:2px solid var(--secondary,#e9c46a);outline-offset:2px}.ds-knop:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Tekstknop met gouden streep",
+      "kind": "button",
+      "refersTo": "knop-tekst",
+      "description": "De tweede knop: witte tekst met een kort gouden streepje dat doortekent bij aanwijzen.",
+      "html": "<a class=\"ds-onderlijn\" href=\"#\">Bekijk de voorstellingen</a>",
+      "css": ".ds-onderlijn{position:relative;display:inline-block;padding:.65em 0;color:#fff;font:600 1.125rem/1.2 'Bricolage Grotesque',sans-serif;text-decoration:none}.ds-onderlijn::after{content:'';position:absolute;inset-inline:0;bottom:.35em;height:2px;background:var(--secondary,#e9c46a);scale:.2 1;transform-origin:left center;transition:scale .3s cubic-bezier(.16,1,.3,1)}.ds-onderlijn:hover::after,.ds-onderlijn:focus-visible::after{scale:1 1}.ds-onderlijn:focus-visible{outline:2px solid var(--secondary,#e9c46a);outline-offset:2px}"
+    },
+    {
+      "name": "Label met sterretje",
+      "kind": "chip",
+      "refersTo": "label-plaatje",
+      "description": "Monospace label met een scheef gouden sterretje; op beeld met een donker plaatje.",
+      "html": "<p class=\"ds-label\">Laat jij je uitdagen?</p>",
+      "css": ".ds-label{display:inline-flex;align-items:center;gap:.6em;margin:0;padding:.4em .75em;border-radius:4px;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);color:rgba(255,255,255,.8);font:400 .72rem/1.6 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:.22em;text-transform:uppercase}.ds-label::before{content:'';flex:none;width:1.5em;height:1.5em;margin-block:-.2em;background:var(--secondary,#e9c46a);rotate:-12deg;-webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z'/%3E%3C/svg%3E\") center / contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z'/%3E%3C/svg%3E\") center / contain no-repeat}"
+    },
+    {
+      "name": "Voorstellingskaart",
+      "kind": "card",
+      "refersTo": "voorstellingskaart",
+      "description": "Foto met donker verloop, label en naam; licht op bij aanwijzen (de film opent als een kijkgat).",
+      "html": "<a class=\"ds-kaart\" href=\"#\"><span class=\"ds-kaart__label\"><span class=\"ds-kaart__wat\">Een nieuwe mensensoort</span><span class=\"ds-kaart__naam\">Homo Vitalis</span><span class=\"ds-kaart__maat\">10 minuten, voor 40 mensen tegelijk</span></span></a>",
+      "css": ".ds-kaart{position:relative;display:block;width:280px;aspect-ratio:4/5;overflow:hidden;border-radius:8px;background:radial-gradient(ellipse at 50% 40%,#4a2a1c,#0b0b0d 75%);color:#fff;text-decoration:none}.ds-kaart::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.3);transition:opacity .4s ease}.ds-kaart::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.4) 32%,transparent 58%)}.ds-kaart:hover::before,.ds-kaart:focus-visible::before{opacity:0}.ds-kaart:focus-visible{outline:2px solid var(--secondary,#e9c46a);outline-offset:2px}.ds-kaart__label{position:absolute;z-index:1;inset-inline:1rem;bottom:1rem;display:grid;gap:.3rem;justify-items:start}.ds-kaart__wat{padding:.4em .75em;border-radius:4px;background:rgba(0,0,0,.62);font:400 .72rem ui-monospace,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase}.ds-kaart__naam{font:400 2.2rem/.95 'Bebas Neue',sans-serif;letter-spacing:.02em;text-transform:uppercase}.ds-kaart__maat{font:400 .85rem 'Bricolage Grotesque',sans-serif;color:rgba(255,255,255,.7)}"
+    },
+    {
+      "name": "Toegangskaartje",
+      "kind": "card",
+      "refersTo": "toegangskaartje",
+      "description": "Crème kaartje met donkere tekst: het programma op /boeken en de feiten in het boekingsblok.",
+      "html": "<div class=\"ds-kaartje\"><p class=\"ds-kaartje__kop\">Jouw programma</p><p class=\"ds-kaartje__regel\">Bombardo, Morna · 3 speeldagen</p></div>",
+      "css": ".ds-kaartje{width:300px;padding:36px;border-radius:16px;background:var(--k-inkt,#f1ebbf);color:#0b0b0d;box-shadow:0 1.2rem 2.5rem rgba(0,0,0,.6);font:400 1rem/1.6 'Bricolage Grotesque',sans-serif}.ds-kaartje__kop{margin:0 0 .5rem;font:400 2rem/.95 'Bebas Neue',sans-serif;letter-spacing:.02em;text-transform:uppercase}.ds-kaartje__regel{margin:0}"
+    },
+    {
+      "name": "Invoerveld",
+      "kind": "input",
+      "refersTo": "invoerveld",
+      "description": "Donker vlak met een lijn die goud wordt bij focus.",
+      "html": "<label class=\"ds-veld\"><span>E-mailadres</span><input type=\"email\" placeholder=\"naam@festival.nl\"></label>",
+      "css": ".ds-veld{display:grid;gap:.4rem;width:300px;color:rgba(255,255,255,.7);font:400 .9rem 'Bricolage Grotesque',sans-serif}.ds-veld input{padding:.6em .9em;border:1px solid rgba(255,255,255,.3);border-radius:4px 4px 0 0;background:rgba(255,255,255,.1);color:#fff;font:400 1.05rem 'Bricolage Grotesque',sans-serif;transition:border-color 180ms ease}.ds-veld input:hover{border-color:rgba(255,255,255,.5)}.ds-veld input:focus-visible{outline:none;border-color:var(--secondary,#e9c46a);border-bottom-width:2px}"
+    },
+    {
+      "name": "Menulink met lampjes",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Hoofdmenu: onder het aangewezen woord springen lampjes aan, ieder derde in goud.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Voorstellingen</a><a href=\"#\">Speellijst</a><a href=\"#\">Over ons</a></nav>",
+      "css": ".ds-nav{display:flex;gap:2.25rem;padding:1rem 1.5rem;background:#0b0b0d}.ds-nav a{position:relative;padding:.4em 0;color:rgba(255,255,255,.7);font:500 .9rem 'Bricolage Grotesque',sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:color 180ms ease}.ds-nav a:hover,.ds-nav a[aria-current=page]{color:#fff}.ds-nav a::after{content:'';position:absolute;inset-inline:0;bottom:-3px;height:5px;background:radial-gradient(circle,var(--secondary,#e9c46a) 1.4px,transparent 2px) 0 50%/18px 100% repeat-x,radial-gradient(circle,color-mix(in srgb,#f1ebbf 50%,transparent) 1.1px,transparent 1.6px) 0 50%/6px 100% repeat-x;clip-path:inset(0 100% 0 0);transition:clip-path .3s steps(4,end)}.ds-nav a:hover::after,.ds-nav a:focus-visible::after,.ds-nav a[aria-current=page]::after{clip-path:inset(-2px -2px -2px 0);transition:clip-path .45s steps(6,end)}.ds-nav a:focus-visible{outline:2px solid var(--secondary,#e9c46a);outline-offset:2px}"
+    },
+    {
+      "name": "Lichtbord",
+      "kind": "custom",
+      "refersTo": "lichtbord",
+      "description": "Afficheletters in een lijst van lampjes; aan in goud, uit in crème op halve sterkte.",
+      "html": "<span class=\"ds-bord\">Ensemble</span>",
+      "css": ".ds-bord{position:relative;display:inline-block;padding:.3em .45em .22em;font:400 4rem/.9 'Bebas Neue',sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--k-inkt,#f1ebbf);text-shadow:.045em .045em 0 var(--accent,#b42428);border:2px solid var(--accent,#b42428);border-radius:10px;background:#0b0b0d}.ds-bord::before{content:'';position:absolute;inset:6px;border-radius:6px;padding:3px;background:radial-gradient(circle,var(--secondary,#e9c46a) 2.4px,transparent 3.2px) 0 0/42px 42px,radial-gradient(circle,color-mix(in srgb,#f1ebbf 50%,transparent) 1.8px,transparent 2.4px) 0 0/14px 14px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 3px rgba(233,196,106,.7))}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Het theater bij nacht",
+    "overview": "Circusdrome speelt kleine voorstellingen voor tien tot vijfenveertig mensen tegelijk, in eigen\nwagens, op festivals bij avond. De site is dat moment: een warm donker plein waarop een\ntheaterfront aangaat. Nachtzwart is de grond, de woorden staan er als crème afficheletters met een\nrode geschilderde schaduw, en het licht komt van kleine gouden gloeilampjes die aangaan wanneer je\niets aanwijst of wanneer een bord in beeld komt. Rood is het bord van het logo: het draagt de\nhoofdactie en verder bijna niets.\n\nDe dichtheid is die van een affiche, niet van een catalogus: grote smalle koppen, veel donkere\nruimte, foto's en filmlussen die het werk laten zien. Beweging is ambachtelijk en kort: lampjes\nspringen aan in stappen, een film opent zich vanuit een klein vierkant (het kijkgat, naar hun eigen\nslogan \"verwondering op de vierkante centimeter\"), foto's hangen een fractie scheef als afdrukken op\neen bord. Niets glijdt eindeloos of zweeft decoratief.\n\nAfgewezen in de bouw: een donkere site met video en een oranje knop (generiek), een gecentreerde\nkop boven een kleurverloop, drie gelijke kaarten, genummerde labels (\"01 —\"), een panorama-galerij,\ntweekleurige titels en een geschilderd uithangbord als slotkop.",
+    "keyCharacteristics": [
+      "Nachtzwarte grond over de hele site, geen witte of grijze banden tussen secties.",
+      "Affichetitels in Bebas Neue, crème, de belangrijkste met een rode geschilderde schaduw.",
+      "Gouden gloeilampjes als signatuur: op lichtborden, onder het menu en rond elke rode knop.",
+      "Eén rode hoofdknop per scherm, als pil, magnetisch naar de muis.",
+      "Foto's als afdrukken (scheef, diepe schaduw) en films die openen als een kijkgat."
+    ],
+    "rules": [
+      {
+        "name": "The Lamplicht Rule",
+        "body": "Goud is licht, geen vlak. Het staat op lampjes, lijntjes, sterretjes en focusranden; nooit als achtergrond achter tekst.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bordrood Rule",
+        "body": "Rood is een vlak, nooit kleine tekst op zwart (contrast 3:1). Eén rode hoofdactie per scherm.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lampkleuren Rule",
+        "body": "Elk lampje op de site leest zijn kleur uit `--lamp-aan`, `--lamp-gloed`, `--lamp-uit` en `--lamp-uit-hover` in de globale stijlen. Pas de kleur daar aan, nooit per onderdeel.",
+        "section": "colors"
+      },
+      {
+        "name": "The Eén Gewicht Rule",
+        "body": "Bebas Neue heeft één gewicht (400). Nooit vet zetten: de browser maakt er dan een nep-vet van.",
+        "section": "typography"
+      },
+      {
+        "name": "The Twee Niveaus Rule",
+        "body": "Affiche (crème met rode schaduw) alleen voor paginakoppen, de slotkop, cijfers en lichtborden. Alle andere titels één kleur crème. Nooit tweekleurige titels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Label Rule",
+        "body": "Een label is alleen het woord (\"Onderweg\"), nooit een nummer ervoor. Er staat altijd een gouden sterretje voor, een paar graden scheef.",
+        "section": "typography"
+      },
+      {
+        "name": "The Licht-Is-Diepte Rule",
+        "body": "Een kaart wordt niet opgetild met een schaduw om aanwijsbaar te lijken; hij licht op (de foto wordt helder, de film opent, lampjes gaan aan).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** zet elke sectie op nachtzwart (#0b0b0d); diepzwart alleen achter films en grote foto's.",
+      "**Do** gebruik voor elke rode hoofdactie `.btn.btn--accent.btn--pill` met `data-magnetic`, zodat hij vanzelf zijn lampjesring krijgt.",
+      "**Do** laat hovers op kleur, rand, achtergrond en schaduw duren `var(--hover-duur) ease` (180ms), en kleine hoverbewegingen `var(--hover-beweging) var(--motion-ease)` (260ms). `--motion-duration` (700ms) is alleen voor het binnenkomen bij scrollen.",
+      "**Do** houd scroll-reveals op 16px afstand en een stagger van 50 tot 80ms.",
+      "**Do** zet beweging onder aanwijzen binnen `@media (hover: hover) and (pointer: fine)`; focus en `.is-open` (touch) blijven erbuiten.",
+      "**Do** dim of verhelder met een laag die van `opacity` verandert, en laat bij \"minder beweging\" alles meteen staan (lampjes branden, niets loopt).",
+      "**Do** open dingen vanuit een klein vierkant (kijkgat): de kaartfilm in ongeveer 0,6s en dicht in 0,25s, de pagina-overgang in 0,45s met een sterke ease-out."
+    ],
+    "donts": [
+      "**Don't** gebruik rood als kleine tekst op zwart, of goud als vlak achter tekst.",
+      "**Don't** zet een nummer voor een label, of een label zonder sterretje.",
+      "**Don't** maak drie gelijke kaarten naast elkaar of een horizontale panorama-galerij; de wand werkt in afwisselend brede en smalle paren.",
+      "**Don't** maak titels tweekleurig of zet Bebas Neue vet.",
+      "**Don't** gebruik `filter` in animaties of overgangen, blur op scrollende beelden of eindeloze animaties op `background-position`.",
+      "**Don't** geef lampjes een eigen kleur per onderdeel; ze lezen allemaal de lampvariabelen.",
+      "**Don't** zet een omlijnde of witte pil als tweede knop; de tweede knop is de tekstknop met de gouden streep."
+    ]
+  }
+}
