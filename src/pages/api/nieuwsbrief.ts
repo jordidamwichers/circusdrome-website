@@ -111,7 +111,11 @@ async function aanmelden(form: FormData, request: Request): Promise<Antwoord> {
     // Someone who once unsubscribed and signs up again: back to pending, so they confirm by mail.
     if (res.data.status === 'unsubscribed' || res.data.status === 'cleaned') {
       await mc(`/lists/${LIJST}/members/${hash}`, { method: 'PATCH', body: { status: 'pending' } });
+      return { ok: true };
     }
+    // Already on the list and confirmed: Mailchimp only updates the details (language, salutation) and sends no new
+    // confirmation mail, so say so instead of "check your inbox".
+    if (res.data.status === 'subscribed') return { ok: true, reden: 'al-aangemeld' };
     return { ok: true };
   }
   console.error('[nieuwsbrief]', res.status, res.data.title, res.data.detail);

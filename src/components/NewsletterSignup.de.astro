@@ -253,38 +253,44 @@
   // @ts-check
   /* NewsletterSignup: signs up without leaving the page. The form posts to /api/nieuwsbrief, which signs the visitor up
      through Mailchimp's API with the page's language as the contact's language (the audience's language segments are
-     built on it) and status pending, so Mailchimp sends its confirmation mail. The outcome is said in the status line, in
-     the page's language. Without scripts the form posts the same way and comes back to the page. */
+     built on it) and status pending, so Mailchimp sends its confirmation mail. Someone already on the list gets no new
+     mail (only their details are brought up to date) and is told so. The outcome is said in the status line, in the
+     page's language. Without scripts the form posts the same way and comes back to the page. */
   const taal = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
   const code = ['nl', 'en', 'de', 'fr', 'es'].includes(taal) ? taal : 'nl';
 
   const TEKST = {
     nl: {
       ok: 'Bijna klaar! Je krijgt een e-mail van ons: bevestig daarin je aanmelding.',
+      'al-aangemeld': 'Je staat al op de lijst: je ontvangt onze nieuwsbrief al.',
       email: 'Dat e-mailadres lijkt niet te kloppen. Kijk het nog even na.',
       'te-vaak': 'Je hebt je net al aangemeld. Kijk in je mailbox (en de spammap) voor de bevestigingsmail.',
       fout: 'Er ging iets mis. Probeer het later nog eens, of mail ons op info@circusdrome.nl.',
     },
     en: {
       ok: 'Almost there! We have sent you an email: please confirm your subscription in it.',
+      'al-aangemeld': 'You are already on the list: you already receive our newsletter.',
       email: 'That email address does not seem right. Please check it.',
       'te-vaak': 'You have just signed up. Look in your inbox (and spam folder) for the confirmation email.',
       fout: 'Something went wrong. Please try again later, or email us at info@circusdrome.nl.',
     },
     de: {
       ok: 'Fast geschafft! Wir haben dir eine E-Mail geschickt: Bitte bestätige darin deine Anmeldung.',
+      'al-aangemeld': 'Du stehst schon auf der Liste: Du bekommst unseren Newsletter bereits.',
       email: 'Diese E-Mail-Adresse scheint nicht zu stimmen. Bitte prüfe sie noch einmal.',
       'te-vaak': 'Du hast dich gerade schon angemeldet. Schau in dein Postfach (und den Spamordner) nach der Bestätigungsmail.',
       fout: 'Etwas ist schiefgegangen. Versuche es später noch einmal oder schreib uns an info@circusdrome.nl.',
     },
     fr: {
       ok: 'Presque terminé ! Nous vous avons envoyé un e-mail : confirmez-y votre inscription.',
+      'al-aangemeld': 'Vous êtes déjà inscrit·e : vous recevez déjà notre bulletin.',
       email: 'Cette adresse e-mail ne semble pas correcte. Merci de la vérifier.',
       'te-vaak': 'Vous venez de vous inscrire. Cherchez l’e-mail de confirmation dans votre boîte (et vos spams).',
       fout: 'Une erreur s’est produite. Réessayez plus tard, ou écrivez-nous à info@circusdrome.nl.',
     },
     es: {
       ok: '¡Casi listo! Te hemos enviado un correo: confirma en él tu suscripción.',
+      'al-aangemeld': 'Ya estás en la lista: ya recibes nuestro boletín.',
       email: 'Esa dirección de correo no parece correcta. Revísala, por favor.',
       'te-vaak': 'Acabas de suscribirte. Busca el correo de confirmación en tu bandeja (y en spam).',
       fout: 'Algo salió mal. Inténtalo más tarde o escríbenos a info@circusdrome.nl.',
@@ -295,10 +301,11 @@
     if (veld instanceof HTMLInputElement) veld.value = code;
   }
 
+  const GOED = ['ok', 'al-aangemeld'];
   const zeg = (/** @type {Element | null} */ regel, /** @type {string} */ reden) => {
     if (!regel) return;
     regel.textContent = TEKST[reden] ?? TEKST.fout;
-    regel.classList.toggle('is-fout', reden !== 'ok');
+    regel.classList.toggle('is-fout', !GOED.includes(reden));
   };
 
   /* Back from a signup without scripts: the outcome is in the address. */
@@ -315,7 +322,7 @@
       try {
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { accept: 'application/json' } });
         const data = await res.json().catch(() => ({ ok: false, reden: 'fout' }));
-        zeg(regel, data.ok ? 'ok' : data.reden || 'fout');
+        zeg(regel, data.ok ? (data.reden === 'al-aangemeld' ? 'al-aangemeld' : 'ok') : data.reden || 'fout');
         if (data.ok) form.reset();
       } catch {
         zeg(regel, 'fout');
