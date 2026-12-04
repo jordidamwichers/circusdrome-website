@@ -66,7 +66,7 @@ const { gig = {} } = Astro.props;
     padding-inline: var(--space-s);
     border-block-end: var(--border-width) solid var(--white-10);
     color: var(--white);
-    transition: background-color var(--motion-duration) var(--motion-ease);
+    transition: background-color var(--hover-duur) ease;
 
     &:hover,
     &:focus-within {
@@ -152,7 +152,7 @@ const { gig = {} } = Astro.props;
     color: var(--black);
     text-align: center;
     rotate: -3deg;
-    transition: rotate var(--motion-duration) var(--motion-ease);
+    transition: rotate var(--hover-beweging) var(--motion-ease);
 
     &[data-dagen="2"] {
       box-shadow: 0.35rem 0.35rem 0 -0.0625rem var(--neutral), 0.35rem 0.35rem 0 0 var(--white-60);
@@ -237,7 +237,7 @@ const { gig = {} } = Astro.props;
     text-decoration: underline;
     text-decoration-color: var(--white-30);
     text-underline-offset: 0.2em;
-    transition: color var(--motion-duration) var(--motion-ease), text-decoration-color var(--motion-duration) var(--motion-ease);
+    transition: color var(--hover-duur) ease, text-decoration-color var(--hover-duur) ease;
 
     &:hover {
       color: var(--secondary);
@@ -254,7 +254,7 @@ const { gig = {} } = Astro.props;
     flex: none;
     inline-size: 1em;
     block-size: 1em;
-    transition: translate var(--motion-duration) var(--motion-ease);
+    transition: translate var(--hover-beweging) var(--motion-ease);
 
     .gig__event-link:hover & {
       translate: 0.1em -0.1em;
@@ -283,7 +283,7 @@ const { gig = {} } = Astro.props;
     color: var(--white);
     text-decoration: none;
     background: linear-gradient(var(--secondary), var(--secondary)) left bottom / 0 2px no-repeat;
-    transition: color var(--motion-duration) var(--motion-ease), background-size 0.45s var(--motion-ease);
+    transition: color var(--hover-duur) ease, background-size 0.45s var(--motion-ease);
 
     &:not(:last-child)::after {
       content: ",";

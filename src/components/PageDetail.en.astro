@@ -157,7 +157,7 @@ let nieuwsbrievenEntries: Record<string, any>[] = [...(await nieuwsbrieven())];
       color: var(--white);
       text-decoration-color: var(--secondary);
       text-underline-offset: 0.2em;
-      transition: color var(--motion-duration) var(--motion-ease);
+      transition: color var(--hover-duur) ease;
     }
 
     & a:hover {
@@ -171,8 +171,7 @@ let nieuwsbrievenEntries: Record<string, any>[] = [...(await nieuwsbrieven())];
     z-index: -2;
     scale: calc(1.05 - 0.05 * var(--hero-progress));
     translate: 0 calc(var(--hero-progress) * 18vh);
-    filter: blur(calc(var(--hero-progress) * 10px));
-    will-change: scale, translate, filter;
+    will-change: scale, translate;
 
     @media (prefers-reduced-motion: reduce) {
       scale: 1;
@@ -214,7 +213,7 @@ let nieuwsbrievenEntries: Record<string, any>[] = [...(await nieuwsbrieven())];
     gap: var(--space-xs);
     margin: 0 0 var(--space-xl);
     rotate: var(--tilt);
-    transition: rotate var(--motion-duration) var(--motion-ease), scale var(--motion-duration) var(--motion-ease);
+    transition: rotate var(--hover-beweging) var(--motion-ease), scale var(--hover-beweging) var(--motion-ease);
 
     &:nth-child(3n + 2) {
       --tilt: 1.2deg;
@@ -322,7 +321,7 @@ let nieuwsbrievenEntries: Record<string, any>[] = [...(await nieuwsbrieven())];
 
   .page-archief__onderwerp {
     font-size: var(--text-l);
-    transition: color var(--motion-duration) var(--motion-ease);
+    transition: color var(--hover-duur) ease;
 
     .page-archief__link:is(:hover, :focus-visible) & {
       color: var(--secondary);
@@ -337,7 +336,7 @@ let nieuwsbrievenEntries: Record<string, any>[] = [...(await nieuwsbrieven())];
     inline-size: 1.1em;
     block-size: 1.1em;
     color: var(--secondary);
-    transition: translate var(--motion-duration) var(--motion-ease);
+    transition: translate var(--hover-beweging) var(--motion-ease);
 
     .page-archief__link:is(:hover, :focus-visible) & {
       translate: 0.15em -0.15em;

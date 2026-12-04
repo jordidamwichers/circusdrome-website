@@ -10,7 +10,7 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
 
-  /* A gold circus star before the words, a few degrees askew as if stuck on by hand, and now and then it twinkles: it flares brighter, swells and gives a little twist. The "Sterren scheef" snippet gives every label its own angle (--ster-draai) and its own moment to twinkle (--ster-vertraging), both taken from its words, so stars never twinkle in step and a label always looks the same. Without the snippet the star leans -12deg. Under reduced motion it stays still. */
+  /* A gold circus star before the words, a few degrees askew as if stuck on by hand, and now and then it twinkles: it swells and gives a little twist. The "Sterren scheef" snippet gives every label its own angle (--ster-draai) and its own moment to twinkle (--ster-vertraging), both taken from its words, so stars never twinkle in step and a label always looks the same. Without the snippet the star leans -12deg. Under reduced motion it stays still. */
   &::before {
     content: "";
     flex: none;
@@ -75,9 +75,8 @@
 }
 
 [data-magnetic] {
-  /* Main buttons lean towards the pointer (the Magnetic buttons snippet writes --magnet-x / --magnet-y). Colour and shadow keep their own transitions. */
-  translate: var(--magnet-x, 0px) var(--magnet-y, 0px);
-  transition: translate 0.4s var(--motion-ease), background-color var(--motion-duration) var(--motion-ease), color var(--motion-duration) var(--motion-ease), border-color var(--motion-duration) var(--motion-ease), box-shadow var(--motion-duration) var(--motion-ease);
+  /* Main buttons lean towards the pointer: the Magnetic buttons snippet writes the offset straight onto the button's translate; this rule gives it its ease. Colour and shadow keep their own (short) transitions. */
+  transition: translate 0.4s var(--motion-ease), background-color var(--hover-duur) ease, color var(--hover-duur) ease, border-color var(--hover-duur) ease, box-shadow var(--hover-duur) ease;
 
   @media (prefers-reduced-motion: reduce) {
     translate: none;
@@ -113,22 +112,20 @@
 }
 
 @keyframes ster-schitter {
+  /* The twinkle: the star swells and gives a little twist, then settles back. Only scale and rotate, which the browser moves without repainting; a brightness filter here repainted every label's star on every frame. */
   0%, 86%, 100% {
     scale: 1;
     rotate: var(--ster-draai, -12deg);
-    filter: none;
   }
 
   90% {
     scale: 1.4;
     rotate: calc(var(--ster-draai, -12deg) + 24deg);
-    filter: brightness(1.7) saturate(0.7);
   }
 
   94% {
     scale: 0.9;
     rotate: calc(var(--ster-draai, -12deg) - 6deg);
-    filter: brightness(1.2);
   }
 }
 

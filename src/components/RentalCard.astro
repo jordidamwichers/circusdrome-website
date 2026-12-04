@@ -37,7 +37,7 @@ const { item = {} } = Astro.props;
     color: var(--white);
     --heading-color: var(--white);
     --text-color: var(--white-80);
-    transition: border-color var(--motion-duration) var(--motion-ease), translate var(--motion-duration) var(--motion-ease);
+    transition: border-color var(--hover-duur) ease, translate var(--hover-beweging) var(--motion-ease);
 
     &:hover,
     &:focus-within {
@@ -137,7 +137,7 @@ const { item = {} } = Astro.props;
     list-style: none;
     font-size: var(--text-s);
     color: var(--white-60);
-    transition: color var(--motion-duration) var(--motion-ease);
+    transition: color var(--hover-duur) ease;
 
     &::-webkit-details-marker {
       display: none;
@@ -151,7 +151,7 @@ const { item = {} } = Astro.props;
       border-block-end: 1.5px solid;
       rotate: 45deg;
       translate: 0 -0.15em;
-      transition: rotate var(--motion-duration) var(--motion-ease), translate var(--motion-duration) var(--motion-ease);
+      transition: rotate var(--hover-beweging) var(--motion-ease), translate var(--hover-beweging) var(--motion-ease);
     }
 
     &:hover {
@@ -182,7 +182,7 @@ const { item = {} } = Astro.props;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     text-decoration: none;
-    transition: color var(--motion-duration) var(--motion-ease);
+    transition: color var(--hover-duur) ease;
 
     &:hover {
       color: var(--secondary);
@@ -197,7 +197,7 @@ const { item = {} } = Astro.props;
   .rental-card__quote-icon {
     inline-size: 1.2em;
     block-size: 1.2em;
-    transition: translate var(--motion-duration) var(--motion-ease);
+    transition: translate var(--hover-beweging) var(--motion-ease);
 
     .rental-card__quote:hover & {
       translate: 0.2em 0;

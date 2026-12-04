@@ -20,7 +20,8 @@ const { show = {} } = Astro.props;
   /* Voorstellingskaart */
   .voorstellingskaart {
     /* One show: its photo, a little dimmed at rest. On hover or keyboard focus (on touch: as the card comes into view) the photo brightens and moves in, and the show's film opens like a peephole from a small square in the middle to the whole card. --kaart-ratio is set by the wall it hangs on.
-       While the photo is still on its way (.is-laden, set by the script) the card shows a calm warm-dark field instead of a half-drawn picture. */
+       While the photo is still on its way (.is-laden, set by the script) the card shows a calm warm-dark field instead of a half-drawn picture.
+       The dimming is a dark layer over the photo (::before) that fades out, not a filter on the photo: a fading layer costs the browser nothing, a changing filter repaints the whole picture every frame. Hover only where there is a real pointer; touch screens get .is-open from the script. */
     position: relative;
     isolation: isolate;
     display: block;
@@ -30,6 +31,27 @@ const { show = {} } = Astro.props;
     background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--accent) 14%, var(--neutral)), var(--neutral) 75%);
     color: var(--white);
     text-decoration: none;
+
+    /* The dimming over the photo, under the film. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: color-mix(in srgb, var(--black) 30%, transparent);
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    &:is(:focus-visible, .is-open, .is-playing)::before {
+      opacity: 0;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover::before {
+        opacity: 0;
+      }
+    }
 
     /* A shade under the label, so it reads over the brightest frame. */
     &::after {
@@ -54,30 +76,38 @@ const { show = {} } = Astro.props;
     inline-size: 100%;
     block-size: 100%;
     object-fit: cover;
-    filter: brightness(0.72) saturate(0.85);
     scale: 1.02;
-    transition: opacity 0.6s var(--motion-ease), filter 0.9s var(--motion-ease), scale 1.4s var(--motion-ease);
+    transition: opacity 0.6s var(--motion-ease), scale 0.7s var(--motion-ease);
 
     .voorstellingskaart.is-laden & {
       opacity: 0;
     }
 
-    .voorstellingskaart:is(:hover, :focus-visible, .is-open, .is-playing) & {
-      filter: none;
+    .voorstellingskaart:is(:focus-visible, .is-open, .is-playing) & {
       scale: 1.07;
     }
 
+    @media (hover: hover) and (pointer: fine) {
+      .voorstellingskaart:hover & {
+        scale: 1.07;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      filter: none;
       scale: 1;
-      transition: none;
+      transition: opacity 0.3s linear;
+
+      .voorstellingskaart:is(:hover, :focus-visible, .is-open, .is-playing) & {
+        scale: 1;
+      }
     }
   }
 
   .voorstellingskaart__video {
-    /* The film opens like a peephole: a square of about a centimetre in the middle swings open to the whole card while the picture inside settles from close up (1.3) to full size. The opening starts slowly, so the little square is seen before it widens. It opens only once the film has really drawn a frame (.is-playing, set by the hover-play snippet), so a slow phone never opens onto an empty square; on the way back it closes to the square and fades out at the end. Under reduced motion the film is simply there. */
+    /* The film opens like a peephole: a square of about a centimetre in the middle swings open to the whole card while the picture inside settles from close up (1.3) to full size, in about 0.6s. The opening starts a little slowly, so the little square is seen before it widens. It opens only once the film has really drawn a frame (.is-playing, set by the hover-play snippet), so a slow phone never opens onto an empty square. Leaving is quick: it snaps back to the square in a quarter second and fades out, so the photo is back at once. Under reduced motion the film simply fades in. */
     --gat: 2.4rem;
-    --gat-ease: cubic-bezier(0.7, 0, 0.2, 1);
+    --gat-ease: cubic-bezier(0.77, 0, 0.175, 1);
+    --gat-dicht: cubic-bezier(0.23, 1, 0.32, 1);
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -88,13 +118,13 @@ const { show = {} } = Astro.props;
     opacity: 0;
     scale: 1.3;
     clip-path: inset(calc(50% - var(--gat) / 2) calc(50% - var(--gat) / 2) round var(--radius-s));
-    transition: clip-path 0.8s var(--gat-ease), scale 1s var(--gat-ease), opacity 0.2s linear 0.6s;
+    transition: clip-path 0.25s var(--gat-dicht), scale 0.25s var(--gat-dicht), opacity 0.2s linear 0.1s;
 
     .voorstellingskaart.is-playing & {
       opacity: 1;
       scale: 1;
       clip-path: inset(0 round 0);
-      transition: clip-path 1.1s var(--gat-ease), scale 1.3s var(--gat-ease), opacity 0.15s linear;
+      transition: clip-path 0.6s var(--gat-ease), scale 0.7s var(--gat-ease), opacity 0.15s linear;
     }
 
     @media (prefers-reduced-motion: reduce) {

@@ -179,11 +179,11 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: color var(--motion-duration) var(--motion-ease);
+  transition: color var(--hover-duur) ease;
   &:hover, &[aria-current="page"] {
     color: var(--white);
   }
-  /* From laptops up the menu grows with the screen, from the small text size towards the regular small size. Under the word a row of small bulbs, as on "Boek ons": on hover and keyboard focus they switch on from left to right in jumps and every third one runs along, bright with a glow; under the page you are on they simply burn. */
+  /* From laptops up the menu grows with the screen, from the small text size towards the regular small size. Under the word a row of small bulbs, as on "Boek ons": on hover (only with a real pointer, so a tap on a large touch screen leaves no bulbs burning) and keyboard focus they switch on from left to right in jumps and every third one runs along, bright with a glow; under the page you are on they simply burn. */
   @media (min-width: 1001px) {
     font-size: clamp(var(--text-xs), 0.35rem + 0.6vw, var(--text-s));
     padding-block: var(--space-xxs);
@@ -200,12 +200,19 @@
       clip-path: inset(0 100% 0 0);
       transition: clip-path 0.3s steps(4, end);
     }
-    &:is(:hover, :focus-visible, [aria-current="page"])::after {
+    &:is(:focus-visible, [aria-current="page"])::after {
       clip-path: inset(-2px -2px -2px 0);
       transition: clip-path 0.45s steps(6, end);
     }
-    &:is(:hover, :focus-visible)::after {
+    &:focus-visible::after {
       animation: site-nav-lampjes 0.45s steps(3) infinite;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      &:hover::after {
+        clip-path: inset(-2px -2px -2px 0);
+        transition: clip-path 0.45s steps(6, end);
+        animation: site-nav-lampjes 0.45s steps(3) infinite;
+      }
     }
   }
   /* Small laptops: tighter, so the whole menu fits beside the logo, language and button. */
@@ -237,7 +244,7 @@
   padding-inline: 1.5em 1.3em;
   white-space: nowrap;
   translate: var(--magnet-x, 0px) var(--magnet-y, 0px);
-  transition: translate 0.4s var(--motion-ease), background-color var(--motion-duration) var(--motion-ease), color var(--motion-duration) var(--motion-ease), box-shadow var(--motion-duration) var(--motion-ease);
+  transition: translate 0.4s var(--motion-ease), background-color var(--hover-duur) ease, color var(--hover-duur) ease, box-shadow var(--hover-duur) ease;
   will-change: translate;
   &:is(:hover, :focus-visible) {
     box-shadow: 0 0 1.5rem color-mix(in srgb, var(--accent) 55%, transparent);
@@ -262,7 +269,7 @@
     stroke: var(--white-40);
     stroke-width: 3;
     stroke-dasharray: 0 3;
-    transition: stroke var(--motion-duration) var(--motion-ease);
+    transition: stroke var(--hover-duur) ease;
   }
   /* Lit bulbs: every third one, stepping round. */
   & .site-header__bulbs-on {
@@ -302,10 +309,10 @@
 }
 
 .site-header__cta-label {
+  /* Leans a little further towards the pointer than the button itself, set directly on the label by the Magnetic buttons snippet. */
   display: inline-block;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  translate: calc(var(--magnet-x, 0px) * 0.35) calc(var(--magnet-y, 0px) * 0.35);
   transition: translate 0.4s var(--motion-ease);
   @media (prefers-reduced-motion: reduce) {
     translate: none;
@@ -313,6 +320,7 @@
 }
 
 .film-grain {
+  /* A still film grain over the whole page, barely there (4%). It used to shift six times a second, which made the browser repaint the full screen forever for an effect nobody could see move; still, it gives the same texture for free. */
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -320,20 +328,6 @@
   opacity: 0.04;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   background-size: 220px 220px;
-  animation: film-grain-shift 0.9s steps(6) infinite;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}
-
-@keyframes film-grain-shift {
-  0% { background-position: 0 0; }
-  20% { background-position: -40px 25px; }
-  40% { background-position: 30px -60px; }
-  60% { background-position: -70px -15px; }
-  80% { background-position: 55px 45px; }
-  100% { background-position: 0 0; }
 }
 
 .site-lang {
@@ -355,7 +349,7 @@
     color: var(--white-80);
     text-decoration: none;
     white-space: nowrap;
-    transition: color var(--motion-duration) var(--motion-ease), background-color var(--motion-duration) var(--motion-ease);
+    transition: color var(--hover-duur) ease, background-color var(--hover-duur) ease;
   }
   & a:hover, & a[aria-current="true"] {
     color: var(--white);
@@ -546,7 +540,7 @@
 .site-footer__logo-link {
   display: inline-block;
   rotate: -4deg;
-  transition: rotate var(--motion-duration) var(--motion-ease), scale var(--motion-duration) var(--motion-ease);
+  transition: rotate var(--hover-beweging) var(--motion-ease), scale var(--hover-beweging) var(--motion-ease);
 
   &:hover {
     rotate: 2deg;
@@ -608,7 +602,7 @@
   color: var(--white-80);
   text-decoration: none;
   background: linear-gradient(var(--secondary), var(--secondary)) left calc(100% - 0.3rem) / 0 1px no-repeat;
-  transition: color var(--motion-duration) var(--motion-ease), background-size 0.45s var(--motion-ease);
+  transition: color var(--hover-duur) ease, background-size 0.45s var(--motion-ease);
 
   &:is(:hover, :focus-visible) {
     color: var(--secondary);
@@ -656,7 +650,7 @@
   text-transform: uppercase;
   color: var(--white-60);
   text-decoration: none;
-  transition: color var(--motion-duration) var(--motion-ease);
+  transition: color var(--hover-duur) ease;
 
   &:hover {
     color: var(--secondary);
@@ -703,7 +697,7 @@
   flex: none;
   inline-size: 1.1em;
   block-size: 1.1em;
-  transition: translate var(--motion-duration) var(--motion-ease);
+  transition: translate var(--hover-beweging) var(--motion-ease);
 
   .site-header__cta:is(:hover, :focus-visible) & {
     translate: 0.2em 0;
@@ -778,7 +772,7 @@
   stroke: var(--white-40);
   stroke-width: 3;
   stroke-dasharray: 0 3;
-  transition: stroke var(--motion-duration) var(--motion-ease);
+  transition: stroke var(--hover-duur) ease;
 
   .heeft-lampen:is(:hover, :focus-visible) & {
     stroke: var(--white-60);

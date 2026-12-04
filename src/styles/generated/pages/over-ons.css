@@ -26,8 +26,7 @@
   z-index: -2;
   scale: calc(1.05 - 0.05 * var(--hero-progress));
   translate: 0 calc(var(--hero-progress) * 18vh);
-  filter: blur(calc(var(--hero-progress) * 10px));
-  will-change: scale, translate, filter;
+  will-change: scale, translate;
 
   @media (min-width: 48.0625rem) {
     inset-block-start: var(--section-space-l);
@@ -146,7 +145,7 @@
   /* A print on the board, like the four photos further down: square corners, a deep shadow, slightly askew; it straightens up under the pointer. */
   margin: 0;
   rotate: 2deg;
-  transition: rotate var(--motion-duration) var(--motion-ease), scale var(--motion-duration) var(--motion-ease);
+  transition: rotate var(--hover-beweging) var(--motion-ease), scale var(--hover-beweging) var(--motion-ease);
 
   &:hover {
     rotate: 0deg;
@@ -298,7 +297,7 @@
   --tilt: -1.5deg;
   margin: 0;
   rotate: var(--tilt);
-  transition: rotate var(--motion-duration) var(--motion-ease), scale var(--motion-duration) var(--motion-ease);
+  transition: rotate var(--hover-beweging) var(--motion-ease), scale var(--hover-beweging) var(--motion-ease);
 
   &:nth-child(2) {
     --tilt: 1.8deg;
@@ -336,7 +335,7 @@
   text-decoration-color: var(--white-30);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  transition: color var(--motion-duration) var(--motion-ease), text-decoration-color var(--motion-duration) var(--motion-ease);
+  transition: color var(--hover-duur) ease, text-decoration-color var(--hover-duur) ease;
 
   &:is(:hover, :focus-visible) {
     color: var(--secondary);

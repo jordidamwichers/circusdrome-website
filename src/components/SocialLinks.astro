@@ -55,7 +55,7 @@
     border-radius: 999px;
     color: var(--white-80);
     text-decoration: none;
-    transition: color var(--motion-duration) var(--motion-ease), border-color var(--motion-duration) var(--motion-ease), background-color var(--motion-duration) var(--motion-ease);
+    transition: color var(--hover-duur) ease, border-color var(--hover-duur) ease, background-color var(--hover-duur) ease;
 
     &:hover {
       border-color: var(--accent);
@@ -93,7 +93,7 @@
     opacity: 0;
     translate: var(--tip-from, var(--space-xxs) -50%);
     clip-path: inset(50%);
-    transition: opacity var(--motion-duration) var(--motion-ease), translate var(--motion-duration) var(--motion-ease);
+    transition: opacity var(--hover-duur) ease, translate var(--hover-beweging) var(--motion-ease);
 
     .social-links__link:is(:hover, :focus-visible) & {
       opacity: 1;

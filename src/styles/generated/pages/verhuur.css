@@ -25,8 +25,7 @@
   z-index: -2;
   scale: calc(1.05 - 0.05 * var(--hero-progress));
   translate: 0 calc(var(--hero-progress) * 18vh);
-  filter: blur(calc(var(--hero-progress) * 10px));
-  will-change: scale, translate, filter;
+  will-change: scale, translate;
 
   @media (prefers-reduced-motion: reduce) {
     scale: 1;
@@ -122,7 +121,7 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: color var(--motion-duration) var(--motion-ease), border-color var(--motion-duration) var(--motion-ease), background-color var(--motion-duration) var(--motion-ease);
+  transition: color var(--hover-duur) ease, border-color var(--hover-duur) ease, background-color var(--hover-duur) ease;
 
   &:hover {
     border-color: var(--accent);

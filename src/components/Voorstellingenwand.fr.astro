@@ -6,7 +6,7 @@ import { emdashVoorstellingen } from "../data/sources/emdash-voorstellingen.fr.j
 let emdashvoorstellingenEntries: Record<string, any>[] = [...(await emdashVoorstellingen())];
 emdashvoorstellingenEntries = emdashvoorstellingenEntries.slice().sort((a, b) => -1 * ((x, y) => typeof x === 'number' && typeof y === 'number' ? x - y : ((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(x).localeCompare(((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(y)))((a.data?.jaar_van_productie ?? a.jaar_van_productie), (b.data?.jaar_van_productie ?? b.jaar_van_productie)));
 ---
-<div class="voorstellingswand" builder-data-element="div" data-motion="rise" data-motion-stagger="90">
+<div class="voorstellingswand" builder-data-element="div" data-motion="rise" data-motion-stagger="60">
   {emdashvoorstellingenEntries.map((show) => (
     <>
       {(show.slug !== 'ensemble') && (

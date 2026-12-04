@@ -51,8 +51,7 @@
   z-index: -2;
   scale: calc(1.05 - 0.05 * var(--hero-progress));
   translate: 0 calc(var(--hero-progress) * 18vh);
-  filter: blur(calc(var(--hero-progress) * 10px));
-  will-change: scale, translate, filter;
+  will-change: scale, translate;
 
   @media (min-width: 48.0625rem) {
     inset-inline-start: 35%;
@@ -162,7 +161,7 @@
   color: var(--white);
   text-decoration: none;
   background: linear-gradient(var(--secondary), var(--secondary)) left calc(100% - 0.4rem) / 0 1px no-repeat;
-  transition: color var(--motion-duration) var(--motion-ease), background-size 0.45s var(--motion-ease);
+  transition: color var(--hover-duur) ease, background-size 0.45s var(--motion-ease);
 
   &:is(:hover, :focus-visible) {
     color: var(--secondary);
@@ -258,7 +257,7 @@
   font-size: var(--h3);
   line-height: 1.05;
   color: var(--k-inkt);
-  transition: color var(--motion-duration) var(--motion-ease);
+  transition: color var(--hover-duur) ease;
 
   .contact-route__link:is(:hover, :focus-visible) & {
     color: var(--secondary);
@@ -275,7 +274,7 @@
   grid-row: 1 / span 2;
   font-size: var(--h3);
   color: var(--secondary);
-  transition: translate var(--motion-duration) var(--motion-ease);
+  transition: translate var(--hover-beweging) var(--motion-ease);
 
   .contact-route__link:is(:hover, :focus-visible) & {
     translate: 0.3em 0;

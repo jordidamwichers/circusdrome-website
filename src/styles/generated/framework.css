@@ -67,6 +67,8 @@
   --display-4: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
   --display-5: clamp(1.4rem, 1.2rem + 0.8vw, 2rem);
   --k-inkt: #f1ebbf;
+  --hover-duur: 180ms;
+  --hover-beweging: 260ms;
 }
 
 /* Framework */
@@ -262,8 +264,8 @@
   --shadow-l: 0 18px 40px rgba(0,0,0,0.24);
   --motion-duration: 700ms;
   --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --motion-distance: 32px;
-  --motion-stagger: 90ms;
+  --motion-distance: 16px;
+  --motion-stagger: 50ms;
   --motion-perspective: 900px;
   --focus-color: var(--primary);
   --focus-width: 2px;

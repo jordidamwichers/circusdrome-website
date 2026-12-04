@@ -180,7 +180,7 @@
   padding-block: var(--space-m);
   cursor: pointer;
   list-style: none;
-  transition: color var(--motion-duration) var(--motion-ease);
+  transition: color var(--hover-duur) ease;
 
   &::-webkit-details-marker {
     display: none;
@@ -192,7 +192,7 @@
     font-family: var(--font-mono);
     font-size: var(--text-xl);
     color: var(--secondary);
-    transition: rotate var(--motion-duration) var(--motion-ease);
+    transition: rotate var(--hover-beweging) var(--motion-ease);
   }
 
   &:hover .tour-year__title {
@@ -208,7 +208,7 @@
 .tour-year__title {
   font-size: var(--display-3);
   color: var(--white);
-  transition: color var(--motion-duration) var(--motion-ease);
+  transition: color var(--hover-duur) ease;
 }
 
 .tour-year__count {
@@ -231,8 +231,7 @@
   z-index: -2;
   scale: calc(1.05 - 0.05 * var(--hero-progress));
   translate: 0 calc(var(--hero-progress) * 18vh);
-  filter: blur(calc(var(--hero-progress) * 10px));
-  will-change: scale, translate, filter;
+  will-change: scale, translate;
 
   /* Portrait photo: on wider screens it fills the right part and fades into the dark side behind the text. */
   @media (min-width: 48.0625rem) {
