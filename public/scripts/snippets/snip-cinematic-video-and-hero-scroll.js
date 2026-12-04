@@ -88,30 +88,34 @@
     });
   });
 
+  /* A trigger with data-film-src puts that film in its popup first. The film starts right in the click, which
+     Safari needs for a film with sound, and again from the start once the popup is open. */
   document.addEventListener('click', (e) => {
-    const trigger = e.target instanceof Element ? e.target.closest('[data-film-src][popovertarget]') : null;
-    if (!trigger) return;
+    const trigger = e.target instanceof Element ? e.target.closest('[popovertarget]') : null;
+    if (!trigger || trigger.getAttribute('popovertargetaction') === 'hide') return;
     const panel = document.getElementById(trigger.getAttribute('popovertarget') || '');
     const film = panel && panel.querySelector('video[controls]');
+    if (!(film instanceof HTMLVideoElement) || panel.matches(':popover-open')) return;
     const src = trigger.getAttribute('data-film-src');
-    if (!(film instanceof HTMLVideoElement) || !src) return;
-    if (film.getAttribute('src') !== src) {
+    if (src && film.getAttribute('src') !== src) {
       film.setAttribute('src', src);
       film.load();
     }
+    film.play().catch(() => {});
   }, true);
 
-  document.querySelectorAll('[popover]').forEach((panel) => {
+  /* Opening and closing, listened for on the document: a popup can come later in the page than this script, and
+     toggle does not bubble, so it is caught on the way down. */
+  document.addEventListener('toggle', (e) => {
+    const panel = e.target;
+    if (!(panel instanceof HTMLElement) || !panel.hasAttribute('popover')) return;
     const film = panel.querySelector('video[controls]');
     if (!(film instanceof HTMLVideoElement)) return;
-    panel.addEventListener('toggle', (e) => {
-      const state = /** @type {ToggleEvent} */ (e).newState;
-      if (state === 'open') {
-        film.currentTime = 0;
-        film.play().catch(() => {});
-      } else {
-        film.pause();
-      }
-    });
-  });
+    if (/** @type {ToggleEvent} */ (e).newState === 'open') {
+      film.currentTime = 0;
+      film.play().catch(() => {});
+    } else {
+      film.pause();
+    }
+  }, true);
 })();

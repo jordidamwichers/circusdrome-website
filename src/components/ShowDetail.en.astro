@@ -221,29 +221,8 @@ emdashvoorstellingen2Entries = emdashvoorstellingen2Entries.slice().sort((a, b) 
   }
 
   .show-hero__trailer {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
+    /* A text button with the gold line (.onderlijn), like "Technische fiche". The light sweep it once had used the same ::after as the gold line, and the two fought: the line was gone at rest and a thin streak shot over the top on hover. */
     gap: var(--space-xs);
-
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(105deg, transparent 30%, var(--white-50) 50%, transparent 70%);
-      translate: -120% 0;
-      transition: translate 0.9s var(--motion-ease);
-    }
-
-    &:hover::after,
-    &:focus-visible::after {
-      translate: 120% 0;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      &::after { transition: none; }
-    }
   }
 
   .show-hero__book {
