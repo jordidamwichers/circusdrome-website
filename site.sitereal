@@ -5062,6 +5062,87 @@
                       "classes": [
                         "newsletter__field"
                       ],
+                      "children": [
+                        {
+                          "tag": "label",
+                          "classes": [
+                            "newsletter__label"
+                          ],
+                          "attrs": {
+                            "builder-data-element": "form-label",
+                            "for": "nb-aanhef"
+                          },
+                          "text": "Aanhef",
+                          "name": "label",
+                          "id": "label-mx8u9qje-1183"
+                        },
+                        {
+                          "tag": "select",
+                          "classes": [
+                            "newsletter__input"
+                          ],
+                          "attrs": {
+                            "builder-data-element": "form-select",
+                            "id": "nb-aanhef",
+                            "name": "MERGE8",
+                            "required": "",
+                            "autocomplete": "sex"
+                          },
+                          "children": [
+                            {
+                              "tag": "option",
+                              "attrs": {
+                                "value": "",
+                                "builder-data-element": "form-option",
+                                "disabled": "",
+                                "selected": ""
+                              },
+                              "text": "Kies",
+                              "id": "option-mx8u9qje-1185"
+                            },
+                            {
+                              "tag": "option",
+                              "attrs": {
+                                "value": "Vrouw",
+                                "builder-data-element": "form-option"
+                              },
+                              "text": "Mevrouw",
+                              "id": "option-mx8u9qje-1186"
+                            },
+                            {
+                              "tag": "option",
+                              "attrs": {
+                                "value": "Man",
+                                "builder-data-element": "form-option"
+                              },
+                              "text": "Meneer",
+                              "id": "option-mx8u9qje-1187"
+                            },
+                            {
+                              "tag": "option",
+                              "attrs": {
+                                "value": "Anders",
+                                "builder-data-element": "form-option"
+                              },
+                              "text": "Liever neutraal",
+                              "id": "option-mx8u9qje-1188"
+                            }
+                          ],
+                          "name": "input",
+                          "id": "select-mx8u9qje-1184"
+                        }
+                      ],
+                      "attrs": {
+                        "builder-data-element": "form-field"
+                      },
+                      "name": "aanhef",
+                      "id": "div-mx8u9qje-1182"
+                    },
+                    {
+                      "tag": "div",
+                      "classes": [
+                        "newsletter__field"
+                      ],
                       "name": "field",
                       "attrs": {
                         "builder-data-element": "form-field"
@@ -5350,7 +5431,7 @@
             },
             {
               "selector": ".newsletter__fields",
-              "css": "display: grid;\ngrid-template-columns: repeat(2, minmax(0, 1fr));\nalign-items: end;\ngap: var(--space-s);\n\n@container newsletter (min-width: 44rem) {\n  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr) auto;\n}\n\n@container newsletter (max-width: 43.99rem) {\n  display: contents;\n}"
+              "css": "display: grid;\ngrid-template-columns: repeat(2, minmax(0, 1fr));\nalign-items: end;\ngap: var(--space-s);\n\n/* Wide: salutation (narrow), first name, last name, email (widest), then the button. */\n@container newsletter (min-width: 44rem) {\n  grid-template-columns: minmax(7.5rem, 0.7fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr) auto;\n}\n\n@container newsletter (max-width: 43.99rem) {\n  display: contents;\n}"
             },
             {
               "selector": ".newsletter__field",
@@ -5362,7 +5443,7 @@
             },
             {
               "selector": ".newsletter__input",
-              "css": "/* A dark field on the dark ground: no box around it, a faint line underneath that turns gold on keyboard focus. */\ninline-size: 100%;\npadding-block: var(--space-xs);\npadding-inline: var(--space-s);\nborder: 0;\nborder-block-end: var(--border-width) solid var(--white-30);\nborder-radius: var(--radius-s) var(--radius-s) 0 0;\nbackground: var(--black-30);\ncolor: var(--white);\nfont: inherit;\ntransition: border-color var(--motion-duration) var(--motion-ease), box-shadow var(--motion-duration) var(--motion-ease);\n\n&:hover {\n  border-color: var(--white-60);\n}\n\n&:focus-visible {\n  outline: none;\n  border-color: var(--secondary);\n  box-shadow: inset 0 -1px 0 var(--secondary);\n}"
+              "css": "/* A dark field on the dark ground: no box around it, a faint line underneath that turns gold on keyboard focus. */\ninline-size: 100%;\npadding-block: var(--space-xs);\npadding-inline: var(--space-s);\nborder: 0;\nborder-block-end: var(--border-width) solid var(--white-30);\nborder-radius: var(--radius-s) var(--radius-s) 0 0;\nbackground: var(--black-30);\ncolor: var(--white);\nfont: inherit;\ntransition: border-color var(--motion-duration) var(--motion-ease), box-shadow var(--motion-duration) var(--motion-ease);\n\n&:hover {\n  border-color: var(--white-60);\n}\n\n&:focus-visible {\n  outline: none;\n  border-color: var(--secondary);\n  box-shadow: inset 0 -1px 0 var(--secondary);\n}\n\n/* The salutation is a select in the same look: its own small chevron in place of the browser's, and the list itself dark. \"Choose\" stays dimmed until something is picked. */\n&:is(select) {\n  -webkit-appearance: none;\n  appearance: none;\n  padding-inline-end: calc(var(--space-s) + 1.25em);\n  background: var(--black-30) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\") no-repeat right var(--space-s) center / 1em;\n  cursor: pointer;\n}\n\n&:is(select):invalid {\n  color: var(--white-60);\n}\n\n& option {\n  background: var(--black);\n  color: var(--white);\n}"
             },
             {
               "selector": ".newsletter__consent",
@@ -5466,6 +5547,51 @@
                   "by": "machine"
                 }
               }
+            },
+            "label-mx8u9qje-1183": {
+              "text": "Salutation",
+              "marks": {
+                "text": {
+                  "from": "1tejy0v0",
+                  "by": "machine"
+                }
+              }
+            },
+            "option-mx8u9qje-1185": {
+              "text": "Choose",
+              "marks": {
+                "text": {
+                  "from": "0eaj0us1",
+                  "by": "machine"
+                }
+              }
+            },
+            "option-mx8u9qje-1186": {
+              "text": "Ms",
+              "marks": {
+                "text": {
+                  "from": "1mvq8dt0",
+                  "by": "machine"
+                }
+              }
+            },
+            "option-mx8u9qje-1187": {
+              "text": "Mr",
+              "marks": {
+                "text": {
+                  "from": "1m7ho641",
+                  "by": "machine"
+                }
+              }
+            },
+            "option-mx8u9qje-1188": {
+              "text": "Neutral",
+              "marks": {
+                "text": {
+                  "from": "13l8unb0",
+                  "by": "machine"
+                }
+              }
             }
           }
         },
@@ -5530,6 +5656,51 @@
               "marks": {
                 "text": {
                   "from": "0bkzfix1",
+                  "by": "machine"
+                }
+              }
+            },
+            "label-mx8u9qje-1183": {
+              "text": "Anrede",
+              "marks": {
+                "text": {
+                  "from": "1tejy0v0",
+                  "by": "machine"
+                }
+              }
+            },
+            "option-mx8u9qje-1185": {
+              "text": "Bitte wählen",
+              "marks": {
+                "text": {
+                  "from": "0eaj0us1",
+                  "by": "machine"
+                }
+              }
+            },
+            "option-mx8u9qje-1186": {
+              "text": "Frau",
+              "marks": {
+                "text": {
+                  "from": "1mvq8dt0",
+                  "by": "machine"
+                }
+              }
+            },
+            "option-mx8u9qje-1187": {
+              "text": "Herr",
+              "marks": {
+                "text": {
+                  "from": "1m7ho641",
+                  "by": "machine"
+                }
+              }
+            },
+            "option-mx8u9qje-1188": {
+              "text": "Neutral",
+              "marks": {
+                "text": {
+                  "from": "13l8unb0",
                   "by": "machine"
                 }
               }
@@ -5600,6 +5771,51 @@
                   "by": "machine"
                 }
               }
+            },
+            "label-mx8u9qje-1183": {
+              "text": "Civilité",
+              "marks": {
+                "text": {
+                  "from": "1tejy0v0",
+                  "by": "machine"
+                }
+              }
+            },
+            "option-mx8u9qje-1185": {
+              "text": "Choisir",
+              "marks": {
+                "text": {
+                  "from": "0eaj0us1",
+                  "by": "machine"
+                }
+              }
+            },
+            "option-mx8u9qje-1186": {
+              "text": "Madame",
+              "marks": {
+                "text": {
+                  "from": "1mvq8dt0",
+                  "by": "machine"
+                }
+              }
+            },
+            "option-mx8u9qje-1187": {
+              "text": "Monsieur",
+              "marks": {
+                "text": {
+                  "from": "1m7ho641",
+                  "by": "machine"
+                }
+              }
+            },
+            "option-mx8u9qje-1188": {
+              "text": "Neutre",
+              "marks": {
+                "text": {
+                  "from": "13l8unb0",
+                  "by": "machine"
+                }
+              }
             }
           }
         },
@@ -5658,6 +5874,51 @@
               "marks": {
                 "text": {
                   "from": "0bkzfix1"
+                }
+              }
+            },
+            "label-mx8u9qje-1183": {
+              "text": "Tratamiento",
+              "marks": {
+                "text": {
+                  "from": "1tejy0v0",
+                  "by": "machine"
+                }
+              }
+            },
+            "option-mx8u9qje-1185": {
+              "text": "Elegir",
+              "marks": {
+                "text": {
+                  "from": "0eaj0us1",
+                  "by": "machine"
+                }
+              }
+            },
+            "option-mx8u9qje-1186": {
+              "text": "Señora",
+              "marks": {
+                "text": {
+                  "from": "1mvq8dt0",
+                  "by": "machine"
+                }
+              }
+            },
+            "option-mx8u9qje-1187": {
+              "text": "Señor",
+              "marks": {
+                "text": {
+                  "from": "1m7ho641",
+                  "by": "machine"
+                }
+              }
+            },
+            "option-mx8u9qje-1188": {
+              "text": "Neutro",
+              "marks": {
+                "text": {
+                  "from": "13l8unb0",
+                  "by": "machine"
                 }
               }
             }
@@ -33788,11 +34049,11 @@
     "src/components/GigRow.es.astro": "6dd0da0712320341",
     "src/components/GigRow.fr.astro": "f9993ed05d591201",
     "src/components/LichtBord.astro": "8ed77f517d47b5bb",
-    "src/components/NewsletterSignup.astro": "44144a08a98e52b2",
-    "src/components/NewsletterSignup.de.astro": "4abb17f5f30e6a27",
-    "src/components/NewsletterSignup.en.astro": "4eb0b05a21349e6e",
-    "src/components/NewsletterSignup.es.astro": "c1e54cfd75cb8b3a",
-    "src/components/NewsletterSignup.fr.astro": "41df8711c728725b",
+    "src/components/NewsletterSignup.astro": "a59bad1ac3850e7d",
+    "src/components/NewsletterSignup.de.astro": "25109b1486e2083c",
+    "src/components/NewsletterSignup.en.astro": "bf857cc5564afc87",
+    "src/components/NewsletterSignup.es.astro": "7ca41fffac9797e3",
+    "src/components/NewsletterSignup.fr.astro": "78c5698f770469f3",
     "src/components/PageDetail.astro": "96032e55ab62fbef*4ec1ec7cdab503a4",
     "src/components/PageDetail.de.astro": "0caf0ff9c97da86e*bb8f9e9cc1779c43",
     "src/components/PageDetail.en.astro": "a0c7243bf188f599*6fc6547f3f1bed19",

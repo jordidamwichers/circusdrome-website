@@ -5,6 +5,15 @@
   <form class="newsletter__form" builder-data-element="div" action="https://circusdrome.us3.list-manage.com/subscribe/post?u=6f70db581b491bebbf3ba1317&id=fc0dc18588" method="post" target="_blank" accept-charset="UTF-8">
     <div class="newsletter__fields" builder-data-element="div">
       <div class="newsletter__field" builder-data-element="form-field">
+        <label class="newsletter__label" builder-data-element="form-label" for="nb-aanhef">Tratamiento</label>
+        <select class="newsletter__input" builder-data-element="form-select" id="nb-aanhef" name="MERGE8" required="" autocomplete="sex">
+          <option value="" builder-data-element="form-option" disabled="" selected="">Elegir</option>
+          <option value="Vrouw" builder-data-element="form-option">Señora</option>
+          <option value="Man" builder-data-element="form-option">Señor</option>
+          <option value="Anders" builder-data-element="form-option">Neutro</option>
+        </select>
+      </div>
+      <div class="newsletter__field" builder-data-element="form-field">
         <label class="newsletter__label" builder-data-element="form-label" for="nb-voornaam">Nombre</label>
         <input class="newsletter__input" builder-data-element="form-input" id="nb-voornaam" type="text" name="MERGE1" required="" autocomplete="given-name" />
       </div>
@@ -85,8 +94,9 @@
     align-items: end;
     gap: var(--space-s);
 
+    /* Wide: salutation (narrow), first name, last name, email (widest), then the button. */
     @container newsletter (min-width: 44rem) {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr) auto;
+      grid-template-columns: minmax(7.5rem, 0.7fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr) auto;
     }
 
     @container newsletter (max-width: 43.99rem) {
@@ -135,6 +145,24 @@
       outline: none;
       border-color: var(--secondary);
       box-shadow: inset 0 -1px 0 var(--secondary);
+    }
+
+    /* The salutation is a select in the same look: its own small chevron in place of the browser's, and the list itself dark. "Choose" stays dimmed until something is picked. */
+    &:is(select) {
+      -webkit-appearance: none;
+      appearance: none;
+      padding-inline-end: calc(var(--space-s) + 1.25em);
+      background: var(--black-30) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right var(--space-s) center / 1em;
+      cursor: pointer;
+    }
+
+    &:is(select):invalid {
+      color: var(--white-60);
+    }
+
+    & option {
+      background: var(--black);
+      color: var(--white);
     }
   }
 

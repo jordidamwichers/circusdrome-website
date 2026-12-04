@@ -403,3 +403,7 @@ Engels, Duits, Frans en Spaans (machinevertaling, nog na te kijken). Geen noinde
   om met dist (bouwcommando in xCloud). Zo staan de pagina's tijdens een deploy gewoon klaar, en blijft bij een
   mislukte build de vorige versie draaien. Foutantwoorden (404, 500) krijgen van server.mjs "cache-control:
   no-store", zodat de Cloudflare-cacheregel voor circusdrome.nl nooit een tijdelijke 404 vasthoudt.
+- **Nieuwsbrief en Mailchimp** (4 december 2026): het aanmeldformulier vraagt de aanhef (verplicht in Mailchimp als
+  "Geslacht", MERGE8; voor de aanhef in de nieuwsbrief). De keuzes zijn vertaald, de waarden blijven de Mailchimp-
+  waarden Vrouw, Man en Anders ("Liever neutraal"). Het verborgen veld MC_LANGUAGE geeft de taal van de pagina mee
+  (nl, en, de, fr, es) voor de taalsegmenten; of Mailchimp dat veld overneemt, moet nog met een testinschrijving blijken.
