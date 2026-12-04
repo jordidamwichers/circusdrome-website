@@ -700,6 +700,26 @@
         {
           "selector": "@keyframes ster-schitter",
           "css": "0%, 86%, 100% {\n  scale: 1;\n  rotate: var(--ster-draai, -12deg);\n  filter: none;\n}\n\n90% {\n  scale: 1.4;\n  rotate: calc(var(--ster-draai, -12deg) + 24deg);\n  filter: brightness(1.7) saturate(0.7);\n}\n\n94% {\n  scale: 0.9;\n  rotate: calc(var(--ster-draai, -12deg) - 6deg);\n  filter: brightness(1.2);\n}"
+        },
+        {
+          "selector": ".voorstellingswand",
+          "css": "/* The wall the shows hang on (component Voorstellingenwand, on the homepage and /voorstellingen), newest production first: pairs on the 12-column grid that alternate, wide + narrow then narrow + wide, never three equal cards and no panorama. In each pair the narrow card sets the height and the wide one stretches to match, so no row leaves a hole. A card left on its own at the end (an odd number of shows) stands centred.\n   Counted with \"of .voorstellingskaart\": the card's script and the Ensemble bundle sit in the wall too and must not shift the pattern. Packed dense, so when Ensemble falls between the two cards of a pair, the pair closes first and the bundle follows on its own row.\n   Global and not in the component: the cards are a component of their own, which a component's scoped rules would not reach. */\ndisplay: grid;\ngrid-template-columns: repeat(12, minmax(0, 1fr));\ngrid-auto-flow: row dense;\nalign-items: stretch;\ngap: var(--grid-gap);\n\n& > :nth-child(4n + 1 of .voorstellingskaart) {\n  grid-column: 1 / span 7;\n  --kaart-ratio: auto;\n}\n\n& > :nth-child(4n + 2 of .voorstellingskaart) {\n  grid-column: 8 / span 5;\n  --kaart-ratio: 4 / 5;\n}\n\n& > :nth-child(4n + 3 of .voorstellingskaart) {\n  grid-column: 1 / span 5;\n  --kaart-ratio: 4 / 5;\n}\n\n& > :nth-child(4n of .voorstellingskaart) {\n  grid-column: 6 / span 7;\n  --kaart-ratio: auto;\n}\n\n& > :nth-child(odd of .voorstellingskaart):nth-last-child(1 of .voorstellingskaart) {\n  grid-column: 3 / span 8;\n  --kaart-ratio: 16 / 10;\n}\n\n@media (max-width: 48rem) {\n  grid-template-columns: minmax(0, 1fr);\n\n  & > :nth-child(n of .voorstellingskaart) {\n    grid-column: 1 / -1;\n    --kaart-ratio: 4 / 5;\n  }\n}"
+        },
+        {
+          "selector": ".bundel",
+          "css": "/* In the wall, where Ensemble comes in the list: the one bundle, which is not a show of its own. It spans the wall, with its own small sign, one sentence and a link, stacked in the middle. */\ngrid-column: 1 / -1;\ndisplay: flex;\nflex-direction: column;\nalign-items: center;\ngap: var(--space-m);\npadding-block: var(--section-space-s);\ntext-align: center;"
+        },
+        {
+          "selector": ".bundel__bord",
+          "css": "/* The Ensemble sign: the one rest in the wall, large enough for its bulbs to read as a sign, still smaller than the closing sign. */\n--bord-maat: clamp(3.75rem, 9vw, 7rem);\ninline-size: min(100%, 48rem);"
+        },
+        {
+          "selector": ".bundel__tekst",
+          "css": "margin: 0;\nmax-inline-size: 40rem;\nfont-size: var(--text-l);\ncolor: var(--white-80);"
+        },
+        {
+          "selector": ".bundel__link",
+          "css": "--btn-text-color-hover: var(--secondary);"
         }
       ],
       "id": "glob-typography"
@@ -8258,6 +8278,227 @@
               "marks": {
                 "text": {
                   "from": "1qo98je0",
+                  "by": "machine"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Voorstellingenwand",
+      "props": [],
+      "root": [
+        {
+          "tag": "div",
+          "name": "voorstellingswand",
+          "classes": [
+            "voorstellingswand"
+          ],
+          "attrs": {
+            "builder-data-element": "div",
+            "data-motion": "rise",
+            "data-motion-stagger": "90"
+          },
+          "children": [
+            {
+              "tag": "loop",
+              "name": "Voorstellingen loop",
+              "attrs": {
+                "builder-data-element": "loop"
+              },
+              "loop": {
+                "source": "api",
+                "api": "srcryb1yrt",
+                "apiSlug": "emdash-voorstellingen",
+                "itemName": "show",
+                "sortBy": "jaar_van_productie",
+                "sortDir": "desc"
+              },
+              "children": [
+                {
+                  "tag": "WandKaart",
+                  "name": "Wandkaart",
+                  "component": "cmp-wandkaart",
+                  "attrs": {
+                    "builder-data-element": "div"
+                  },
+                  "props": {
+                    "show": "{show}"
+                  },
+                  "cond": {
+                    "mode": "custom",
+                    "expr": "show.slug !== 'ensemble'"
+                  },
+                  "id": "WandKaart-mx8s65cq-3"
+                },
+                {
+                  "tag": "div",
+                  "name": "bundel",
+                  "classes": [
+                    "bundel"
+                  ],
+                  "attrs": {
+                    "builder-data-element": "div"
+                  },
+                  "cond": {
+                    "mode": "custom",
+                    "expr": "show.slug === 'ensemble'"
+                  },
+                  "children": [
+                    {
+                      "tag": "div",
+                      "name": "bord",
+                      "classes": [
+                        "bundel__bord"
+                      ],
+                      "attrs": {
+                        "builder-data-element": "div",
+                        "aria-hidden": "true"
+                      },
+                      "children": [
+                        {
+                          "tag": "LichtBord",
+                          "name": "Bord",
+                          "component": "cmp-lichtbord",
+                          "attrs": {
+                            "builder-data-element": "div"
+                          },
+                          "props": {
+                            "tekst": "{show.title}"
+                          },
+                          "id": "LichtBord-mx8s65cq-6"
+                        }
+                      ],
+                      "id": "div-mx8s65cq-5"
+                    },
+                    {
+                      "tag": "p",
+                      "name": "tekst",
+                      "classes": [
+                        "bundel__tekst"
+                      ],
+                      "attrs": {
+                        "builder-data-element": "text"
+                      },
+                      "text": "Liever alles tegelijk? Met {show.title} staan vijf van deze voorstellingen samen op één plein, als een klein festival.",
+                      "id": "p-mx8s65cq-7"
+                    },
+                    {
+                      "tag": "a",
+                      "name": "link",
+                      "classes": [
+                        "bundel__link",
+                        "btn",
+                        "btn--white",
+                        "btn--text",
+                        "onderlijn"
+                      ],
+                      "attrs": {
+                        "builder-data-element": "button",
+                        "href": "{show.url}"
+                      },
+                      "text": "Bekijk {show.title}",
+                      "id": "a-mx8s65cq-8"
+                    }
+                  ],
+                  "id": "div-mx8s65cq-4"
+                }
+              ],
+              "id": "loop-mx8s65cq-2"
+            }
+          ],
+          "id": "div-mx8s65cq-1"
+        }
+      ],
+      "stylesheets": [],
+      "js": "",
+      "id": "cmp-voorstellingenwand",
+      "shape": "plain",
+      "translations": {
+        "en": {
+          "nodes": {
+            "p-mx8s65cq-7": {
+              "text": "Rather see it all at once? With {show.title}, five of these shows stand together on one square, like a small festival.",
+              "marks": {
+                "text": {
+                  "from": "17ietg90",
+                  "by": "machine"
+                }
+              }
+            },
+            "a-mx8s65cq-8": {
+              "text": "See {show.title}",
+              "marks": {
+                "text": {
+                  "from": "1gpqe4z1",
+                  "by": "machine"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "nodes": {
+            "p-mx8s65cq-7": {
+              "text": "Lieber alles auf einmal? Mit {show.title} stehen fünf dieser Vorstellungen zusammen auf einem Platz, wie ein kleines Festival.",
+              "marks": {
+                "text": {
+                  "from": "17ietg90",
+                  "by": "machine"
+                }
+              }
+            },
+            "a-mx8s65cq-8": {
+              "text": "{show.title} ansehen",
+              "marks": {
+                "text": {
+                  "from": "1gpqe4z1",
+                  "by": "machine"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "nodes": {
+            "p-mx8s65cq-7": {
+              "text": "Envie de tout voir à la fois ? Avec {show.title}, cinq de ces spectacles se retrouvent sur une même place, comme un petit festival.",
+              "marks": {
+                "text": {
+                  "from": "17ietg90",
+                  "by": "machine"
+                }
+              }
+            },
+            "a-mx8s65cq-8": {
+              "text": "Voir {show.title}",
+              "marks": {
+                "text": {
+                  "from": "1gpqe4z1",
+                  "by": "machine"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "nodes": {
+            "p-mx8s65cq-7": {
+              "text": "¿Prefieres verlo todo a la vez? Con {show.title}, cinco de estos espectáculos se reúnen en una misma plaza, como un pequeño festival.",
+              "marks": {
+                "text": {
+                  "from": "17ietg90",
+                  "by": "machine"
+                }
+              }
+            },
+            "a-mx8s65cq-8": {
+              "text": "Ver {show.title}",
+              "marks": {
+                "text": {
+                  "from": "1gpqe4z1",
                   "by": "machine"
                 }
               }
@@ -22225,123 +22466,7 @@
                 },
                 {
                   "tag": "div",
-                  "classes": [
-                    "shows__wand"
-                  ],
-                  "attrs": {
-                    "builder-data-element": "div",
-                    "data-motion": "rise",
-                    "data-motion-stagger": "90"
-                  },
-                  "name": "wand",
-                  "children": [
-                    {
-                      "tag": "loop",
-                      "attrs": {
-                        "builder-data-element": "loop"
-                      },
-                      "children": [
-                        {
-                          "tag": "WandKaart",
-                          "name": "Wandkaart",
-                          "component": "cmp-wandkaart",
-                          "attrs": {
-                            "builder-data-element": "div"
-                          },
-                          "props": {
-                            "show": "{show}"
-                          },
-                          "id": "WandKaart-mx79okmo-175",
-                          "cond": {
-                            "mode": "custom",
-                            "expr": "show.slug !== 'ensemble'"
-                          }
-                        },
-                        {
-                          "tag": "div",
-                          "name": "bundel",
-                          "classes": [
-                            "bundel"
-                          ],
-                          "attrs": {
-                            "builder-data-element": "div"
-                          },
-                          "children": [
-                            {
-                              "tag": "div",
-                              "name": "bord",
-                              "classes": [
-                                "bundel__bord"
-                              ],
-                              "attrs": {
-                                "builder-data-element": "div",
-                                "aria-hidden": "true"
-                              },
-                              "children": [
-                                {
-                                  "tag": "LichtBord",
-                                  "name": "Bord",
-                                  "component": "cmp-lichtbord",
-                                  "attrs": {
-                                    "builder-data-element": "div"
-                                  },
-                                  "props": {
-                                    "tekst": "{show.title}"
-                                  },
-                                  "id": "LichtBord-mx7a0m90-326"
-                                }
-                              ],
-                              "id": "div-mx7a0m90-325"
-                            },
-                            {
-                              "tag": "p",
-                              "name": "tekst",
-                              "classes": [
-                                "bundel__tekst"
-                              ],
-                              "attrs": {
-                                "builder-data-element": "text"
-                              },
-                              "text": "Liever alles tegelijk? Met {show.title} staan vijf van deze voorstellingen samen op één plein, als een klein festival.",
-                              "id": "p-mx7a0m90-327"
-                            },
-                            {
-                              "tag": "a",
-                              "name": "link",
-                              "classes": [
-                                "bundel__link",
-                                "btn",
-                                "btn--white",
-                                "btn--text",
-                                "onderlijn"
-                              ],
-                              "attrs": {
-                                "builder-data-element": "button",
-                                "href": "{show.url}"
-                              },
-                              "text": "Bekijk {show.title}",
-                              "id": "a-mx7a0m90-328"
-                            }
-                          ],
-                          "id": "div-mx7a0m90-324",
-                          "cond": {
-                            "mode": "custom",
-                            "expr": "show.slug === 'ensemble'"
-                          }
-                        }
-                      ],
-                      "loop": {
-                        "source": "api",
-                        "api": "srcryb1yrt",
-                        "apiSlug": "emdash-voorstellingen",
-                        "itemName": "show",
-                        "sortBy": "jaar_van_productie",
-                        "sortDir": "desc"
-                      },
-                      "name": "Voorstellingen loop",
-                      "id": "loop-mx79okmo-174"
-                    }
-                  ],
+                  "component": "cmp-voorstellingenwand",
                   "id": "div-mx79okmo-173"
                 }
               ],
@@ -22972,28 +23097,8 @@
               "css": "font-size: var(--text-l);"
             },
             {
-              "selector": ".shows__wand",
-              "css": "/* The wall the shows hang on, newest production first: pairs on the 12-column grid that alternate, wide + narrow then narrow + wide, never three equal cards and no panorama. In each pair the narrow card sets the height and the wide one stretches to match, so no row leaves a hole. A card left on its own at the end (an odd number of shows) stands centred.\n   Counted with \"of .voorstellingskaart\": the card's script and the Ensemble bundle sit in the wall too and must not shift the pattern. Packed dense, so when Ensemble falls between the two cards of a pair, the pair closes first and the bundle follows on its own row. */\ndisplay: grid;\ngrid-template-columns: repeat(12, minmax(0, 1fr));\ngrid-auto-flow: row dense;\nalign-items: stretch;\ngap: var(--grid-gap);\n\n& > :nth-child(4n + 1 of .voorstellingskaart) {\n  grid-column: 1 / span 7;\n  --kaart-ratio: auto;\n}\n\n& > :nth-child(4n + 2 of .voorstellingskaart) {\n  grid-column: 8 / span 5;\n  --kaart-ratio: 4 / 5;\n}\n\n& > :nth-child(4n + 3 of .voorstellingskaart) {\n  grid-column: 1 / span 5;\n  --kaart-ratio: 4 / 5;\n}\n\n& > :nth-child(4n of .voorstellingskaart) {\n  grid-column: 6 / span 7;\n  --kaart-ratio: auto;\n}\n\n& > :nth-child(odd of .voorstellingskaart):nth-last-child(1 of .voorstellingskaart) {\n  grid-column: 3 / span 8;\n  --kaart-ratio: 16 / 10;\n}\n\n@media (max-width: 48rem) {\n  grid-template-columns: minmax(0, 1fr);\n\n  & > :nth-child(n of .voorstellingskaart) {\n    grid-column: 1 / -1;\n    --kaart-ratio: 4 / 5;\n  }\n}"
-            },
-            {
-              "selector": ".bundel",
-              "css": "/* In the wall, where Ensemble comes in the list: the one bundle, which is not a show of its own. It spans the wall, with its own small sign, one sentence and a link, stacked in the middle. */\ngrid-column: 1 / -1;\ndisplay: flex;\nflex-direction: column;\nalign-items: center;\ngap: var(--space-m);\npadding-block: var(--section-space-s);\ntext-align: center;"
-            },
-            {
-              "selector": ".bundel__tekst",
-              "css": "margin: 0;\nmax-inline-size: 40rem;\nfont-size: var(--text-l);\ncolor: var(--white-80);"
-            },
-            {
-              "selector": ".bundel__bord",
-              "css": "/* The Ensemble sign: the one rest in the wall, large enough for its bulbs to read as a sign, still smaller than the closing sign. */\n--bord-maat: clamp(3.75rem, 9vw, 7rem);\ninline-size: min(100%, 48rem);"
-            },
-            {
               "selector": ".hero__film-icon",
               "css": "inline-size: 1em;\nblock-size: 1em;\ntransition: translate var(--motion-duration) var(--motion-ease);\n\n.hero__film:is(:hover, :focus-visible) & {\n  translate: 0 0.2em;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  transition: none;\n}"
-            },
-            {
-              "selector": ".bundel__link",
-              "css": "--btn-text-color-hover: var(--secondary);"
             },
             {
               "selector": ".feiten",
@@ -33449,48 +33554,8 @@
                 },
                 {
                   "tag": "div",
-                  "classes": [
-                    "archive__grid"
-                  ],
-                  "attrs": {
-                    "builder-data-element": "div",
-                    "data-motion": "rise",
-                    "data-motion-stagger": "90"
-                  },
-                  "name": "grid",
-                  "id": "div-mwtr8951-914",
-                  "children": [
-                    {
-                      "id": "loop-mwttvxfv-923",
-                      "tag": "loop",
-                      "attrs": {
-                        "builder-data-element": "loop"
-                      },
-                      "children": [
-                        {
-                          "tag": "ShowCard",
-                          "name": "Show card",
-                          "component": "cmp-showcard",
-                          "props": {
-                            "show": "{show}"
-                          },
-                          "attrs": {
-                            "builder-data-element": "div"
-                          },
-                          "id": "ShowCard-mwttw94m-924"
-                        }
-                      ],
-                      "loop": {
-                        "source": "api",
-                        "api": "srcryb1yrt",
-                        "apiSlug": "emdash-voorstellingen",
-                        "itemName": "show",
-                        "collection": null,
-                        "sortDir": null
-                      },
-                      "name": "Voorstellingen loop"
-                    }
-                  ]
+                  "component": "cmp-voorstellingenwand",
+                  "id": "div-mwtr8951-914"
                 }
               ],
               "name": "container",
@@ -33501,126 +33566,8 @@
           "id": "section-mwtr8951-911"
         },
         {
-          "tag": "section",
-          "classes": [
-            "archive-cta"
-          ],
-          "attrs": {
-            "builder-data-element": "section"
-          },
-          "children": [
-            {
-              "tag": "div",
-              "classes": [
-                "archive-cta__container"
-              ],
-              "attrs": {
-                "builder-data-element": "container"
-              },
-              "children": [
-                {
-                  "tag": "p",
-                  "classes": [
-                    "archive-cta__label",
-                    "eyebrow"
-                  ],
-                  "attrs": {
-                    "builder-data-element": "text",
-                    "data-motion": "fade"
-                  },
-                  "text": "Boeken",
-                  "name": "label",
-                  "id": "p-mwtr8952-917"
-                },
-                {
-                  "tag": "h2",
-                  "classes": [
-                    "archive-cta__title",
-                    "display-title"
-                  ],
-                  "attrs": {
-                    "builder-data-element": "heading",
-                    "data-motion": "rise"
-                  },
-                  "text": "De karavaan<br>op jouw festival?",
-                  "name": "title",
-                  "id": "h2-mwtr8952-918"
-                },
-                {
-                  "tag": "p",
-                  "classes": [
-                    "archive-cta__text"
-                  ],
-                  "attrs": {
-                    "builder-data-element": "text",
-                    "data-motion": "rise",
-                    "data-motion-delay": "120"
-                  },
-                  "text": "Eén voorstelling of een heel minifestival: vertel ons wat je zoekt, dan stellen we samen een programma samen.",
-                  "name": "text",
-                  "id": "p-mwtr8952-919"
-                },
-                {
-                  "tag": "div",
-                  "classes": [
-                    "archive-cta__actions"
-                  ],
-                  "attrs": {
-                    "builder-data-element": "flex",
-                    "data-motion": "rise",
-                    "data-motion-delay": "240"
-                  },
-                  "children": [
-                    {
-                      "tag": "a",
-                      "classes": [
-                        "archive-cta__button",
-                        "btn",
-                        "btn--accent",
-                        "btn--pill",
-                        "btn--l"
-                      ],
-                      "attrs": {
-                        "builder-data-element": "button",
-                        "href": "/contact",
-                        "data-magnetic": ""
-                      },
-                      "text": "Neem contact op",
-                      "name": "button",
-                      "id": "a-mwtr8952-921",
-                      "children": []
-                    },
-                    {
-                      "tag": "button",
-                      "classes": [
-                        "archive-cta__film",
-                        "btn",
-                        "btn--white",
-                        "btn--text",
-                        "onderlijn"
-                      ],
-                      "attrs": {
-                        "builder-data-element": "button",
-                        "type": "button",
-                        "popovertarget": "film-modal",
-                        "aria-haspopup": "dialog",
-                        "aria-expanded": "false",
-                        "data-film-src": "/video/showreel.mp4"
-                      },
-                      "text": "Bekijk de film",
-                      "name": "film",
-                      "id": "button-mwtr8952-922"
-                    }
-                  ],
-                  "name": "actions",
-                  "id": "div-mwtr8952-920"
-                }
-              ],
-              "name": "container",
-              "id": "div-mwtr8952-916"
-            }
-          ],
-          "name": "Archive CTA",
+          "tag": "div",
+          "component": "cmp-afsluiter",
           "id": "section-mwtr8952-915"
         }
       ],
@@ -33659,39 +33606,7 @@
             },
             {
               "selector": ".archive",
-              "css": "padding-inline: var(--site-padding);\npadding-block: var(--section-space-m) var(--section-space-xxl);\nbackground: var(--neutral);\ncolor: var(--white);"
-            },
-            {
-              "selector": ".archive__grid",
-              "css": "display: grid;\ngrid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));\ngap: var(--grid-gap);"
-            },
-            {
-              "selector": ".archive-cta",
-              "css": "--heading-color: var(--white);\n--text-color: var(--white-70);\npadding-inline: var(--site-padding);\npadding-block: var(--section-space-xl) var(--section-space-xxl);\nbackground: var(--black);\ncolor: var(--white);\nborder-block-start: var(--border-width) solid var(--white-10);"
-            },
-            {
-              "selector": ".archive-cta__container",
-              "css": "align-items: flex-start;\ngap: var(--space-m);"
-            },
-            {
-              "selector": ".archive-cta__label",
-              "css": "color: var(--white-60);"
-            },
-            {
-              "selector": ".archive-cta__title",
-              "css": "font-size: var(--display-2);"
-            },
-            {
-              "selector": ".archive-cta__text",
-              "css": "font-size: var(--text-l);\nmax-inline-size: 36rem;"
-            },
-            {
-              "selector": ".archive-cta__actions",
-              "css": "display: flex;\nflex-wrap: wrap;\nalign-items: center;\ngap: var(--space-s);\npadding-block-start: var(--space-s);"
-            },
-            {
-              "selector": ".archive-cta__button",
-              "css": "translate: var(--magnet-x, 0px) var(--magnet-y, 0px);\ntransition: translate 0.4s var(--motion-ease), background-color var(--motion-duration) var(--motion-ease), color var(--motion-duration) var(--motion-ease);\n\n@media (prefers-reduced-motion: reduce) {\n  translate: none;\n}"
+              "css": "/* The wall of shows, as on the homepage (component Voorstellingenwand), on the dark of the page; the closing booking block (Afsluiter) follows. */\n--heading-color: var(--white);\n--text-color: var(--white-70);\npadding-inline: var(--site-padding);\npadding-block: var(--section-space-m) var(--section-space-xl);\nbackground: var(--neutral);\ncolor: var(--white);"
             },
             {
               "selector": ".archive-hero__image",
@@ -34203,7 +34118,7 @@
     "src/components/ShowDetail.es.astro": "3fc42948bee9bf8c",
     "src/components/ShowDetail.fr.astro": "ac3a9e6a41787aba",
     "src/components/sitereal/Image.astro": "ae0fdd096a0df7bf",
-    "src/components/sitereal/RichText.astro": "ad5355b2f8073a33",
+    "src/components/sitereal/RichText.astro": "71a527b00f3380fc",
     "src/components/snippets/DonkerVanafHetEersteBeeldSnippet.astro": "09b99e79b89c664f",
     "src/components/snippets/LettertypesVoorladenOpHome4Snippet.astro": "41280fa46c94522d",
     "src/components/SocialLinks.astro": "a80797eaefd82f5f",
@@ -34211,6 +34126,11 @@
     "src/components/SocialLinks.en.astro": "e2a788de8e49e210",
     "src/components/SocialLinks.es.astro": "abed53fbfe47dbc7",
     "src/components/SocialLinks.fr.astro": "b7e07387af1e2050",
+    "src/components/Voorstellingenwand.astro": "87581f696ce8782e",
+    "src/components/Voorstellingenwand.de.astro": "8f3e31fc397b4588",
+    "src/components/Voorstellingenwand.en.astro": "aa77f9192d9ed399",
+    "src/components/Voorstellingenwand.es.astro": "0681b90f2b94e586",
+    "src/components/Voorstellingenwand.fr.astro": "4461a2a4b308ddf2",
     "src/components/Voorstellingskaart.astro": "e483f1e01ecaaf76",
     "src/components/Voorstellingskaart.de.astro": "f0cfeb157200ad4b",
     "src/components/Voorstellingskaart.en.astro": "0d42cdec6ed1ec72",
@@ -34248,64 +34168,64 @@
     "src/pages/de/[...emdashPages].astro": "db4e273ea8172196",
     "src/pages/de/boeken.astro": "03a1053423327662",
     "src/pages/de/contact.astro": "280d4e5e61b21f75",
-    "src/pages/de/index.astro": "523980881f0d1681",
+    "src/pages/de/index.astro": "5d3633b74ce064be",
     "src/pages/de/over-ons.astro": "a89669d821b7446b",
     "src/pages/de/privacy.astro": "9bd1318ed161b249",
     "src/pages/de/speellijst.astro": "1a29d224d3deaec4",
     "src/pages/de/verhuur.astro": "3b6136f460f85ff7",
-    "src/pages/de/voorstellingen.astro": "962aa5c82af1341e",
+    "src/pages/de/voorstellingen.astro": "249144ad27eed7f8",
     "src/pages/de/voorstellingen/[...emdashVoorstellingen].astro": "da7247247db1179d",
     "src/pages/en/[...emdashPages].astro": "e0d04cbedc725a05",
     "src/pages/en/boeken.astro": "9f3404c73c316e2d",
     "src/pages/en/contact.astro": "3f8e2ed5f1f21cee",
-    "src/pages/en/index.astro": "731aed77852abf75",
+    "src/pages/en/index.astro": "4562b42d648dfc15",
     "src/pages/en/over-ons.astro": "56292e67f8c89b16",
     "src/pages/en/privacy.astro": "e1d164cbdc2e1cc1",
     "src/pages/en/speellijst.astro": "ca2b1178738042ab",
     "src/pages/en/verhuur.astro": "275e586c892a5c78",
-    "src/pages/en/voorstellingen.astro": "e8bd1adff9309900",
+    "src/pages/en/voorstellingen.astro": "bba9b87ea499200c",
     "src/pages/en/voorstellingen/[...emdashVoorstellingen].astro": "4396877c1bce0788",
     "src/pages/es/[...emdashPages].astro": "a7b51f19a44950c6",
     "src/pages/es/boeken.astro": "a408c7220f65bb48",
     "src/pages/es/contact.astro": "e709f9320c35cd44",
-    "src/pages/es/index.astro": "c040d3bbccb8b24e",
+    "src/pages/es/index.astro": "b1125c7394591412",
     "src/pages/es/over-ons.astro": "0e94ae39fe32782e",
     "src/pages/es/privacy.astro": "d614ebd2710cddc5",
     "src/pages/es/speellijst.astro": "7969253672cbccc1",
     "src/pages/es/verhuur.astro": "8e270d03d6a692d0",
-    "src/pages/es/voorstellingen.astro": "f380b8f923cfc634",
+    "src/pages/es/voorstellingen.astro": "2fc2d847ab6a1264",
     "src/pages/es/voorstellingen/[...emdashVoorstellingen].astro": "8493997f06c8d46f",
     "src/pages/fr/[...emdashPages].astro": "ec78abac60f9d15f",
     "src/pages/fr/boeken.astro": "0e69bf3d2e71bc06",
     "src/pages/fr/contact.astro": "15a0e5adc4eb3643",
-    "src/pages/fr/index.astro": "b61dbc8903296d0b",
+    "src/pages/fr/index.astro": "de9787233b17d7d4",
     "src/pages/fr/over-ons.astro": "a1db80dec0810a1d",
     "src/pages/fr/privacy.astro": "c6eda848f7020047",
     "src/pages/fr/speellijst.astro": "ed0935450b3157c0",
     "src/pages/fr/verhuur.astro": "0856fce2aea7a5be",
-    "src/pages/fr/voorstellingen.astro": "e4ee1c04f898825f",
+    "src/pages/fr/voorstellingen.astro": "1a570f15461a4f34",
     "src/pages/fr/voorstellingen/[...emdashVoorstellingen].astro": "61828d13e3b13efa",
-    "src/pages/index.astro": "bd55104b0b11aca9",
+    "src/pages/index.astro": "f2136e81cc358702",
     "src/pages/over-ons.astro": "831ecab291c661b2",
     "src/pages/privacy.astro": "141a3e384b961e90",
     "src/pages/speellijst.astro": "1fe0110a8a447e7c",
     "src/pages/verhuur.astro": "6121ab4072fa74a0",
-    "src/pages/voorstellingen.astro": "904cf8790c359401",
+    "src/pages/voorstellingen.astro": "676ebb1ec21b6d69",
     "src/pages/voorstellingen/[...emdashVoorstellingen].astro": "3240f50bf114df10",
     "src/snippets/snip-donker-vanaf-het-eerste-beeld.html": "ca6bcba9c5277d37",
     "src/snippets/snip-lettertypes-voorladen-op-home-3.html": "032ee2d79a90284b",
     "src/styles/generated/framework.css": "5d1db9910bb351e1",
-    "src/styles/generated/global.css": "13fda36daedba75d",
+    "src/styles/generated/global.css": "c1fdac96b6612e71",
     "src/styles/generated/lang-switch.css": "d108b53bc4ff5c51",
     "src/styles/generated/pages/boeken.css": "fc5c5800bb486d8f",
     "src/styles/generated/pages/contact.css": "504e4ebed66f3e44",
-    "src/styles/generated/pages/index.css": "9529e82ac62c68ff",
+    "src/styles/generated/pages/index.css": "cca86bda7549b226",
     "src/styles/generated/pages/niet-gevonden.css": "9708eb28cb090147",
     "src/styles/generated/pages/over-ons.css": "13aba91c53c6f4ca",
     "src/styles/generated/pages/privacy.css": "632604c79d33488b",
     "src/styles/generated/pages/speellijst.css": "ecfe5c1594b8c759",
     "src/styles/generated/pages/verhuur.css": "e4ba6bdf96a38ec1",
-    "src/styles/generated/pages/voorstellingen.css": "9fa92ba4fc2a71d1",
+    "src/styles/generated/pages/voorstellingen.css": "0e78a034ea1f9318",
     "src/styles/generated/popups/film-modal.css": "b4f13a4de1d6b12d",
     "src/styles/generated/popups/pop-mwumc74j-1.css": "d058ed108db99aee",
     "src/styles/generated/snippets/snip-pagina-overgang-kijkgat.css": "19b568c63c786665",

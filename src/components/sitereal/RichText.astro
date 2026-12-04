@@ -15,9 +15,10 @@ import C_RentalCard from "../RentalCard.astro";
 import C_Voorstellingskaart from "../Voorstellingskaart.astro";
 import C_LichtBord from "../LichtBord.astro";
 import C_Afsluiter from "../Afsluiter.astro";
+import C_Voorstellingenwand from "../Voorstellingenwand.astro";
 
 const { html = '' } = Astro.props;
-const COMPONENTS: Record<string, (props: any) => any> = { "cmp-showdetail": C_ShowDetail, "cmp-showcard": C_ShowCard, "cmp-gigrow": C_GigRow, "cmp-bookingform": C_BookingForm, "cmp-newslettersignup": C_NewsletterSignup, "cmp-pagedetail": C_PageDetail, "cmp-sociallinks": C_SocialLinks, "cmp-rentalcard": C_RentalCard, "cmp-wandkaart": C_Voorstellingskaart, "cmp-lichtbord": C_LichtBord, "cmp-afsluiter": C_Afsluiter };
+const COMPONENTS: Record<string, (props: any) => any> = { "cmp-showdetail": C_ShowDetail, "cmp-showcard": C_ShowCard, "cmp-gigrow": C_GigRow, "cmp-bookingform": C_BookingForm, "cmp-newslettersignup": C_NewsletterSignup, "cmp-pagedetail": C_PageDetail, "cmp-sociallinks": C_SocialLinks, "cmp-rentalcard": C_RentalCard, "cmp-wandkaart": C_Voorstellingskaart, "cmp-lichtbord": C_LichtBord, "cmp-afsluiter": C_Afsluiter, "cmp-voorstellingenwand": C_Voorstellingenwand };
 const CONSENT = null;
 const images = import.meta.glob('../../../public/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}', { eager: true, import: 'default' }) as Record<string, ImageMetadata>;
 

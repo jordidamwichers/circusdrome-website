@@ -131,3 +131,76 @@
     filter: brightness(1.2);
   }
 }
+
+.voorstellingswand {
+  /* The wall the shows hang on (component Voorstellingenwand, on the homepage and /voorstellingen), newest production first: pairs on the 12-column grid that alternate, wide + narrow then narrow + wide, never three equal cards and no panorama. In each pair the narrow card sets the height and the wide one stretches to match, so no row leaves a hole. A card left on its own at the end (an odd number of shows) stands centred.
+     Counted with "of .voorstellingskaart": the card's script and the Ensemble bundle sit in the wall too and must not shift the pattern. Packed dense, so when Ensemble falls between the two cards of a pair, the pair closes first and the bundle follows on its own row.
+     Global and not in the component: the cards are a component of their own, which a component's scoped rules would not reach. */
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  align-items: stretch;
+  gap: var(--grid-gap);
+
+  & > :nth-child(4n + 1 of .voorstellingskaart) {
+    grid-column: 1 / span 7;
+    --kaart-ratio: auto;
+  }
+
+  & > :nth-child(4n + 2 of .voorstellingskaart) {
+    grid-column: 8 / span 5;
+    --kaart-ratio: 4 / 5;
+  }
+
+  & > :nth-child(4n + 3 of .voorstellingskaart) {
+    grid-column: 1 / span 5;
+    --kaart-ratio: 4 / 5;
+  }
+
+  & > :nth-child(4n of .voorstellingskaart) {
+    grid-column: 6 / span 7;
+    --kaart-ratio: auto;
+  }
+
+  & > :nth-child(odd of .voorstellingskaart):nth-last-child(1 of .voorstellingskaart) {
+    grid-column: 3 / span 8;
+    --kaart-ratio: 16 / 10;
+  }
+
+  @media (max-width: 48rem) {
+    grid-template-columns: minmax(0, 1fr);
+
+    & > :nth-child(n of .voorstellingskaart) {
+      grid-column: 1 / -1;
+      --kaart-ratio: 4 / 5;
+    }
+  }
+}
+
+.bundel {
+  /* In the wall, where Ensemble comes in the list: the one bundle, which is not a show of its own. It spans the wall, with its own small sign, one sentence and a link, stacked in the middle. */
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+  padding-block: var(--section-space-s);
+  text-align: center;
+}
+
+.bundel__bord {
+  /* The Ensemble sign: the one rest in the wall, large enough for its bulbs to read as a sign, still smaller than the closing sign. */
+  --bord-maat: clamp(3.75rem, 9vw, 7rem);
+  inline-size: min(100%, 48rem);
+}
+
+.bundel__tekst {
+  margin: 0;
+  max-inline-size: 40rem;
+  font-size: var(--text-l);
+  color: var(--white-80);
+}
+
+.bundel__link {
+  --btn-text-color-hover: var(--secondary);
+}

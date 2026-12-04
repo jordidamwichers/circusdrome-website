@@ -1,8 +1,7 @@
 ---
 import Base from '../layouts/PlainBase.astro';
 import MainLayout from '../layouts/MainLayout.astro';
-import Voorstellingskaart from '../components/Voorstellingskaart.astro';
-import LichtBord from '../components/LichtBord.astro';
+import Voorstellingenwand from '../components/Voorstellingenwand.astro';
 import GigRow from '../components/GigRow.astro';
 import Afsluiter from '../components/Afsluiter.astro';
 import { Image } from 'astro:assets';
@@ -20,14 +19,11 @@ import FilmModalPopup from '../components/popups/FilmModalPopup.astro';
 import LanguageSuggestionPopup from '../components/popups/LanguageSuggestionPopup.astro';
 import LettertypesVoorladenOpHome4Snippet from '../components/snippets/LettertypesVoorladenOpHome4Snippet.astro';
 import DonkerVanafHetEersteBeeldSnippet from '../components/snippets/DonkerVanafHetEersteBeeldSnippet.astro';
-import { emdashVoorstellingen } from "../data/sources/emdash-voorstellingen.js";
 import { speellijstOverzicht } from "../data/sources/speellijst-overzicht.js";
-let emdashvoorstellingenEntries: Record<string, any>[] = [...(await emdashVoorstellingen())];
-emdashvoorstellingenEntries = emdashvoorstellingenEntries.slice().sort((a, b) => -1 * ((x, y) => typeof x === 'number' && typeof y === 'number' ? x - y : ((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(x).localeCompare(((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(y)))((a.data?.jaar_van_productie ?? a.jaar_van_productie), (b.data?.jaar_van_productie ?? b.jaar_van_productie)));
+let speellijstoverzichtEntries: Record<string, any>[] = [...(await speellijstOverzicht())];
+speellijstoverzichtEntries = speellijstoverzichtEntries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.groep ?? e.groep)) === "stats");
 let speellijstoverzicht2Entries: Record<string, any>[] = [...(await speellijstOverzicht())];
-speellijstoverzicht2Entries = speellijstoverzicht2Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.groep ?? e.groep)) === "stats");
-let speellijstoverzicht3Entries: Record<string, any>[] = [...(await speellijstOverzicht())];
-speellijstoverzicht3Entries = speellijstoverzicht3Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.groep ?? e.groep)) === "komend");
+speellijstoverzicht2Entries = speellijstoverzicht2Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.groep ?? e.groep)) === "komend");
 ---
 <Base title="Circusdrome | Verwondering op de vierkante centimeter" description="Circusdrome speelt kleine voorstellingen op het grensvlak van straattheater en circus, in eigen wagens en kramen. Bekijk de voorstellingen, de speeldagen en boek ons." image="https://circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://circusdrome.nl/" lang="nl">
   <Fragment slot="head">
@@ -81,24 +77,7 @@ speellijstoverzicht3Entries = speellijstoverzicht3Entries.filter((e) => ((x) => 
           <h2 class="shows__title display-title" builder-data-element="heading" data-motion="rise">Onze voorstellingen</h2>
           <p class="shows__intro" builder-data-element="text" data-motion="rise" data-motion-delay="120">Van het zwevende meisje tot de levende kanonskogel: je staat er met je neus bovenop!</p>
         </div>
-        <div class="shows__wand" builder-data-element="div" data-motion="rise" data-motion-stagger="90">
-          {emdashvoorstellingenEntries.map((show) => (
-            <>
-              {(show.slug !== 'ensemble') && (
-                <Voorstellingskaart show={show} />
-              )}
-              {(show.slug === 'ensemble') && (
-                <div class="bundel" builder-data-element="div">
-                  <div class="bundel__bord" builder-data-element="div" aria-hidden="true">
-                    <LichtBord tekst={show.title} />
-                  </div>
-                  <p class="bundel__tekst" builder-data-element="text">Liever alles tegelijk? Met {show.title} staan vijf van deze voorstellingen samen op één plein, als een klein festival.</p>
-                  <a class="bundel__link btn btn--white btn--text onderlijn" builder-data-element="button" href={show.url}>Bekijk {show.title}</a>
-                </div>
-              )}
-            </>
-          ))}
-        </div>
+        <Voorstellingenwand />
       </div>
     </section>
     <section class="feiten" builder-data-element="section" aria-labelledby="feiten-titel">
@@ -109,7 +88,7 @@ speellijstoverzicht3Entries = speellijstoverzicht3Entries.filter((e) => ((x) => 
           <h2 class="feiten__titel display-title" builder-data-element="heading" id="feiten-titel">Sinds 2008 op pad</h2>
         </div>
         <div class="feiten__getallen" builder-data-element="div">
-          {speellijstoverzicht2Entries.map((stats) => (
+          {speellijstoverzichtEntries.map((stats) => (
             <>
               <p class="feiten__feit" builder-data-element="text">
                 <strong class="feiten__getal display-title" builder-data-element="span" data-optellen="">{stats.voorstellingen}</strong>
@@ -128,7 +107,7 @@ speellijstoverzicht3Entries = speellijstoverzicht3Entries.filter((e) => ((x) => 
         </div>
         <div class="feiten__agenda" builder-data-element="div">
           <h3 class="feiten__agenda-titel" builder-data-element="heading">Binnenkort te zien</h3>
-          {speellijstoverzicht3Entries.map((komend) => (
+          {speellijstoverzicht2Entries.map((komend) => (
             <>
               {(komend.items?.length > 0) && (
                 <ul class="feiten__speeldagen" builder-data-element="div" role="list">

@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/PlainBase.astro';
 import MainLayout from '../layouts/MainLayout.astro';
-import ShowCard from '../components/ShowCard.astro';
+import Voorstellingenwand from '../components/Voorstellingenwand.astro';
+import Afsluiter from '../components/Afsluiter.astro';
 import { Image } from 'astro:assets';
 import _img_karavaan_festival_ildxef from '../../public/images/karavaan-festival.jpg';
 import '../styles/generated/framework.css';
@@ -15,8 +16,6 @@ import '../styles/generated/lang-switch.css';
 import FilmModalPopup from '../components/popups/FilmModalPopup.astro';
 import LanguageSuggestionPopup from '../components/popups/LanguageSuggestionPopup.astro';
 import DonkerVanafHetEersteBeeldSnippet from '../components/snippets/DonkerVanafHetEersteBeeldSnippet.astro';
-import { emdashVoorstellingen } from "../data/sources/emdash-voorstellingen.js";
-let emdashvoorstellingenEntries: Record<string, any>[] = [...(await emdashVoorstellingen())];
 ---
 <Base title="Voorstellingen" description="Het repertoire van Circusdrome: kleine wonderen op het grensvlak van straattheater en circus, te boeken voor festivals in binnen- en buitenland." image="https://circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://circusdrome.nl/voorstellingen" lang="nl">
   <Fragment slot="head">
@@ -55,24 +54,10 @@ let emdashvoorstellingenEntries: Record<string, any>[] = [...(await emdashVoorst
     <section class="archive" builder-data-element="section">
       <div class="archive__container" builder-data-element="container">
         <h2 class="archive__title accessibly-hidden" builder-data-element="heading">Alle voorstellingen</h2>
-        <div class="archive__grid" builder-data-element="div" data-motion="rise" data-motion-stagger="90">
-          {emdashvoorstellingenEntries.map((show) => (
-            <ShowCard show={show} />
-          ))}
-        </div>
+        <Voorstellingenwand />
       </div>
     </section>
-    <section class="archive-cta" builder-data-element="section">
-      <div class="archive-cta__container" builder-data-element="container">
-        <p class="archive-cta__label eyebrow" builder-data-element="text" data-motion="fade">Boeken</p>
-        <h2 class="archive-cta__title display-title" builder-data-element="heading" data-motion="rise">De karavaan<br>op jouw festival?</h2>
-        <p class="archive-cta__text" builder-data-element="text" data-motion="rise" data-motion-delay="120">Eén voorstelling of een heel minifestival: vertel ons wat je zoekt, dan stellen we samen een programma samen.</p>
-        <div class="archive-cta__actions" builder-data-element="flex" data-motion="rise" data-motion-delay="240">
-          <a class="archive-cta__button btn btn--accent btn--pill btn--l" builder-data-element="button" href="/contact" data-magnetic="">Neem contact op</a>
-          <button class="archive-cta__film btn btn--white btn--text onderlijn" builder-data-element="button" type="button" popovertarget="film-modal" aria-haspopup="dialog" aria-expanded="false" data-film-src="/video/showreel.mp4">Bekijk de film</button>
-        </div>
-      </div>
-    </section>
+    <Afsluiter />
   </MainLayout>
   <script is:inline src="/scripts/snippets/snip-smooth-scroll-and-magnetic-buttons.js"></script>
   <script is:inline src="/scripts/snippets/snip-cinematic-video-and-hero-scroll.js"></script>
