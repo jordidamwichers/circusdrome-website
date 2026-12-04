@@ -2,6 +2,7 @@
 
 /* Page */
 .contact-hero {
+  /* The first screen holds everything you came for: the question, and Douwe with his email and phone. */
   --hero-progress: 0;
   --heading-color: var(--white);
   --text-color: var(--white-80);
@@ -9,10 +10,9 @@
   isolation: isolate;
   overflow: clip;
   padding-inline: var(--site-padding);
-  padding-block: calc(var(--section-space-xxl) + var(--space-xl)) var(--section-space-l);
+  padding-block: var(--section-space-xxl) var(--section-space-l);
   background: var(--neutral);
   color: var(--white);
-  border-block-end: var(--border-width) solid var(--white-10);
 }
 
 .contact-hero__container {
@@ -32,68 +32,16 @@
 }
 
 .contact-hero__title {
-  /* Two lines ("Laten we / praten"), so the heading stays clear of the players in the photo. */
+  /* Two lines ("Laten we / praten"), so the heading stays clear of the player in the photo. */
+  margin: 0;
   max-inline-size: min(100%, 5.5em);
   overflow-wrap: anywhere;
-  font-size: var(--display-1);
+  font-size: calc(var(--display-2) * 1.2);
 }
 
 .contact-hero__lead {
   font-size: var(--text-l);
   max-inline-size: 40rem;
-}
-
-.contact-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: var(--grid-gap);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.contact-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-xxs);
-  padding: var(--space-l);
-  border: var(--border-width) solid var(--white-10);
-  border-radius: var(--radius-m);
-  background: var(--white-10);
-  transition: border-color var(--motion-duration) var(--motion-ease);
-
-  &:hover,
-  &:focus-within {
-    border-color: var(--secondary);
-  }
-}
-
-.contact-card__icon {
-  inline-size: 1.5rem;
-  block-size: 1.5rem;
-  margin-block-end: var(--space-xs);
-  color: var(--secondary);
-}
-
-.contact-card__term {
-  font-size: var(--text-s);
-  color: var(--white-60);
-}
-
-.contact-card__value {
-  font-size: var(--text-l);
-  color: var(--white);
-  text-decoration: none;
-
-  &[href]:hover {
-    color: var(--secondary);
-  }
-
-  &:focus-visible {
-    outline: var(--focus-width) var(--focus-style) var(--focus-color);
-    outline-offset: var(--focus-offset);
-  }
 }
 
 .contact-hero__media {
@@ -155,4 +103,185 @@
   font-size: var(--text-xs);
   letter-spacing: 0.08em;
   color: var(--white-60);
+}
+
+.contact-douwe {
+  /* Who answers, right in the first screen: Douwe's round portrait with the gold ring, as at the foot of the homepage, his email and phone large enough to tap, and the postal address as a quiet line. No card. */
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-xxs) var(--space-m);
+  max-inline-size: 40rem;
+
+  & > :not(.contact-douwe__foto) {
+    grid-column: 2;
+  }
+}
+
+.contact-douwe__foto {
+  grid-row: 1 / span 4;
+  align-self: start;
+  inline-size: 6rem;
+  block-size: 6rem;
+  object-fit: cover;
+  object-position: 50% 40%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--secondary);
+
+  @media (max-width: 30rem) {
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
+  }
+}
+
+.contact-douwe__wie {
+  margin: 0;
+  color: var(--white-60);
+}
+
+.contact-douwe__naam {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--display-5);
+  color: var(--k-inkt);
+}
+
+.contact-douwe__direct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-l);
+  margin: 0;
+}
+
+.contact-douwe__link {
+  /* Email and phone: large, at least 44px tall to tap; a gold line draws in under the words on hover and focus, as on the other text links. */
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  font-size: var(--text-l);
+  color: var(--white);
+  text-decoration: none;
+  background: linear-gradient(var(--secondary), var(--secondary)) left calc(100% - 0.4rem) / 0 1px no-repeat;
+  transition: color var(--motion-duration) var(--motion-ease), background-size 0.45s var(--motion-ease);
+
+  &:is(:hover, :focus-visible) {
+    color: var(--secondary);
+    background-size: 100% 1px;
+  }
+
+  &:focus-visible {
+    outline: var(--focus-width) var(--focus-style) var(--focus-color);
+    outline-offset: var(--focus-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.contact-douwe__post {
+  margin: 0;
+  font-size: var(--text-s);
+  color: var(--white-60);
+}
+
+.contact-routes {
+  --heading-color: var(--white);
+  --text-color: var(--white-70);
+  padding-inline: var(--site-padding);
+  padding-block: var(--section-space-m) var(--section-space-xl);
+  background: var(--neutral);
+  color: var(--white);
+}
+
+.contact-routes__container {
+  /* Three ways onward, as rows under a thin line: name in poster cream, one line of what you find there, an arrow that travels on hover. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--space-l) var(--space-xxl);
+  inline-size: 100%;
+  max-inline-size: var(--content-width);
+  margin-inline: auto;
+
+  @media (max-width: 56.25rem) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.contact-routes__kop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-s);
+}
+
+.contact-routes__label {
+  color: var(--secondary);
+}
+
+.contact-routes__titel {
+  margin: 0;
+  font-size: var(--display-3);
+  color: var(--k-inkt);
+}
+
+.contact-routes__lijst {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-end: var(--border-width) solid var(--white-10);
+}
+
+.contact-route {
+  border-block-start: var(--border-width) solid var(--white-10);
+}
+
+.contact-route__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-xxs) var(--space-m);
+  padding-block: var(--space-m);
+  color: var(--white-70);
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: var(--focus-width) var(--focus-style) var(--focus-color);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+.contact-route__naam {
+  grid-column: 1;
+  font-family: var(--font-display);
+  font-size: var(--h3);
+  line-height: 1.05;
+  color: var(--k-inkt);
+  transition: color var(--motion-duration) var(--motion-ease);
+
+  .contact-route__link:is(:hover, :focus-visible) & {
+    color: var(--secondary);
+  }
+}
+
+.contact-route__tekst {
+  grid-column: 1;
+  font-size: var(--text-s);
+}
+
+.contact-route__pijl {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: var(--h3);
+  color: var(--secondary);
+  transition: translate var(--motion-duration) var(--motion-ease);
+
+  .contact-route__link:is(:hover, :focus-visible) & {
+    translate: 0.3em 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }

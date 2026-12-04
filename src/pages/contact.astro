@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/PlainBase.astro';
 import MainLayout from '../layouts/MainLayout.astro';
-import BookingForm from '../components/BookingForm.astro';
 import { Image } from 'astro:assets';
+import _img_douwe_portret_por5bq from '../../public/images/douwe-portret.jpg';
 import _img_morna_wagen_publiek_1cqs338 from '../../public/images/morna-wagen-publiek.jpg';
 import '../styles/generated/framework.css';
 import '../styles/generated/global.css';
@@ -48,27 +48,50 @@ import DonkerVanafHetEersteBeeldSnippet from '../components/snippets/DonkerVanaf
           <h1 class="contact-hero__title display-title display-title--affiche" builder-data-element="heading" data-motion="rise" data-motion-trigger="load" data-motion-delay="150">Laten we praten</h1>
           <p class="contact-hero__lead" builder-data-element="text" data-motion="rise" data-motion-trigger="load" data-motion-delay="300">Een boeking, een vraag of gewoon kennismaken? Neem contact op met Douwe, hij hoort graag van je en leest alles zelf.</p>
         </div>
-        <ul class="contact-cards" builder-data-element="div" data-motion="rise" data-motion-trigger="load" data-motion-delay="450" data-motion-stagger="100">
-          <li class="contact-card" builder-data-element="div">
-            <svg class="contact-card__icon" builder-data-element="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="lucide:mail"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/></g></svg>
-            <p class="contact-card__term" builder-data-element="text">E-mail</p>
-            <a class="contact-card__value" builder-data-element="link" href="mailto:info@circusdrome.nl">info@circusdrome.nl</a>
-          </li>
-          <li class="contact-card" builder-data-element="div">
-            <svg class="contact-card__icon" builder-data-element="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="lucide:phone"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></svg>
-            <p class="contact-card__term" builder-data-element="text">Telefoon</p>
-            <a class="contact-card__value" builder-data-element="link" href="tel:+31654604996">+31 (0)6 54 604 996</a>
-          </li>
-          <li class="contact-card" builder-data-element="div">
-            <svg class="contact-card__icon" builder-data-element="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="lucide:map-pin"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></svg>
-            <p class="contact-card__term" builder-data-element="text">Post</p>
-            <p class="contact-card__value" builder-data-element="text">Stichting Circusdrome<br>van Schendelstraat 7A<br>9721 GV Groningen</p>
-          </li>
-        </ul>
+        <div class="contact-douwe" builder-data-element="div" data-motion="rise" data-motion-trigger="load" data-motion-delay="450">
+          <Image src={_img_douwe_portret_por5bq} width={240} class="contact-douwe__foto" builder-data-element="image" alt="" sizes="6rem" loading="eager" />
+          <p class="contact-douwe__wie eyebrow" builder-data-element="text">Je spreekt met</p>
+          <p class="contact-douwe__naam" builder-data-element="text">Douwe van Oven</p>
+          <p class="contact-douwe__direct" builder-data-element="text">
+            <a class="contact-douwe__link" builder-data-element="link" href="mailto:info@circusdrome.nl">info@circusdrome.nl</a>
+            <a class="contact-douwe__link" builder-data-element="link" href="tel:+31654604996">+31 (0)6 54 604 996</a>
+          </p>
+          <p class="contact-douwe__post" builder-data-element="text">Post: Stichting Circusdrome, van Schendelstraat 7A, 9721 GV Groningen</p>
+        </div>
       </div>
       <p class="contact-hero__credit" builder-data-element="text">Foto: Corné Sparidaens</p>
     </section>
-    <BookingForm title="Haal het circus naar je festival" />
+    <section class="contact-routes" builder-data-element="section" aria-labelledby="contact-routes-titel">
+      <div class="contact-routes__container" builder-data-element="div">
+        <div class="contact-routes__kop" builder-data-element="div">
+          <p class="contact-routes__label eyebrow" builder-data-element="text">Snel naar</p>
+          <h2 class="contact-routes__titel display-title" builder-data-element="heading" id="contact-routes-titel">Waarmee kunnen we helpen?</h2>
+        </div>
+        <ul class="contact-routes__lijst" builder-data-element="list" role="list">
+          <li class="contact-route" builder-data-element="text">
+            <a class="contact-route__link" builder-data-element="link" href="/boeken">
+              <span class="contact-route__naam" builder-data-element="span">Een voorstelling boeken</span>
+              <span class="contact-route__tekst" builder-data-element="span">Kies je acts en decoraties en vraag een voorstel aan.</span>
+              <span class="contact-route__pijl" builder-data-element="span" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="contact-route" builder-data-element="text">
+            <a class="contact-route__link" builder-data-element="link" href="/verhuur">
+              <span class="contact-route__naam" builder-data-element="span">Decoratie of tenten huren</span>
+              <span class="contact-route__tekst" builder-data-element="span">Tenten, woonwagens, entrees en decors voor je eigen evenement.</span>
+              <span class="contact-route__pijl" builder-data-element="span" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="contact-route" builder-data-element="text">
+            <a class="contact-route__link" builder-data-element="link" href="/pers">
+              <span class="contact-route__naam" builder-data-element="span">Pers en media</span>
+              <span class="contact-route__tekst" builder-data-element="span">Wat de kranten over ons schreven, van El País tot de Leeuwarder Courant.</span>
+              <span class="contact-route__pijl" builder-data-element="span" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
   </MainLayout>
   <script is:inline src="/scripts/snippets/snip-smooth-scroll-and-magnetic-buttons.js"></script>
   <script is:inline src="/scripts/snippets/snip-cinematic-video-and-hero-scroll.js"></script>

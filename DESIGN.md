@@ -361,3 +361,11 @@ Engels, Duits, Frans en Spaans (machinevertaling, nog na te kijken). Geen noinde
   onderste regel (copyright links, terug naar boven rechts). De zwevende social-balk rechts is weg. De pagina
   /speellijst heet overal "Speellijst" (een tussenstap met "Tour" is teruggedraaid); in het Engels "Tour dates",
   Duits "Tourdaten", Frans "Tournée", Spaans "Gira". Nieuwe pagina /privacy (privacyverklaring).
+- **Contactpagina** (4 december 2026): een kleiner eerste scherm met "Laten we praten" en meteen Douwe (rond
+  portret met gouden ring, mail en telefoon groot en aanklikbaar, postadres als rustige regel), geen grijze
+  kaarten meer. Daaronder "Waarmee kunnen we helpen?": drie routes als rijen met een pijl (Een voorstelling
+  boeken → /boeken, Decoratie of tenten huren → /verhuur, Pers en media → /pers). Het boekingsblok staat niet
+  meer op de contactpagina, alleen nog op de voorstellingspagina's.
+- **404** (4 december 2026): pagina "niet-gevonden" is de foutpagina (site.notFound): "De karavaan is
+  doorgetrokken" over de karavaanfoto, met een Engelse regel en knoppen naar homepage, voorstellingen en
+  speellijst. De privacyverklaring staat als privacypagina in site.legal.
