@@ -11,9 +11,10 @@ const { tekst = "Komt dat zien!", meteen = false } = Astro.props;
 <style>
   /* LichtBord */
   .lichtbord {
-    /* A fairground sign in the same light as the header's "Boek ons": the words in cream with a red painted shadow, clear and calm, inside a frame of small bulbs. Off: dim bulbs. Lit (.is-aan, set when the sign reaches the middle of the screen): the bulbs switch on from left to right in jumps, and every third one runs round the frame. The script draws the frame to fit and hugs the longest line (--bord-breedte), so a long name simply wraps.
+    /* A fairground sign in the same light as the header's "Boek ons": the words in cream with a red painted shadow, clear and calm, inside a frame of small bulbs. Off: bulbs in poster cream. Lit (.is-aan, set when the sign reaches the middle of the screen): the bulbs switch on from left to right in jumps, and every third one runs round the frame in lamp gold. The script draws the frame to fit and hugs the longest line (--bord-breedte), so a long name simply wraps.
        Size: --bord-maat (the letter size) comes from where the sign is used. The sign is decoration (aria-hidden): the heading beside it carries the same words as text. */
-    --bord-lamp-uit: var(--white-40);
+    --bord-lamp-uit: var(--k-inkt);
+    --bord-lamp-aan: var(--secondary);
     position: relative;
     isolation: isolate;
     display: inline-block;
@@ -63,9 +64,9 @@ const { tekst = "Komt dat zien!", meteen = false } = Astro.props;
   }
 
   .lichtbord__aan {
-    /* Lit: wiped on from left to right in jumps, then every third bulb runs round, bright white with a glow, as on the button. Under reduced motion every bulb simply burns. */
-    stroke: var(--white);
-    filter: drop-shadow(0 0 2px var(--white)) drop-shadow(0 0 7px var(--white-80));
+    /* Lit: wiped on from left to right in jumps, then every third bulb runs round, in lamp gold with a warm glow. Under reduced motion every bulb simply burns. */
+    stroke: var(--bord-lamp-aan);
+    filter: drop-shadow(0 0 2px var(--bord-lamp-aan)) drop-shadow(0 0 7px var(--bord-lamp-aan));
     clip-path: inset(-20% 101% -20% -1%);
     animation: lichtbord-loop 0.45s steps(3, end) infinite;
     animation-play-state: paused;

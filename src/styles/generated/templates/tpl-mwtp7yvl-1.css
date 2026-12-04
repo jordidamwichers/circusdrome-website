@@ -183,7 +183,7 @@
   &:hover, &[aria-current="page"] {
     color: var(--white);
   }
-  /* From laptops up the menu grows with the screen, from the small text size towards the regular small size. Under the word a row of small bulbs, as on "Boek ons": on hover (only with a real pointer, so a tap on a large touch screen leaves no bulbs burning) and keyboard focus they switch on from left to right in jumps and every third one runs along, bright with a glow; under the page you are on they simply burn. */
+  /* From laptops up the menu grows with the screen, from the small text size towards the regular small size. Under the word a row of small bulbs, as on the light signs: on hover (only with a real pointer, so a tap on a large touch screen leaves no bulbs burning) and keyboard focus they switch on from left to right in jumps, the unlit ones in poster cream, and every third one runs along in lamp gold with a glow; under the page you are on they simply burn. */
   @media (min-width: 1001px) {
     font-size: clamp(var(--text-xs), 0.35rem + 0.6vw, var(--text-s));
     padding-block: var(--space-xxs);
@@ -194,9 +194,9 @@
       inset-inline: 0;
       inset-block-end: -3px;
       block-size: 5px;
-      background: radial-gradient(circle, var(--white) 1.4px, transparent 2px) 0 50% / calc(var(--lamp) * 3) 100% repeat-x,
-        radial-gradient(circle, var(--white-40) 1.1px, transparent 1.6px) 0 50% / var(--lamp) 100% repeat-x;
-      filter: drop-shadow(0 0 2px var(--white-80));
+      background: radial-gradient(circle, var(--secondary) 1.4px, transparent 2px) 0 50% / calc(var(--lamp) * 3) 100% repeat-x,
+        radial-gradient(circle, var(--k-inkt) 1.1px, transparent 1.6px) 0 50% / var(--lamp) 100% repeat-x;
+      filter: drop-shadow(0 0 2px var(--secondary-80));
       clip-path: inset(0 100% 0 0);
       transition: clip-path 0.3s steps(4, end);
     }
