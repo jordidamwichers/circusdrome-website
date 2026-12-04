@@ -5275,6 +5275,20 @@
                   "id": "div-mwtxjmqw-5015"
                 },
                 {
+                  "tag": "input",
+                  "attrs": {
+                    "builder-data-element": "form-input",
+                    "type": "hidden",
+                    "name": "MC_LANGUAGE",
+                    "value": ""
+                  },
+                  "id": "input-mx8tymf2-1181",
+                  "name": "taal",
+                  "classes": [
+                    "newsletter__taal"
+                  ]
+                },
+                {
                   "tag": "div",
                   "classes": [
                     "newsletter__send"
@@ -5649,7 +5663,8 @@
             }
           }
         }
-      }
+      },
+      "js": "// @ts-check\n/* NewsletterSignup: tells Mailchimp which language the visitor signed up in, so they land in the right language segment\n   (Nederlandstalig, Duitstalig, Franstalig, Engelstalig, Spaanstalig). The hidden field MC_LANGUAGE sets the contact's\n   language in Mailchimp; its value is the page's own language (<html lang>). Without scripts the field stays empty and the\n   contact lands in \"zonder taal\". */\nconst taal = (document.documentElement.lang || '').slice(0, 2).toLowerCase();\nconst mailchimp = { nl: 'nl', en: 'en', de: 'de', fr: 'fr', es: 'es' }[taal] || '';\nfor (const veld of document.querySelectorAll('.newsletter__taal')) {\n  if (veld instanceof HTMLInputElement) veld.value = mailchimp;\n}\n"
     },
     {
       "name": "PageDetail",
@@ -33773,11 +33788,11 @@
     "src/components/GigRow.es.astro": "6dd0da0712320341",
     "src/components/GigRow.fr.astro": "f9993ed05d591201",
     "src/components/LichtBord.astro": "8ed77f517d47b5bb",
-    "src/components/NewsletterSignup.astro": "84f2b38d0025922c",
-    "src/components/NewsletterSignup.de.astro": "3d82ee8f6df052f7",
-    "src/components/NewsletterSignup.en.astro": "7161dde3698d3594",
-    "src/components/NewsletterSignup.es.astro": "2a3b5597b489c3f4",
-    "src/components/NewsletterSignup.fr.astro": "32dde61c6aa5d831",
+    "src/components/NewsletterSignup.astro": "44144a08a98e52b2",
+    "src/components/NewsletterSignup.de.astro": "4abb17f5f30e6a27",
+    "src/components/NewsletterSignup.en.astro": "4eb0b05a21349e6e",
+    "src/components/NewsletterSignup.es.astro": "c1e54cfd75cb8b3a",
+    "src/components/NewsletterSignup.fr.astro": "41df8711c728725b",
     "src/components/PageDetail.astro": "96032e55ab62fbef*4ec1ec7cdab503a4",
     "src/components/PageDetail.de.astro": "0caf0ff9c97da86e*bb8f9e9cc1779c43",
     "src/components/PageDetail.en.astro": "a0c7243bf188f599*6fc6547f3f1bed19",

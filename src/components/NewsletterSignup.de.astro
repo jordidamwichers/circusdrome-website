@@ -25,6 +25,7 @@
     <div class="newsletter__trap" builder-data-element="div" aria-hidden="true">
       <input builder-data-element="form-hidden" type="text" name="b_6f70db581b491bebbf3ba1317_fc0dc18588" tabindex="-1" value="" autocomplete="off" />
     </div>
+    <input class="newsletter__taal" builder-data-element="form-input" type="hidden" name="MC_LANGUAGE" value="" />
     <div class="newsletter__send" builder-data-element="div">
       <a class="newsletter__archive" builder-data-element="link" href="https://us3.campaign-archive.com/home/?u=6f70db581b491bebbf3ba1317&id=fc0dc18588" target="_blank" rel="noopener">Frühere Newsletter</a>
     </div>
@@ -200,3 +201,15 @@
     justify-self: start;
   }
 </style>
+<script>
+  // @ts-check
+  /* NewsletterSignup: tells Mailchimp which language the visitor signed up in, so they land in the right language segment
+     (Nederlandstalig, Duitstalig, Franstalig, Engelstalig, Spaanstalig). The hidden field MC_LANGUAGE sets the contact's
+     language in Mailchimp; its value is the page's own language (<html lang>). Without scripts the field stays empty and the
+     contact lands in "zonder taal". */
+  const taal = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
+  const mailchimp = { nl: 'nl', en: 'en', de: 'de', fr: 'fr', es: 'es' }[taal] || '';
+  for (const veld of document.querySelectorAll('.newsletter__taal')) {
+    if (veld instanceof HTMLInputElement) veld.value = mailchimp;
+  }
+</script>
