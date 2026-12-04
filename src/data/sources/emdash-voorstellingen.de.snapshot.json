@@ -756,6 +756,10 @@
   "image_width": 1600,
   "image_height": 1200,
   "content": "<p>Das Publikum wird von einem nervigen Clown dazu aufgefordert, Baseballbälle zu werfen. Wenn man das Ziel trifft, fällt der Clown in einen Eimer Wasser. Vorsicht, der Clown ist beleidigend und nimmt kein Blatt vor den Mund.</p><p>Ursprünglich eine amerikanische Jahrmarktsattraktion, war sie erstmals in Europa beim Karneval in Den Haag zu sehen. Eine Attraktion aus vergangenen Zeiten, die aber aktueller denn je ist. Denn leben wir heute nicht auch in einer Welt, in der immer weniger gesagt werden kann?</p>",
+  "logo": "https://cms.circusdrome.nl/_emdash/api/media/file/01M906B2RGEBXMJHNHZH5ZE9H8.01M906B2X9V51BS7FX28CBZ6W7.png",
+  "logo_alt": "",
+  "logo_width": 500,
+  "logo_height": 58,
   "fotos": [
    {
     "foto": "https://cms.circusdrome.nl/_emdash/api/media/file/0WZRZ4TCE3D3FNCJ8RMT6T6131.jpg",
@@ -789,7 +793,7 @@
   "id": "01M81BNJXVYCTP954Z345E6733",
   "slug": "drown-the-clown",
   "publishedAt": "2026-11-22T10:11:09.543Z",
-  "updatedAt": "2026-11-23T12:04:25.841Z",
+  "updatedAt": "2026-12-04T09:32:19.962Z",
   "createdAt": "2026-11-22T10:08:46.011Z",
   "author": "",
   "author_slug": "",
@@ -810,7 +814,7 @@
   "meta_image": "https://cms.circusdrome.nl/_emdash/api/media/file/0WZRZ4TCE3D3FNCJ8RMT6T6131.jpg",
   "url": "/de/voorstellingen/drown-the-clown",
   "publishedAt_text": "22. November 2026",
-  "updatedAt_text": "23. November 2026",
+  "updatedAt_text": "4. Dezember 2026",
   "createdAt_text": "22. November 2026"
  },
  {

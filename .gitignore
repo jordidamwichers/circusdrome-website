@@ -1,5 +1,7 @@
-# build output
+# build output (xCloud builds into dist-nieuw and swaps it in, see DESIGN.md)
 dist/
+dist-nieuw/
+dist-oud/
 
 # generated types
 .astro/

@@ -756,6 +756,10 @@
   "image_width": 1600,
   "image_height": 1200,
   "content": "<p>Un payaso molestón desafía al público a lanzar pelotas de béisbol. Si se da en el blanco, el payaso cae en un balde de agua. ¡Cuidado, el payaso insulta y no se anda con rodeos!</p><p>Originalmente una atracción de feria estadounidense, debutó en Europa en el festivál Carnivale de La Haya. Una imagen del pasado, pero más relevante que nunca.  ¿Acaso no estamos hoy en un mundo en el que se puede decir menos y menos?</p>",
+  "logo": "https://cms.circusdrome.nl/_emdash/api/media/file/01M906B2RGEBXMJHNHZH5ZE9H8.01M906B2X9V51BS7FX28CBZ6W7.png",
+  "logo_alt": "",
+  "logo_width": 500,
+  "logo_height": 58,
   "fotos": [
    {
     "foto": "https://cms.circusdrome.nl/_emdash/api/media/file/0WZRZ4TCE3D3FNCJ8RMT6T6131.jpg",
@@ -789,7 +793,7 @@
   "id": "01M81BNJYHKYBV5XGEX6WE8GT9",
   "slug": "drown-the-clown",
   "publishedAt": "2026-11-22T10:11:09.691Z",
-  "updatedAt": "2026-11-26T16:00:02.032Z",
+  "updatedAt": "2026-12-04T09:32:20.225Z",
   "createdAt": "2026-11-22T10:08:46.033Z",
   "author": "",
   "author_slug": "",
@@ -810,7 +814,7 @@
   "meta_image": "https://cms.circusdrome.nl/_emdash/api/media/file/0WZRZ4TCE3D3FNCJ8RMT6T6131.jpg",
   "url": "/es/voorstellingen/drown-the-clown",
   "publishedAt_text": "22 de noviembre de 2026",
-  "updatedAt_text": "26 de noviembre de 2026",
+  "updatedAt_text": "4 de diciembre de 2026",
   "createdAt_text": "22 de noviembre de 2026"
  },
  {

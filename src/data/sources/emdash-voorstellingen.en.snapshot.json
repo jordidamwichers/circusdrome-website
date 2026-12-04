@@ -756,6 +756,10 @@
   "image_width": 1600,
   "image_height": 1200,
   "content": "<p>An annoying clown challenges the audience to throw baseballs. If you hit the target, the clown falls into a bucket of water. Beware, the clown is insulting and doesn’t mince his words.</p><p>Originally an American fairground attraction, it debuted in Europe at Carnivale in The Hague. A throwback, yet more relevant than ever. After all, are we not living in a world where less and less can be said these days?</p>",
+  "logo": "https://cms.circusdrome.nl/_emdash/api/media/file/01M906B2RGEBXMJHNHZH5ZE9H8.01M906B2X9V51BS7FX28CBZ6W7.png",
+  "logo_alt": "",
+  "logo_width": 500,
+  "logo_height": 58,
   "fotos": [
    {
     "foto": "https://cms.circusdrome.nl/_emdash/api/media/file/0WZRZ4TCE3D3FNCJ8RMT6T6131.jpg",
@@ -789,7 +793,7 @@
   "id": "01M81BNJXMH63NZ58FS3XXWAG7",
   "slug": "drown-the-clown",
   "publishedAt": "2026-11-22T10:11:09.462Z",
-  "updatedAt": "2026-11-23T12:04:20.694Z",
+  "updatedAt": "2026-12-04T09:32:20.134Z",
   "createdAt": "2026-11-22T10:08:46.004Z",
   "author": "",
   "author_slug": "",
@@ -810,7 +814,7 @@
   "meta_image": "https://cms.circusdrome.nl/_emdash/api/media/file/0WZRZ4TCE3D3FNCJ8RMT6T6131.jpg",
   "url": "/en/voorstellingen/drown-the-clown",
   "publishedAt_text": "November 22, 2026",
-  "updatedAt_text": "November 23, 2026",
+  "updatedAt_text": "December 4, 2026",
   "createdAt_text": "November 22, 2026"
  },
  {

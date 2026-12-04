@@ -617,6 +617,12 @@
   "etag": "W/\"6455394-1795533380584\"",
   "modified": "Tue, 24 Nov 2026 15:16:20 GMT"
  },
+ "https://cms.circusdrome.nl/_emdash/api/media/file/01M906B2RGEBXMJHNHZH5ZE9H8.01M906B2X9V51BS7FX28CBZ6W7.png": {
+  "path": "/media/sources/emdash-voorstellingen/01M906B2RGEBXMJHNHZH5ZE9H8.01M906B2X9V51BS7FX28CBZ6W7.png",
+  "size": 64658,
+  "etag": "W/\"64658-1796376726603\"",
+  "modified": "Fri, 04 Dec 2026 09:32:06 GMT"
+ },
  "https://cms.circusdrome.nl/_emdash/api/media/file/0WZRZ4TCE3D3FNCJ8RMT6T6131.jpg": {
   "path": "/media/sources/emdash-voorstellingen/0WZRZ4TCE3D3FNCJ8RMT6T6131.jpg",
   "size": 347257,

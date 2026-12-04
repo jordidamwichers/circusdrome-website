@@ -399,3 +399,7 @@ Engels, Duits, Frans en Spaans (machinevertaling, nog na te kijken). Geen noinde
   productie eerst) en eindigt met het boekingsblok (Afsluiter). De stijlen van de wand (.voorstellingswand,
   .bundel) staan in de globale stylesheet, omdat de kaarten een eigen component zijn. ShowCard wordt nergens meer
   gebruikt.
+- **Deploys zonder gat** (4 december 2026): xCloud bouwt in dist-nieuw en wisselt die pas na een geslaagde build
+  om met dist (bouwcommando in xCloud). Zo staan de pagina's tijdens een deploy gewoon klaar, en blijft bij een
+  mislukte build de vorige versie draaien. Foutantwoorden (404, 500) krijgen van server.mjs "cache-control:
+  no-store", zodat de Cloudflare-cacheregel voor circusdrome.nl nooit een tijdelijke 404 vasthoudt.

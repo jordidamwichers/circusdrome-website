@@ -52,6 +52,14 @@ function taalAdres(url) {
 }
 
 const server = http.createServer((req, res) => {
+  /* An error answer (a 404, a 500) is never to be kept by Cloudflare: its cache rule for circusdrome.nl would
+     otherwise hold on to a 404 that a visitor happened to get, and keep serving it after the page is back. */
+  const writeHead = res.writeHead;
+  res.writeHead = function (status, ...rest) {
+    if (status >= 400) this.setHeader('cache-control', 'no-store');
+    return writeHead.call(this, status, ...rest);
+  };
+
   if ((req.method === 'GET' || req.method === 'HEAD') && req.url?.includes('lang=') && !req.url.startsWith('/api/')) {
     try {
       const naar = taalAdres(new URL(req.url, 'http://localhost'));

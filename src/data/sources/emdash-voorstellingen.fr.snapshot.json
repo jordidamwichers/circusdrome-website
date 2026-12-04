@@ -756,6 +756,10 @@
   "image_width": 1600,
   "image_height": 1200,
   "content": "<p>Un clown agaçant met le public au défi de lancer des balles de baseball. Si vous atteignez la cible, le clown tombe dans un seau d’eau. Attention, il est insultant et ne mâche pas ses mots.</p><p>Originally an American fairground attraction, it debuted in Europe at Carnivale in The Hague. A throwback, yet more relevant than ever. After all, aren’t we also living in a world where less and less can be said these days?</p>",
+  "logo": "https://cms.circusdrome.nl/_emdash/api/media/file/01M906B2RGEBXMJHNHZH5ZE9H8.01M906B2X9V51BS7FX28CBZ6W7.png",
+  "logo_alt": "",
+  "logo_width": 500,
+  "logo_height": 58,
   "fotos": [
    {
     "foto": "https://cms.circusdrome.nl/_emdash/api/media/file/0WZRZ4TCE3D3FNCJ8RMT6T6131.jpg",
@@ -789,7 +793,7 @@
   "id": "01M81BNJYAR0W7BA79KCR09PRN",
   "slug": "drown-the-clown",
   "publishedAt": "2026-11-22T10:11:09.617Z",
-  "updatedAt": "2026-11-23T12:04:30.023Z",
+  "updatedAt": "2026-12-04T09:32:20.322Z",
   "createdAt": "2026-11-22T10:08:46.026Z",
   "author": "",
   "author_slug": "",
@@ -810,7 +814,7 @@
   "meta_image": "https://cms.circusdrome.nl/_emdash/api/media/file/0WZRZ4TCE3D3FNCJ8RMT6T6131.jpg",
   "url": "/fr/voorstellingen/drown-the-clown",
   "publishedAt_text": "22 novembre 2026",
-  "updatedAt_text": "23 novembre 2026",
+  "updatedAt_text": "4 décembre 2026",
   "createdAt_text": "22 novembre 2026"
  },
  {

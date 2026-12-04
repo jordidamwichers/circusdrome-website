@@ -756,6 +756,10 @@
   "image_width": 1600,
   "image_height": 1200,
   "content": "<p>Het publiek wordt door een irritante clown uitgedaagd honkballen te gooien. Als je raak gooit valt de clown in een bak water. Pas op, de clown is beledigend en neemt geen blad voor de mond. </p><p>Van oorsprong een Amerikaanse fairground attractie, die in Europa voor het eerst te zien was op Carnivale in Den Haag. Een attractie van weleer, maar toch actueler dan ooit. Want bevinden we ons vandaag de dag niet ook in een wereld, waar steeds minder gezegd kan worden?</p>",
+  "logo": "https://cms.circusdrome.nl/_emdash/api/media/file/01M906B2RGEBXMJHNHZH5ZE9H8.01M906B2X9V51BS7FX28CBZ6W7.png",
+  "logo_alt": "",
+  "logo_width": 500,
+  "logo_height": 58,
   "fotos": [
    {
     "foto": "https://cms.circusdrome.nl/_emdash/api/media/file/0WZRZ4TCE3D3FNCJ8RMT6T6131.jpg",
@@ -792,7 +796,7 @@
   "id": "01M81BNJX5JX5M5AQ4TWY47398",
   "slug": "drown-the-clown",
   "publishedAt": "2026-11-22T10:11:09.381Z",
-  "updatedAt": "2026-12-03T21:00:01.522Z",
+  "updatedAt": "2026-12-04T09:32:19.793Z",
   "createdAt": "2026-11-22T10:08:45.989Z",
   "author": "",
   "author_slug": "",
@@ -813,7 +817,7 @@
   "meta_image": "https://cms.circusdrome.nl/_emdash/api/media/file/0WZRZ4TCE3D3FNCJ8RMT6T6131.jpg",
   "url": "/voorstellingen/drown-the-clown",
   "publishedAt_text": "22 november 2026",
-  "updatedAt_text": "3 december 2026",
+  "updatedAt_text": "4 december 2026",
   "createdAt_text": "22 november 2026"
  },
  {
