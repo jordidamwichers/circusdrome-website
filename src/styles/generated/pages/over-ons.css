@@ -20,7 +20,7 @@
 }
 
 .about-hero__media {
-  /* The photo fills the hero on phones; from tablets on it takes the right part, starts below the header so the caps stay in view, and fades into the dark on its left and top edge (the photo's own black background runs on seamlessly). */
+  /* The photo fills the hero on phones; from tablets on it takes the right part, starts below the header so the caps stay in view, and fades into the dark on its left and top edge (the photo's own black background runs on seamlessly). While the page scrolls it settles a little and sinks back (no blur: blurring a large picture on every scroll frame is the heaviest thing a phone can be asked to do). */
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -40,7 +40,6 @@
   @media (prefers-reduced-motion: reduce) {
     scale: 1;
     translate: none;
-    filter: none;
   }
 }
 
@@ -142,14 +141,16 @@
 }
 
 .about-story__figure {
-  /* A print on the board, like the four photos further down: square corners, a deep shadow, slightly askew; it straightens up under the pointer. */
+  /* A print on the board, like the four photos further down: square corners, a deep shadow, slightly askew; it straightens up under the pointer (only with a real mouse, so a tap leaves nothing stuck). */
   margin: 0;
   rotate: 2deg;
   transition: rotate var(--hover-beweging) var(--motion-ease), scale var(--hover-beweging) var(--motion-ease);
 
-  &:hover {
-    rotate: 0deg;
-    scale: 1.02;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      rotate: 0deg;
+      scale: 1.02;
+    }
   }
 
   @media (max-width: 56.25rem) {
@@ -311,9 +312,11 @@
     --tilt: 2.2deg;
   }
 
-  &:hover {
-    rotate: 0deg;
-    scale: 1.03;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      rotate: 0deg;
+      scale: 1.03;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -13,8 +13,8 @@ import { speellijstOverzicht } from "../data/sources/speellijst-overzicht.js";
 import { emdashVoorstellingen } from "../data/sources/emdash-voorstellingen.fr.js";
 let speellijstoverzicht2Entries: Record<string, any>[] = [...(await speellijstOverzicht())];
 speellijstoverzicht2Entries = speellijstoverzicht2Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.groep ?? e.groep)) === "komend");
-let emdashvoorstellingen3Entries: Record<string, any>[] = [...(await emdashVoorstellingen())];
-emdashvoorstellingen3Entries = emdashvoorstellingen3Entries.slice().sort((a, b) => -1 * ((x, y) => typeof x === 'number' && typeof y === 'number' ? x - y : ((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(x).localeCompare(((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(y)))((a.data?.jaar_van_productie ?? a.jaar_van_productie), (b.data?.jaar_van_productie ?? b.jaar_van_productie)));
+let emdashvoorstellingen4Entries: Record<string, any>[] = [...(await emdashVoorstellingen())];
+emdashvoorstellingen4Entries = emdashvoorstellingen4Entries.slice().sort((a, b) => -1 * ((x, y) => typeof x === 'number' && typeof y === 'number' ? x - y : ((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(x).localeCompare(((x) => x instanceof Date ? x.toISOString() : String(x ?? ''))(y)))((a.data?.jaar_van_productie ?? a.jaar_van_productie), (b.data?.jaar_van_productie ?? b.jaar_van_productie)));
 ---
 <section class="show-hero" builder-data-element="section" data-hero="">
   <div class="show-hero__media" builder-data-element="div">
@@ -132,7 +132,7 @@ emdashvoorstellingen3Entries = emdashvoorstellingen3Entries.slice().sort((a, b) 
       <h2 class="show-others__title display-title" builder-data-element="heading" data-motion="rise">À découvrir aussi</h2>
     </div>
     <div class="show-others__grid" builder-data-element="div" data-motion="rise" data-motion-stagger="60">
-      {emdashvoorstellingen3Entries.map((other) => (
+      {emdashvoorstellingen4Entries.map((other) => (
         <div class="show-others__item" builder-data-element="div">
           {(other.slug !== entry.slug) && (
             <Voorstellingskaart show={other} />
@@ -164,6 +164,7 @@ emdashvoorstellingen3Entries = emdashvoorstellingen3Entries.slice().sort((a, b) 
   }
 
   .show-hero__media {
+    /* Settles a little and sinks back while the page scrolls (no blur: blurring the film on every scroll frame is the heaviest thing a phone can be asked to do). */
     position: absolute;
     inset: 0;
     z-index: -2;
@@ -174,7 +175,6 @@ emdashvoorstellingen3Entries = emdashvoorstellingen3Entries.slice().sort((a, b) 
     @media (prefers-reduced-motion: reduce) {
       scale: 1;
       translate: none;
-      filter: none;
     }
   }
 
@@ -413,9 +413,11 @@ emdashvoorstellingen3Entries = emdashvoorstellingen3Entries.slice().sort((a, b) 
       --tilt: 2deg;
     }
 
-    &:hover {
-      rotate: 0deg;
-      scale: 1.03;
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        rotate: 0deg;
+        scale: 1.03;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {

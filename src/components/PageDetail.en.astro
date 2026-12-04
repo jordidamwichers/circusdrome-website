@@ -43,10 +43,7 @@ let nieuwsbrievenEntries: Record<string, any>[] = [...(await nieuwsbrieven())];
       </div>
     )}
     {(page.slug === 'nieuwsbrief') && (
-      <a class="page-body__signup btn btn--accent btn--pill btn--l" builder-data-element="button" href="#nieuwsbrief-aanmelden" data-magnetic="">
-        Subscribe to the newsletter
-        
-      </a>
+      <a class="page-body__signup btn btn--accent btn--pill btn--l" builder-data-element="button" href="#nieuwsbrief-aanmelden" data-magnetic="">Subscribe to the newsletter</a>
     )}
     {(page.slug === 'nieuwsbrief') && (
       <div class="page-archief" builder-data-element="div" id="archief" data-motion="rise">
@@ -166,6 +163,7 @@ let nieuwsbrievenEntries: Record<string, any>[] = [...(await nieuwsbrieven())];
   }
 
   .page-hero__media {
+    /* Settles a little and sinks back while the page scrolls (no blur: blurring a large picture on every scroll frame is the heaviest thing a phone can be asked to do). */
     position: absolute;
     inset: 0;
     z-index: -2;
@@ -176,7 +174,6 @@ let nieuwsbrievenEntries: Record<string, any>[] = [...(await nieuwsbrieven())];
     @media (prefers-reduced-motion: reduce) {
       scale: 1;
       translate: none;
-      filter: none;
     }
   }
 
@@ -227,9 +224,16 @@ let nieuwsbrievenEntries: Record<string, any>[] = [...(await nieuwsbrieven())];
       --tilt: 2deg;
     }
 
-    &:is(:hover, :focus-within) {
+    &:focus-within {
       rotate: 0deg;
       scale: 1.03;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        rotate: 0deg;
+        scale: 1.03;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
