@@ -394,3 +394,8 @@ Engels, Duits, Frans en Spaans (machinevertaling, nog na te kijken). Geen noinde
   info@circusdrome.nl, via dezelfde SMTP_URL. Beveiligd met BEVESTIGING_TOKEN (in de .env van de site in
   xCloud); het vrije berichtveld wordt niet herhaald en één adres krijgt hooguit drie bevestigingen per dag.
   Mislukt de bevestiging, dan komt de aanvraag nog steeds bij Douwe aan.
+- **Voorstellingenpagina** (4 december 2026): /voorstellingen heeft dezelfde wand als de homepage (component
+  Voorstellingenwand: kaarten in afwisselend brede en smalle paren, het Ensemble-lichtbord ertussen, nieuwste
+  productie eerst) en eindigt met het boekingsblok (Afsluiter). De stijlen van de wand (.voorstellingswand,
+  .bundel) staan in de globale stylesheet, omdat de kaarten een eigen component zijn. ShowCard wordt nergens meer
+  gebruikt.
