@@ -1,12 +1,12 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-import cloudflare from '@astrojs/cloudflare';
+import node from '@astrojs/node';
 
 // https://astro.build/config
 export default defineConfig({
-  // Pages are prerendered; only the form endpoint runs on Cloudflare.
-  // 'compile' optimises images at build time (sharp) instead of via a Cloudflare binding.
-  // 'node' prerenders pages in Node, so the EmDash source modules (which read their offline snapshots from disk) keep working.
-  adapter: cloudflare({ imageService: 'compile', prerenderEnvironment: 'node' })
+  // Hosted on xCloud as a Node.js site (SSR Node process): the pages are prerendered,
+  // only the form endpoint (src/pages/api/forms/) runs on the server.
+  // 'standalone' builds dist/server/entry.mjs, a server that also serves the static files from dist/client.
+  adapter: node({ mode: 'standalone' })
 });

@@ -353,25 +353,21 @@ function fill(template: string, values: Record<string, string[]>): string {
 async function sendMail(data: Record<string, string>, replyTo: string, values: Record<string, string[]>): Promise<void> {
   const subject = fill(SUBJECT, values);
   const text = asText(data);
-  const key = env("CLOUDFLARE_EMAIL_TOKEN");
-  if (!key) throw new Error('CLOUDFLARE_EMAIL_TOKEN is not set');
-  const account = env("CLOUDFLARE_EMAIL_ACCOUNT_ID");
-  if (!account) throw new Error('CLOUDFLARE_EMAIL_ACCOUNT_ID is not set');
-  const res = await fetch('https://api.cloudflare.com/client/v4/accounts/' + encodeURIComponent(account) + '/email/sending/send', {
-    method: 'POST',
-    headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' },
-    body: JSON.stringify({
-      to: "info@circusdrome.nl",
-      from: FROM_NAME ? { address: FROM_EMAIL, name: FROM_NAME } : FROM_EMAIL,
-      subject,
-      text,
-      ...(replyTo ? { reply_to: replyTo } : {}),
-    }),
+  const url = env("SMTP_URL");
+  if (!url) throw new Error('SMTP_URL is not set');
+  /* The specifier is a variable on purpose: a bare 'nodemailer' would make
+     this file fail to typecheck in a project that has not installed it, and
+     the whole point of importing it here is that it may not be there. */
+  const pkg = 'nodemailer';
+  const mod = await import(/* @vite-ignore */ pkg).catch(() => null) as { createTransport?: (u: string) => { sendMail: (m: unknown) => Promise<unknown> } } | null;
+  if (!mod?.createTransport) throw new Error('nodemailer is not installed — npm i nodemailer');
+  await mod.createTransport(url).sendMail({
+    to: "info@circusdrome.nl",
+    from: FROM,
+    subject,
+    text,
+    ...(replyTo ? { replyTo } : {}),
   });
-  if (!res.ok) throw new Error('Cloudflare Email answered ' + res.status + ': ' + (await res.text()).slice(0, 200));
-  const sent = await res.json().catch(() => null) as { success?: boolean; result?: { permanent_bounces?: string[]; suppressed_recipients?: string[] } } | null;
-  const lost = [...(sent?.result?.permanent_bounces ?? []), ...(sent?.result?.suppressed_recipients ?? [])];
-  if (sent?.success === false || lost.length) throw new Error('Cloudflare Email did not deliver' + (lost.length ? ' to ' + lost.join(', ') : ''));
 }
 
 export const POST: APIRoute = async ({ request }) => {

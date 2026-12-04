@@ -369,3 +369,9 @@ Engels, Duits, Frans en Spaans (machinevertaling, nog na te kijken). Geen noinde
 - **404** (4 december 2026): pagina "niet-gevonden" is de foutpagina (site.notFound): "De karavaan is
   doorgetrokken" over de karavaanfoto, met een Engelse regel en knoppen naar homepage, voorstellingen en
   speellijst. De privacyverklaring staat als privacypagina in site.legal.
+- **Hosting: xCloud, Node.js** (4 december 2026): de site draait op xCloud als Node.js-site (SSR Node process)
+  met @astrojs/node (standalone): de pagina's zijn vooraf gebouwd, alleen het formulier (/api/forms/form-boeken)
+  draait op de server. Start: `npm run start` (node ./dist/server/entry.mjs), poort via PORT. Het formulier
+  mailt via SMTP (nodemailer); de inloggegevens staan als SMTP_URL in de omgeving van de site in xCloud, nooit
+  in de repo. Bij het bouwen is EMDASH_TOKEN nodig (of SITEREAL_ALLOW_SNAPSHOT=1 om met de laatste snapshot te
+  bouwen). Cloudflare (adapter, wrangler) is eruit.

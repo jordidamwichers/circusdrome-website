@@ -208,11 +208,12 @@
     "description": "Illusie, verrassing en humor, met een knipoog naar de nostalgische circuskunst — sinds 2008 trekt Circusdrome langs festivals in binnen- en buitenland.",
     "ogImage": "/images/karavaan-festival.jpg",
     "hosting": {
+      "target": "node",
+      "how": "git",
       "actions": {
         "github": true,
         "host": false
       },
-      "how": "git",
       "link": {
         "host": "cloudflare",
         "account": {
@@ -11607,20 +11608,6 @@
               "sent": "Thank you! Douwe has received your programme and will send you a proposal as soon as possible.",
               "failed": "Something went wrong while sending. Please try again, or email us at info@circusdrome.nl.",
               "closed": "Requests through the form aren’t possible right now. Please email us at info@circusdrome.nl."
-            },
-            "marks": {
-              "sent": {
-                "from": "0xwiqw31",
-                "by": "machine"
-              },
-              "failed": {
-                "from": "1hgdgmc0",
-                "by": "machine"
-              },
-              "closed": {
-                "from": "08tve8a0",
-                "by": "machine"
-              }
             }
           },
           "de": {
@@ -11628,20 +11615,6 @@
               "sent": "Danke! Douwe hat dein Programm erhalten und schickt dir so schnell wie möglich ein Angebot.",
               "failed": "Beim Senden ist etwas schiefgegangen. Versuche es erneut oder schreib uns an info@circusdrome.nl.",
               "closed": "Anfragen über das Formular sind derzeit nicht möglich. Schreib uns an info@circusdrome.nl."
-            },
-            "marks": {
-              "sent": {
-                "from": "0xwiqw31",
-                "by": "machine"
-              },
-              "failed": {
-                "from": "1hgdgmc0",
-                "by": "machine"
-              },
-              "closed": {
-                "from": "08tve8a0",
-                "by": "machine"
-              }
             }
           },
           "fr": {
@@ -11649,20 +11622,6 @@
               "sent": "Merci ! Douwe a bien reçu votre programme et vous enverra une proposition au plus vite.",
               "failed": "Une erreur s’est produite lors de l’envoi. Réessayez, ou écrivez-nous à info@circusdrome.nl.",
               "closed": "Les demandes via le formulaire ne sont pas possibles pour le moment. Écrivez-nous à info@circusdrome.nl."
-            },
-            "marks": {
-              "sent": {
-                "from": "0xwiqw31",
-                "by": "machine"
-              },
-              "failed": {
-                "from": "1hgdgmc0",
-                "by": "machine"
-              },
-              "closed": {
-                "from": "08tve8a0",
-                "by": "machine"
-              }
             }
           },
           "es": {
@@ -11670,27 +11629,13 @@
               "sent": "¡Gracias! Douwe ha recibido tu programa y te enviará una propuesta lo antes posible.",
               "failed": "Algo salió mal al enviar. Inténtalo de nuevo o escríbenos a info@circusdrome.nl.",
               "closed": "En este momento no es posible enviar solicitudes por el formulario. Escríbenos a info@circusdrome.nl."
-            },
-            "marks": {
-              "sent": {
-                "from": "0xwiqw31",
-                "by": "machine"
-              },
-              "failed": {
-                "from": "1hgdgmc0",
-                "by": "machine"
-              },
-              "closed": {
-                "from": "08tve8a0",
-                "by": "machine"
-              }
             }
           }
         }
       }
     ],
     "mail": {
-      "transport": "cloudflare"
+      "transport": "smtp"
     }
   },
   "snippets": [
@@ -34291,7 +34236,7 @@
     "src/layouts/Template404Layout.astro": "ae088b9e70092dc2",
     "src/pages/[...emdashPages].astro": "ce289670d2dc33f1",
     "src/pages/404.astro": "3fa1d3fde441218b",
-    "src/pages/api/forms/form-boeken.ts": "5274d4412ce3fd23",
+    "src/pages/api/forms/form-boeken.ts": "1e6c556690c2eaa1",
     "src/pages/boeken.astro": "b16c1dfad54d2b75",
     "src/pages/contact.astro": "b732cff229103f5f",
     "src/pages/de/[...emdashPages].astro": "8d1165f404217fbd",

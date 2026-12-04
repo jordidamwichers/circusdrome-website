@@ -9,12 +9,12 @@
     "preview": "astro preview",
     "astro": "astro",
     "prebuild": "node scripts/sources.mjs",
-    "generate-types": "wrangler types"
+    "start": "node ./dist/server/entry.mjs"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.9",
+    "@astrojs/node": "^11.1.15",
     "astro": "^7.4.2",
     "gsap": "^3.15.1",
-    "wrangler": "^4.167.0"
+    "nodemailer": "^10.6.3"
   }
 }
