@@ -1428,6 +1428,199 @@
         },
         {
           "tag": "section",
+          "name": "Speeldagen",
+          "classes": [
+            "show-agenda"
+          ],
+          "attrs": {
+            "builder-data-element": "section"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "name": "container",
+              "classes": [
+                "show-agenda__container"
+              ],
+              "attrs": {
+                "builder-data-element": "container"
+              },
+              "children": [
+                {
+                  "tag": "loop",
+                  "name": "Speellijst",
+                  "attrs": {
+                    "builder-data-element": "loop"
+                  },
+                  "loop": {
+                    "source": "api",
+                    "api": "src-speellijst-overzicht",
+                    "apiSlug": "speellijst-overzicht",
+                    "itemName": "komend",
+                    "where": {
+                      "groep": "komend"
+                    }
+                  },
+                  "children": [
+                    {
+                      "tag": "div",
+                      "name": "inhoud",
+                      "classes": [
+                        "show-agenda__inhoud"
+                      ],
+                      "attrs": {
+                        "builder-data-element": "div"
+                      },
+                      "children": [
+                        {
+                          "tag": "div",
+                          "name": "kop",
+                          "classes": [
+                            "show-agenda__kop"
+                          ],
+                          "attrs": {
+                            "builder-data-element": "div"
+                          },
+                          "children": [
+                            {
+                              "tag": "p",
+                              "name": "label",
+                              "classes": [
+                                "show-agenda__label",
+                                "eyebrow"
+                              ],
+                              "attrs": {
+                                "builder-data-element": "text",
+                                "data-motion": "fade"
+                              },
+                              "text": "Speellijst",
+                              "id": "p-mx8ypsa9-1195"
+                            },
+                            {
+                              "tag": "h2",
+                              "name": "titel komend",
+                              "classes": [
+                                "show-agenda__titel",
+                                "display-title"
+                              ],
+                              "attrs": {
+                                "builder-data-element": "heading",
+                                "data-motion": "rise"
+                              },
+                              "cond": {
+                                "mode": "custom",
+                                "expr": "(komend.items ?? []).some((g) => g.showId === (props.entry.translationGroup || props.entry.id))"
+                              },
+                              "text": "Binnenkort te zien",
+                              "id": "h2-mx8ypsa9-1196"
+                            },
+                            {
+                              "tag": "h2",
+                              "name": "titel onlangs",
+                              "classes": [
+                                "show-agenda__titel",
+                                "display-title"
+                              ],
+                              "attrs": {
+                                "builder-data-element": "heading",
+                                "data-motion": "rise"
+                              },
+                              "cond": {
+                                "mode": "custom",
+                                "expr": "!(komend.items ?? []).some((g) => g.showId === (props.entry.translationGroup || props.entry.id))"
+                              },
+                              "text": "Onlangs gespeeld",
+                              "id": "h2-mx8ypsa9-1197"
+                            }
+                          ],
+                          "id": "div-mx8ypsa9-1194"
+                        },
+                        {
+                          "tag": "div",
+                          "name": "lijst en link",
+                          "classes": [
+                            "show-agenda__rechts"
+                          ],
+                          "attrs": {
+                            "builder-data-element": "div"
+                          },
+                          "children": [
+                            {
+                              "tag": "ul",
+                              "name": "speeldagen",
+                              "classes": [
+                                "show-agenda__lijst"
+                              ],
+                              "attrs": {
+                                "builder-data-element": "div",
+                                "role": "list",
+                                "data-motion": "rise"
+                              },
+                              "children": [
+                                {
+                                  "tag": "loop",
+                                  "name": "Speeldagen van deze voorstelling",
+                                  "attrs": {
+                                    "builder-data-element": "loop"
+                                  },
+                                  "loop": {
+                                    "source": "custom",
+                                    "itemName": "speeldag",
+                                    "custom": "(() => { const l = Astro.url.pathname.split('/')[1]; const taal = ['en', 'de', 'fr', 'es'].includes(l) ? l : 'nl'; const lijst = (taal === 'nl' ? '' : '/' + taal) + '/speellijst'; const id = props.entry.translationGroup || props.entry.id; const eigen = (komend.items ?? []).filter((g) => g.showId === id); const bron = eigen.length ? eigen : (komend.recent ?? []).filter((g) => g.showId === id && !g.optie); return bron.slice(0, 3).map((g) => ({ key: g.id, start: g.start, dag: g.dag, month: g.maand?.[taal] ?? g.maand?.nl, when: g.datum?.[taal] ?? g.datum?.nl, evenement: g.evenement, website: g.website, plaats: g.plaats, vlag: g.vlag, land: g.land, country: g.landnaam?.[taal] ?? g.landnaam?.nl, optie: g.optie, dagen: g.dagen, voorstelling: g.voorstelling, href: '', lijst })); })()"
+                                  },
+                                  "children": [
+                                    {
+                                      "tag": "GigRow",
+                                      "name": "speeldag",
+                                      "component": "cmp-gigrow",
+                                      "attrs": {
+                                        "builder-data-element": "div"
+                                      },
+                                      "props": {
+                                        "gig": "{speeldag}"
+                                      },
+                                      "id": "GigRow-mx8ypsa9-1201"
+                                    }
+                                  ],
+                                  "id": "loop-mx8ypsa9-1200"
+                                }
+                              ],
+                              "id": "ul-mx8ypsa9-1199"
+                            },
+                            {
+                              "tag": "a",
+                              "name": "speellijst",
+                              "classes": [
+                                "show-agenda__link",
+                                "btn",
+                                "btn--white",
+                                "btn--text",
+                                "onderlijn"
+                              ],
+                              "attrs": {
+                                "builder-data-element": "button",
+                                "href": "/speellijst"
+                              },
+                              "text": "Bekijk de hele speellijst",
+                              "id": "a-mx8ypsa9-1202"
+                            }
+                          ],
+                          "id": "div-mx8ypsa9-1198"
+                        }
+                      ],
+                      "id": "div-mx8ypsa9-1193"
+                    }
+                  ],
+                  "id": "loop-mx8ypsa9-1192"
+                }
+              ],
+              "id": "div-mx8ypsa9-1191"
+            }
+          ],
+          "id": "section-mx8ypsa9-1190"
+        },
+        {
+          "tag": "section",
           "classes": [
             "show-others"
           ],
@@ -1749,6 +1942,38 @@
             {
               "selector": ".show-others__item",
               "css": "/* No box of its own: the card inside is the grid cell, and the current show leaves no gap. */\ndisplay: contents;"
+            },
+            {
+              "selector": ".show-agenda",
+              "css": "/* Where this show plays next, three dates in the rows of the tour list; a show with nothing planned shows where it played last (\"Onlangs gespeeld\"). Heading on the left, the dates and the link to the whole list on the right. */\n--heading-color: var(--white);\n--text-color: var(--white-70);\npadding-inline: var(--site-padding);\npadding-block: var(--section-space-m) var(--section-space-l);\nbackground: var(--neutral);\ncolor: var(--white);\nborder-block-start: var(--border-width) solid var(--white-10);"
+            },
+            {
+              "selector": ".show-agenda__inhoud",
+              "css": "display: grid;\ngrid-template-columns: minmax(0, 1fr) minmax(0, 2fr);\nalign-items: start;\ngap: var(--space-l) var(--space-xxl);\n\n@media (max-width: 56.25rem) {\n  grid-template-columns: minmax(0, 1fr);\n}"
+            },
+            {
+              "selector": ".show-agenda__kop",
+              "css": "display: flex;\nflex-direction: column;\nalign-items: flex-start;\ngap: var(--space-s);"
+            },
+            {
+              "selector": ".show-agenda__label",
+              "css": "color: var(--white-60);"
+            },
+            {
+              "selector": ".show-agenda__titel",
+              "css": "margin: 0;\nfont-size: var(--display-3);\ncolor: var(--k-inkt);"
+            },
+            {
+              "selector": ".show-agenda__rechts",
+              "css": "display: flex;\nflex-direction: column;\nalign-items: flex-start;\ngap: var(--space-m);"
+            },
+            {
+              "selector": ".show-agenda__lijst",
+              "css": "align-self: stretch;\nmargin: 0;\npadding: 0;\nlist-style: none;\nborder-block-start: var(--border-width) solid var(--white-10);"
+            },
+            {
+              "selector": ".show-agenda__link",
+              "css": "--btn-text-color-hover: var(--secondary);"
             }
           ]
         }
@@ -1986,6 +2211,42 @@
                   "by": "machine"
                 }
               }
+            },
+            "p-mx8ypsa9-1195": {
+              "text": "Tour dates",
+              "marks": {
+                "text": {
+                  "from": "0031nnh0",
+                  "by": "machine"
+                }
+              }
+            },
+            "h2-mx8ypsa9-1196": {
+              "text": "Coming soon",
+              "marks": {
+                "text": {
+                  "from": "1bi7byp1",
+                  "by": "machine"
+                }
+              }
+            },
+            "h2-mx8ypsa9-1197": {
+              "text": "Recently played",
+              "marks": {
+                "text": {
+                  "from": "10wz41f1",
+                  "by": "machine"
+                }
+              }
+            },
+            "a-mx8ypsa9-1202": {
+              "text": "See all tour dates",
+              "marks": {
+                "text": {
+                  "from": "0a0pq7u0",
+                  "by": "machine"
+                }
+              }
             }
           }
         },
@@ -2216,6 +2477,42 @@
               "marks": {
                 "prop:title": {
                   "from": "1fkibin1",
+                  "by": "machine"
+                }
+              }
+            },
+            "p-mx8ypsa9-1195": {
+              "text": "Tourdaten",
+              "marks": {
+                "text": {
+                  "from": "0031nnh0",
+                  "by": "machine"
+                }
+              }
+            },
+            "h2-mx8ypsa9-1196": {
+              "text": "Demnächst zu sehen",
+              "marks": {
+                "text": {
+                  "from": "1bi7byp1",
+                  "by": "machine"
+                }
+              }
+            },
+            "h2-mx8ypsa9-1197": {
+              "text": "Zuletzt gespielt",
+              "marks": {
+                "text": {
+                  "from": "10wz41f1",
+                  "by": "machine"
+                }
+              }
+            },
+            "a-mx8ypsa9-1202": {
+              "text": "Alle Tourdaten ansehen",
+              "marks": {
+                "text": {
+                  "from": "0a0pq7u0",
                   "by": "machine"
                 }
               }
@@ -2452,6 +2749,42 @@
                   "by": "machine"
                 }
               }
+            },
+            "p-mx8ypsa9-1195": {
+              "text": "Tournée",
+              "marks": {
+                "text": {
+                  "from": "0031nnh0",
+                  "by": "machine"
+                }
+              }
+            },
+            "h2-mx8ypsa9-1196": {
+              "text": "Bientôt à voir",
+              "marks": {
+                "text": {
+                  "from": "1bi7byp1",
+                  "by": "machine"
+                }
+              }
+            },
+            "h2-mx8ypsa9-1197": {
+              "text": "Joué récemment",
+              "marks": {
+                "text": {
+                  "from": "10wz41f1",
+                  "by": "machine"
+                }
+              }
+            },
+            "a-mx8ypsa9-1202": {
+              "text": "Voir toute la tournée",
+              "marks": {
+                "text": {
+                  "from": "0a0pq7u0",
+                  "by": "machine"
+                }
+              }
             }
           }
         },
@@ -2664,6 +2997,42 @@
               "marks": {
                 "prop:title": {
                   "from": "1fkibin1",
+                  "by": "machine"
+                }
+              }
+            },
+            "p-mx8ypsa9-1195": {
+              "text": "Gira",
+              "marks": {
+                "text": {
+                  "from": "0031nnh0",
+                  "by": "machine"
+                }
+              }
+            },
+            "h2-mx8ypsa9-1196": {
+              "text": "Próximamente",
+              "marks": {
+                "text": {
+                  "from": "1bi7byp1",
+                  "by": "machine"
+                }
+              }
+            },
+            "h2-mx8ypsa9-1197": {
+              "text": "Últimas funciones",
+              "marks": {
+                "text": {
+                  "from": "10wz41f1",
+                  "by": "machine"
+                }
+              }
+            },
+            "a-mx8ypsa9-1202": {
+              "text": "Ver toda la gira",
+              "marks": {
+                "text": {
+                  "from": "0a0pq7u0",
                   "by": "machine"
                 }
               }
@@ -15487,7 +15856,7 @@
       "slug": "speellijst-overzicht",
       "kind": "code",
       "url": "",
-      "code": "/* Boekingen gekoppeld aan evenementen (plaats, land, website) en voorstellingen (adres per taal), gesplitst in komend en een archief per jaar. Datums en landnamen in elke taal van de site.\n   Een boeking zonder gekoppelde voorstelling (voorstellingen die niet meer gespeeld worden, zoals Davido's Circustheater en De Clown, en presentaties als \"Circusdrome\") krijgt de naam uit haar titel, \"Voorstelling – Evenement\", zonder link.\n   De stats-rij telt ook het aantal voorstellingen; Ensemble telt niet mee, want dat is een bundel van voorstellingen.\n   De stats-rij geeft ook de kortste en langste duur en het kleinste en grootste publiek van de voorstellingen (Ensemble niet), voor de afsluiter onder elke pagina.\n   De terug-rij geeft de festivals die we als referentie tonen op de boekingspagina (gekozen door Circusdrome, 3 december 2026), elk met in hoeveel verschillende jaren ze ons boekten (opties tellen niet).\n   Het resultaat wordt 10 minuten onthouden: de dev-server en de editor vragen anders bij elke weergave alle 406 boekingen opnieuw op (~90 s). Een build vraagt ze één keer. */\nconst CACHE = '__circusdromeSpeellijstOverzicht10';\nconst TTL = 10 * 60_000;\nconst held = globalThis[CACHE];\nif (held && Date.now() - held.at < TTL) return held.promise;\n\nconst build = async () => {\n  let mods;\n  try {\n    mods = await Promise.all([import('./emdash-speellijst.js'), import('./emdash-evenementen.js'), import('./emdash-voorstellingen.js')]);\n  } catch {\n    /* the editor's preview runs this from elsewhere: ask the same modules by their place in the project */\n    const base = 'file://' + process.cwd() + '/src/data/sources/';\n    mods = await Promise.all(['emdash-speellijst', 'emdash-evenementen', 'emdash-voorstellingen'].map((n) => import(/* @vite-ignore */ base + n + '.js')));\n  }\n  const [{ emdashSpeellijst }, { emdashEvenementen }, { emdashVoorstellingen }] = mods;\n  const [boekingen, evenementen, voorstellingen] = await Promise.all([emdashSpeellijst(), emdashEvenementen(), emdashVoorstellingen()]);\n  const plekOf = new Map(evenementen.map((e) => [e.id, e]));\n  const showOf = new Map(voorstellingen.map((v) => [v.id, v]));\n  const LANGS = ['nl', 'en', 'de', 'fr', 'es'];\n  const each = (fn) => Object.fromEntries(LANGS.map((l) => [l, fn(l)]));\n  const longDate = each((l) => new Intl.DateTimeFormat(l, { dateStyle: 'long', timeZone: 'UTC' }));\n  const shortMonth = each((l) => new Intl.DateTimeFormat(l, { month: 'short', timeZone: 'UTC' }));\n  const regionName = each((l) => { try { return new Intl.DisplayNames([l], { type: 'region' }); } catch { return null; } });\n  const FLAGS = new Set(['at', 'be', 'ch', 'cz', 'de', 'dk', 'es', 'fr', 'gb', 'ie', 'it', 'lu', 'nl', 'no', 'pl', 'pt', 'se', 'us']);\n  /* The show a booking's title names: the part before the dash, \"Davido's Circustheater – Camping de Wereld\". */\n  const naamUitTitel = (titel) => String(titel || '').split(/\\s+[–—-]\\s+/)[0].trim();\n  const today = new Date();\n  today.setUTCHours(0, 0, 0, 0);\n  const DAY = 86400000;\n  const rows = boekingen.filter((b) => b.start).map((b) => {\n    const s = new Date(b.start);\n    const e = b.einde ? new Date(b.einde) : null;\n    const plek = plekOf.get(b.evenement?.id) || {};\n    const show = showOf.get(b.voorstelling?.id) || {};\n    const sameDay = !e || e.toISOString().slice(0, 10) === s.toISOString().slice(0, 10);\n    const dagen = sameDay ? 1 : Math.round((Date.UTC(e.getUTCFullYear(), e.getUTCMonth(), e.getUTCDate()) - Date.UTC(s.getUTCFullYear(), s.getUTCMonth(), s.getUTCDate())) / DAY) + 1;\n    const land = String(plek.land || '').toLowerCase();\n    const website = String(plek.url_field || plek.url || '').trim();\n    return {\n      id: b.id,\n      start: b.start,\n      jaar: String(s.getUTCFullYear()),\n      dag: String(s.getUTCDate()),\n      dagen: String(Math.min(dagen, 3)),\n      speeldagen: dagen,\n      maand: each((l) => shortMonth[l].format(s).replace(/\\.$/, '')),\n      datum: each((l) => (sameDay ? longDate[l].format(s) : longDate[l].formatRange(s, e))),\n      voorstelling: show.title || b.voorstelling?.title || naamUitTitel(b.title),\n      urls: show.urls || (show.url ? { nl: show.url } : {}),\n      evenement: plek.title || b.evenement?.title || '',\n      website: /^https?:\\/\\//i.test(website) ? website : '',\n      plaats: plek.plaats || '',\n      land: land.toUpperCase(),\n      vlag: FLAGS.has(land) ? '/images/flags/' + land + '.svg' : '',\n      landnaam: each((l) => (land && regionName[l] ? regionName[l].of(land.toUpperCase()) : land.toUpperCase())),\n      optie: !!b.optie,\n      komend: (e || s) >= today,\n    };\n  }).sort((a, b) => a.start.localeCompare(b.start));\n  /* Counts are play days: every day of a booking, and a day at one festival counts once however many shows were played there that day. */\n  const som = (list) => {\n    const days = new Set();\n    for (const r of list) {\n      const t0 = Date.parse(String(r.start).slice(0, 10));\n      for (let i = 0; i < r.speeldagen; i++) days.add(new Date(t0 + i * DAY).toISOString().slice(0, 10) + '|' + r.evenement + '|' + r.plaats);\n    }\n    return String(days.size);\n  };\n  /* Shows on the repertoire, without bundles of shows (Ensemble). */\n  const BUNDELS = new Set(['ensemble']);\n  const losse = voorstellingen.filter((v) => !BUNDELS.has(String(v.slug || '').toLowerCase()));\n  const aantalVoorstellingen = String(losse.length);\n  /* Shortest and longest show, smallest and largest audience at once: what a programmer asks first. */\n  const bereik = (k) => { const a = losse.map((v) => Number(v[k])).filter((n) => n > 0); return a.length ? [String(Math.min(...a)), String(Math.max(...a))] : ['', '']; };\n  const [duurMin, duurMax] = bereik('duur');\n  const [pubMin, pubMax] = bereik('capaciteit');\n  /* Festivals that ask us back, as references on the booking page: the ones Circusdrome chose, by their names in EmDash,\n     each with the number of different years it booked us (options do not count). One festival can have had several names\n     over the years, or be in EmDash twice: those names count together, under the name it has now. Most years first.\n     The festival in Amiens was Fete dans la ville and La Rue est a Amiens, and is Tentaculaires today (twice in EmDash).\n     \"Festival de Magia\" in Leon is Leon vive la Magia under a wrong name (Circusdrome, 3 December 2026). */\n  const REFERENTIES = [\n    { namen: ['olala'] },\n    { namen: ['fête dans la ville', 'la rue est à amiens', 'les tentaculaires', 'tentaculaires'], toon: 'Tentaculaires' },\n    { namen: ['noorderzon'] },\n    { namen: ['sint rosa festival'] },\n    { namen: ['cir&co'] },\n    { namen: ['león vive la magia', 'festival de magia'], toon: 'León vive la Magia' },\n    { namen: ['sinksen'] },\n    { namen: ['theater aan twater'] },\n  ];\n  const trouw = new Map();\n  for (const r of rows) {\n    if (!r.evenement || r.optie) continue;\n    const key = r.evenement.toLowerCase();\n    const f = trouw.get(key) || { id: key, evenement: r.evenement, plaats: r.plaats, land: r.land, vlag: r.vlag, landnaam: r.landnaam, website: r.website, inJaren: new Set() };\n    f.inJaren.add(r.jaar);\n    if (!f.website && r.website) f.website = r.website;\n    trouw.set(key, f);\n  }\n  const terug = REFERENTIES\n    .map(({ namen, toon }) => {\n      const delen = namen.map((n) => trouw.get(n)).filter(Boolean);\n      if (!delen.length) return null;\n      const { inJaren, ...eerste } = delen[0];\n      const alleJaren = new Set(delen.flatMap((d) => [...d.inJaren]));\n      return { ...eerste, evenement: toon || eerste.evenement, website: delen.map((d) => d.website).find(Boolean) || '', jaren: String(alleJaren.size) };\n    })\n    .filter(Boolean)\n    .sort((a, b) => Number(b.jaren) - Number(a.jaren));\n  const komend = rows.filter((r) => r.komend);\n  const voorbij = rows.filter((r) => !r.komend).reverse();\n  const jaren = [...new Set(voorbij.map((r) => r.jaar))];\n  const leeg = { duurMin: '', duurMax: '', pubMin: '', pubMax: '' };\n  return [\n    { groep: 'stats', titel: '', aantal: som(rows), festivals: String(new Set(rows.map((r) => r.evenement + '|' + r.plaats)).size), landen: String(new Set(rows.map((r) => r.land).filter(Boolean)).size), sinds: rows[0]?.jaar || '', voorstellingen: aantalVoorstellingen, duurMin, duurMax, pubMin, pubMax, items: [] },\n    { groep: 'terug', titel: '', aantal: String(terug.length), festivals: '', landen: '', sinds: '', voorstellingen: '', ...leeg, items: terug },\n    { groep: 'komend', titel: '', aantal: som(komend), festivals: '', landen: '', sinds: '', voorstellingen: '', ...leeg, items: komend },\n    ...jaren.map((j) => { const items = voorbij.filter((r) => r.jaar === j); return { groep: 'archief', titel: j, aantal: som(items), festivals: '', landen: '', sinds: '', voorstellingen: '', ...leeg, items }; }),\n  ];\n};\n\nconst promise = build();\nglobalThis[CACHE] = { at: Date.now(), promise };\npromise.catch(() => { if (globalThis[CACHE]?.promise === promise) delete globalThis[CACHE]; });\nreturn promise;",
+      "code": "/* Boekingen gekoppeld aan evenementen (plaats, land, website) en voorstellingen (adres per taal), gesplitst in komend en een archief per jaar. Datums en landnamen in elke taal van de site.\n   Een boeking zonder gekoppelde voorstelling (voorstellingen die niet meer gespeeld worden, zoals Davido's Circustheater en De Clown, en presentaties als \"Circusdrome\") krijgt de naam uit haar titel, \"Voorstelling – Evenement\", zonder link.\n   Elke speeldag heeft showId: het id van de Nederlandse voorstelling (translationGroup, in elke taal hetzelfde), zodat een voorstellingspagina in elke taal haar eigen komende speeldagen kan tonen.\n   De komend-rij heeft ook recent: alle gespeelde speeldagen, nieuwste eerst, voor een voorstelling zonder komende speeldagen (\"Onlangs gespeeld\").\n   De stats-rij telt ook het aantal voorstellingen; Ensemble telt niet mee, want dat is een bundel van voorstellingen.\n   De stats-rij geeft ook de kortste en langste duur en het kleinste en grootste publiek van de voorstellingen (Ensemble niet), voor de afsluiter onder elke pagina.\n   De terug-rij geeft de festivals die we als referentie tonen op de boekingspagina (gekozen door Circusdrome, 3 december 2026), elk met in hoeveel verschillende jaren ze ons boekten (opties tellen niet).\n   Het resultaat wordt 10 minuten onthouden: de dev-server en de editor vragen anders bij elke weergave alle 406 boekingen opnieuw op (~90 s). Een build vraagt ze één keer. */\nconst CACHE = '__circusdromeSpeellijstOverzicht12';\nconst TTL = 10 * 60_000;\nconst held = globalThis[CACHE];\nif (held && Date.now() - held.at < TTL) return held.promise;\n\nconst build = async () => {\n  let mods;\n  try {\n    mods = await Promise.all([import('./emdash-speellijst.js'), import('./emdash-evenementen.js'), import('./emdash-voorstellingen.js')]);\n  } catch {\n    /* the editor's preview runs this from elsewhere: ask the same modules by their place in the project */\n    const base = 'file://' + process.cwd() + '/src/data/sources/';\n    mods = await Promise.all(['emdash-speellijst', 'emdash-evenementen', 'emdash-voorstellingen'].map((n) => import(/* @vite-ignore */ base + n + '.js')));\n  }\n  const [{ emdashSpeellijst }, { emdashEvenementen }, { emdashVoorstellingen }] = mods;\n  const [boekingen, evenementen, voorstellingen] = await Promise.all([emdashSpeellijst(), emdashEvenementen(), emdashVoorstellingen()]);\n  const plekOf = new Map(evenementen.map((e) => [e.id, e]));\n  const showOf = new Map(voorstellingen.map((v) => [v.id, v]));\n  const LANGS = ['nl', 'en', 'de', 'fr', 'es'];\n  const each = (fn) => Object.fromEntries(LANGS.map((l) => [l, fn(l)]));\n  const longDate = each((l) => new Intl.DateTimeFormat(l, { dateStyle: 'long', timeZone: 'UTC' }));\n  const shortMonth = each((l) => new Intl.DateTimeFormat(l, { month: 'short', timeZone: 'UTC' }));\n  const regionName = each((l) => { try { return new Intl.DisplayNames([l], { type: 'region' }); } catch { return null; } });\n  const FLAGS = new Set(['at', 'be', 'ch', 'cz', 'de', 'dk', 'es', 'fr', 'gb', 'ie', 'it', 'lu', 'nl', 'no', 'pl', 'pt', 'se', 'us']);\n  /* The show a booking's title names: the part before the dash, \"Davido's Circustheater – Camping de Wereld\". */\n  const naamUitTitel = (titel) => String(titel || '').split(/\\s+[–—-]\\s+/)[0].trim();\n  const today = new Date();\n  today.setUTCHours(0, 0, 0, 0);\n  const DAY = 86400000;\n  const rows = boekingen.filter((b) => b.start).map((b) => {\n    const s = new Date(b.start);\n    const e = b.einde ? new Date(b.einde) : null;\n    const plek = plekOf.get(b.evenement?.id) || {};\n    const show = showOf.get(b.voorstelling?.id) || {};\n    const sameDay = !e || e.toISOString().slice(0, 10) === s.toISOString().slice(0, 10);\n    const dagen = sameDay ? 1 : Math.round((Date.UTC(e.getUTCFullYear(), e.getUTCMonth(), e.getUTCDate()) - Date.UTC(s.getUTCFullYear(), s.getUTCMonth(), s.getUTCDate())) / DAY) + 1;\n    const land = String(plek.land || '').toLowerCase();\n    const website = String(plek.url_field || plek.url || '').trim();\n    return {\n      id: b.id,\n      start: b.start,\n      jaar: String(s.getUTCFullYear()),\n      dag: String(s.getUTCDate()),\n      dagen: String(Math.min(dagen, 3)),\n      speeldagen: dagen,\n      maand: each((l) => shortMonth[l].format(s).replace(/\\.$/, '')),\n      datum: each((l) => (sameDay ? longDate[l].format(s) : longDate[l].formatRange(s, e))),\n      voorstelling: show.title || b.voorstelling?.title || naamUitTitel(b.title),\n      showId: show.translationGroup || show.id || '',\n      urls: show.urls || (show.url ? { nl: show.url } : {}),\n      evenement: plek.title || b.evenement?.title || '',\n      website: /^https?:\\/\\//i.test(website) ? website : '',\n      plaats: plek.plaats || '',\n      land: land.toUpperCase(),\n      vlag: FLAGS.has(land) ? '/images/flags/' + land + '.svg' : '',\n      landnaam: each((l) => (land && regionName[l] ? regionName[l].of(land.toUpperCase()) : land.toUpperCase())),\n      optie: !!b.optie,\n      komend: (e || s) >= today,\n    };\n  }).sort((a, b) => a.start.localeCompare(b.start));\n  /* Counts are play days: every day of a booking, and a day at one festival counts once however many shows were played there that day. */\n  const som = (list) => {\n    const days = new Set();\n    for (const r of list) {\n      const t0 = Date.parse(String(r.start).slice(0, 10));\n      for (let i = 0; i < r.speeldagen; i++) days.add(new Date(t0 + i * DAY).toISOString().slice(0, 10) + '|' + r.evenement + '|' + r.plaats);\n    }\n    return String(days.size);\n  };\n  /* Shows on the repertoire, without bundles of shows (Ensemble). */\n  const BUNDELS = new Set(['ensemble']);\n  const losse = voorstellingen.filter((v) => !BUNDELS.has(String(v.slug || '').toLowerCase()));\n  const aantalVoorstellingen = String(losse.length);\n  /* Shortest and longest show, smallest and largest audience at once: what a programmer asks first. */\n  const bereik = (k) => { const a = losse.map((v) => Number(v[k])).filter((n) => n > 0); return a.length ? [String(Math.min(...a)), String(Math.max(...a))] : ['', '']; };\n  const [duurMin, duurMax] = bereik('duur');\n  const [pubMin, pubMax] = bereik('capaciteit');\n  /* Festivals that ask us back, as references on the booking page: the ones Circusdrome chose, by their names in EmDash,\n     each with the number of different years it booked us (options do not count). One festival can have had several names\n     over the years, or be in EmDash twice: those names count together, under the name it has now. Most years first.\n     The festival in Amiens was Fete dans la ville and La Rue est a Amiens, and is Tentaculaires today (twice in EmDash).\n     \"Festival de Magia\" in Leon is Leon vive la Magia under a wrong name (Circusdrome, 3 December 2026). */\n  const REFERENTIES = [\n    { namen: ['olala'] },\n    { namen: ['fête dans la ville', 'la rue est à amiens', 'les tentaculaires', 'tentaculaires'], toon: 'Tentaculaires' },\n    { namen: ['noorderzon'] },\n    { namen: ['sint rosa festival'] },\n    { namen: ['cir&co'] },\n    { namen: ['león vive la magia', 'festival de magia'], toon: 'León vive la Magia' },\n    { namen: ['sinksen'] },\n    { namen: ['theater aan twater'] },\n  ];\n  const trouw = new Map();\n  for (const r of rows) {\n    if (!r.evenement || r.optie) continue;\n    const key = r.evenement.toLowerCase();\n    const f = trouw.get(key) || { id: key, evenement: r.evenement, plaats: r.plaats, land: r.land, vlag: r.vlag, landnaam: r.landnaam, website: r.website, inJaren: new Set() };\n    f.inJaren.add(r.jaar);\n    if (!f.website && r.website) f.website = r.website;\n    trouw.set(key, f);\n  }\n  const terug = REFERENTIES\n    .map(({ namen, toon }) => {\n      const delen = namen.map((n) => trouw.get(n)).filter(Boolean);\n      if (!delen.length) return null;\n      const { inJaren, ...eerste } = delen[0];\n      const alleJaren = new Set(delen.flatMap((d) => [...d.inJaren]));\n      return { ...eerste, evenement: toon || eerste.evenement, website: delen.map((d) => d.website).find(Boolean) || '', jaren: String(alleJaren.size) };\n    })\n    .filter(Boolean)\n    .sort((a, b) => Number(b.jaren) - Number(a.jaren));\n  const komend = rows.filter((r) => r.komend);\n  const voorbij = rows.filter((r) => !r.komend).reverse();\n  const jaren = [...new Set(voorbij.map((r) => r.jaar))];\n  const leeg = { duurMin: '', duurMax: '', pubMin: '', pubMax: '' };\n  return [\n    { groep: 'stats', titel: '', aantal: som(rows), festivals: String(new Set(rows.map((r) => r.evenement + '|' + r.plaats)).size), landen: String(new Set(rows.map((r) => r.land).filter(Boolean)).size), sinds: rows[0]?.jaar || '', voorstellingen: aantalVoorstellingen, duurMin, duurMax, pubMin, pubMax, items: [] },\n    { groep: 'terug', titel: '', aantal: String(terug.length), festivals: '', landen: '', sinds: '', voorstellingen: '', ...leeg, items: terug },\n    { groep: 'komend', titel: '', aantal: som(komend), festivals: '', landen: '', sinds: '', voorstellingen: '', ...leeg, items: komend, recent: voorbij },\n    ...jaren.map((j) => { const items = voorbij.filter((r) => r.jaar === j); return { groep: 'archief', titel: j, aantal: som(items), festivals: '', landen: '', sinds: '', voorstellingen: '', ...leeg, items }; }),\n  ];\n};\n\nconst promise = build();\nglobalThis[CACHE] = { at: Date.now(), promise };\npromise.catch(() => { if (globalThis[CACHE]?.promise === promise) delete globalThis[CACHE]; });\nreturn promise;",
       "fields": [
         {
           "key": "groep",
@@ -15575,6 +15944,92 @@
             },
             {
               "key": "voorstelling",
+              "type": "text"
+            },
+            {
+              "key": "showId",
+              "type": "text"
+            },
+            {
+              "key": "urls",
+              "type": "object"
+            },
+            {
+              "key": "evenement",
+              "type": "text"
+            },
+            {
+              "key": "website",
+              "type": "url"
+            },
+            {
+              "key": "plaats",
+              "type": "text"
+            },
+            {
+              "key": "land",
+              "type": "text"
+            },
+            {
+              "key": "vlag",
+              "type": "image"
+            },
+            {
+              "key": "landnaam",
+              "type": "object"
+            },
+            {
+              "key": "optie",
+              "type": "boolean"
+            },
+            {
+              "key": "komend",
+              "type": "boolean"
+            }
+          ]
+        },
+        {
+          "key": "recent",
+          "type": "list",
+          "items": [
+            {
+              "key": "id",
+              "type": "text"
+            },
+            {
+              "key": "start",
+              "type": "date"
+            },
+            {
+              "key": "jaar",
+              "type": "text"
+            },
+            {
+              "key": "dag",
+              "type": "text"
+            },
+            {
+              "key": "dagen",
+              "type": "text"
+            },
+            {
+              "key": "speeldagen",
+              "type": "number"
+            },
+            {
+              "key": "maand",
+              "type": "object"
+            },
+            {
+              "key": "datum",
+              "type": "object"
+            },
+            {
+              "key": "voorstelling",
+              "type": "text"
+            },
+            {
+              "key": "showId",
               "type": "text"
             },
             {
@@ -34086,11 +34541,11 @@
     "src/components/RentalCard.en.astro": "c0ca16c4eba9a79b",
     "src/components/RentalCard.es.astro": "fc80159650a66882",
     "src/components/RentalCard.fr.astro": "3c3f61d3df91f9f8",
-    "src/components/ShowDetail.astro": "a66301d530deaf05",
-    "src/components/ShowDetail.de.astro": "159c9aa5501598df",
-    "src/components/ShowDetail.en.astro": "f63cecad83c00ad0",
-    "src/components/ShowDetail.es.astro": "3fc42948bee9bf8c",
-    "src/components/ShowDetail.fr.astro": "ac3a9e6a41787aba",
+    "src/components/ShowDetail.astro": "53a6397040695f90",
+    "src/components/ShowDetail.de.astro": "47652375e5e4a0c2",
+    "src/components/ShowDetail.en.astro": "a2f82af05218ecd8",
+    "src/components/ShowDetail.es.astro": "bc5061e5ef2ec1f5",
+    "src/components/ShowDetail.fr.astro": "bc99add95e39f0d5",
     "src/components/sitereal/Image.astro": "ae0fdd096a0df7bf",
     "src/components/sitereal/RichText.astro": "b8cd89e0644978ba",
     "src/components/snippets/DonkerVanafHetEersteBeeldSnippet.astro": "09b99e79b89c664f",
@@ -34122,7 +34577,7 @@
     "src/data/sources/emdash-voorstellingen.es.js": "1493d7c96d010732",
     "src/data/sources/emdash-voorstellingen.fr.js": "c971c7faaac9ac08",
     "src/data/sources/emdash-voorstellingen.js": "3227f792350b8a9f",
-    "src/data/sources/speellijst-overzicht.js": "41d9660c56123622",
+    "src/data/sources/speellijst-overzicht.js": "bf0e3a94b986784b",
     "src/data/verhuur.de.json": "71793c7e4acadb24",
     "src/data/verhuur.en.json": "5e578b2ee680e563",
     "src/data/verhuur.es.json": "0482825e5ef5fc6d",

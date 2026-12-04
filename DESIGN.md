@@ -413,3 +413,8 @@ Engels, Duits, Frans en Spaans (machinevertaling, nog na te kijken). Geen noinde
   en de tijden en IP's van aanmelding en bevestiging. Wie al ingeschreven is, krijgt geen mail en de melding "je staat
   al op de lijst". Code: src/lib/nieuwsbrief.ts, src/pages/api/nieuwsbrief.ts en src/pages/api/nieuwsbrief/bevestig.ts.
   Nodig: MAILCHIMP_API_KEY in de .env van de site in xCloud.
+- **Speeldagen op voorstellingspagina's** (4 december 2026): tussen de foto's en "Ontdek ook" staat een blok met de
+  eerstvolgende drie speeldagen van die voorstelling (dezelfde rijen als de speellijst, GigRow) en een link naar de hele
+  speellijst. Heeft een voorstelling niets gepland, dan heet het blok "Onlangs gespeeld" en toont het de laatste drie
+  gespeelde data (zonder opties). Koppeling per taal via showId in de bron Speellijst overzicht (het id van de
+  Nederlandse voorstelling, translationGroup), zodat ook vertaalde slugs (showtime-2) kloppen.

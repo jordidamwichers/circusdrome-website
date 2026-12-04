@@ -11,11 +11,13 @@
 async function ask() {
   /* Boekingen gekoppeld aan evenementen (plaats, land, website) en voorstellingen (adres per taal), gesplitst in komend en een archief per jaar. Datums en landnamen in elke taal van de site.
      Een boeking zonder gekoppelde voorstelling (voorstellingen die niet meer gespeeld worden, zoals Davido's Circustheater en De Clown, en presentaties als "Circusdrome") krijgt de naam uit haar titel, "Voorstelling – Evenement", zonder link.
+     Elke speeldag heeft showId: het id van de Nederlandse voorstelling (translationGroup, in elke taal hetzelfde), zodat een voorstellingspagina in elke taal haar eigen komende speeldagen kan tonen.
+     De komend-rij heeft ook recent: alle gespeelde speeldagen, nieuwste eerst, voor een voorstelling zonder komende speeldagen ("Onlangs gespeeld").
      De stats-rij telt ook het aantal voorstellingen; Ensemble telt niet mee, want dat is een bundel van voorstellingen.
      De stats-rij geeft ook de kortste en langste duur en het kleinste en grootste publiek van de voorstellingen (Ensemble niet), voor de afsluiter onder elke pagina.
      De terug-rij geeft de festivals die we als referentie tonen op de boekingspagina (gekozen door Circusdrome, 3 december 2026), elk met in hoeveel verschillende jaren ze ons boekten (opties tellen niet).
      Het resultaat wordt 10 minuten onthouden: de dev-server en de editor vragen anders bij elke weergave alle 406 boekingen opnieuw op (~90 s). Een build vraagt ze één keer. */
-  const CACHE = '__circusdromeSpeellijstOverzicht10';
+  const CACHE = '__circusdromeSpeellijstOverzicht12';
   const TTL = 10 * 60_000;
   const held = globalThis[CACHE];
   if (held && Date.now() - held.at < TTL) return held.promise;
@@ -63,6 +65,7 @@ async function ask() {
         maand: each((l) => shortMonth[l].format(s).replace(/\.$/, '')),
         datum: each((l) => (sameDay ? longDate[l].format(s) : longDate[l].formatRange(s, e))),
         voorstelling: show.title || b.voorstelling?.title || naamUitTitel(b.title),
+        showId: show.translationGroup || show.id || '',
         urls: show.urls || (show.url ? { nl: show.url } : {}),
         evenement: plek.title || b.evenement?.title || '',
         website: /^https?:\/\//i.test(website) ? website : '',
@@ -132,7 +135,7 @@ async function ask() {
     return [
       { groep: 'stats', titel: '', aantal: som(rows), festivals: String(new Set(rows.map((r) => r.evenement + '|' + r.plaats)).size), landen: String(new Set(rows.map((r) => r.land).filter(Boolean)).size), sinds: rows[0]?.jaar || '', voorstellingen: aantalVoorstellingen, duurMin, duurMax, pubMin, pubMax, items: [] },
       { groep: 'terug', titel: '', aantal: String(terug.length), festivals: '', landen: '', sinds: '', voorstellingen: '', ...leeg, items: terug },
-      { groep: 'komend', titel: '', aantal: som(komend), festivals: '', landen: '', sinds: '', voorstellingen: '', ...leeg, items: komend },
+      { groep: 'komend', titel: '', aantal: som(komend), festivals: '', landen: '', sinds: '', voorstellingen: '', ...leeg, items: komend, recent: voorbij },
       ...jaren.map((j) => { const items = voorbij.filter((r) => r.jaar === j); return { groep: 'archief', titel: j, aantal: som(items), festivals: '', landen: '', sinds: '', voorstellingen: '', ...leeg, items }; }),
     ];
   };
