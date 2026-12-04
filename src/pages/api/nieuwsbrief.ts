@@ -17,6 +17,8 @@ export const prerender = false;
 
 const LIJST = 'fc0dc18588';
 const TALEN = ['nl', 'en', 'de', 'fr', 'es'];
+/* The site's language as Mailchimp names it: plain "es" is Spanish (Mexico) there, Spain is "es_ES". */
+const MAILCHIMP_TAAL: Record<string, string> = { nl: 'nl', en: 'en', de: 'de', fr: 'fr', es: 'es_ES' };
 const EMAIL = /^[^@\s]+@[^@\s.]+\.[^@\s]+$/;
 const VAL = 'b_6f70db581b491bebbf3ba1317_fc0dc18588';
 
@@ -102,7 +104,7 @@ async function aanmelden(form: FormData, request: Request): Promise<Antwoord> {
   const lid = {
     email_address: email,
     status_if_new: 'pending',
-    language: taalVan(waarde('MC_LANGUAGE'), request.headers.get('referer')),
+    language: MAILCHIMP_TAAL[taalVan(waarde('MC_LANGUAGE'), request.headers.get('referer'))],
     merge_fields: velden,
     ...(toestemming && ingestemd ? { marketing_permissions: [{ marketing_permission_id: toestemming, enabled: true }] } : {}),
   };
