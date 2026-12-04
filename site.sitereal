@@ -5755,9 +5755,7 @@
                       "name": "archive",
                       "attrs": {
                         "builder-data-element": "link",
-                        "href": "https://us3.campaign-archive.com/home/?u=6f70db581b491bebbf3ba1317&id=fc0dc18588",
-                        "target": "_blank",
-                        "rel": "noopener"
+                        "href": "/nieuwsbrief#archief"
                       },
                       "text": "Eerdere nieuwsbrieven",
                       "id": "a-mwtxjmqw-5019"
@@ -6310,7 +6308,7 @@
           }
         }
       },
-      "js": "// @ts-check\n/* NewsletterSignup: signs up without leaving the page, with the site's own double opt-in in five languages.\n   1. The form posts to /api/nieuwsbrief. Someone already subscribed only has their details brought up to date and is\n      told so; anyone else gets a confirmation mail from Circusdrome in the page's language.\n   2. The link in that mail lands back here with ?nieuwsbrief-bevestig=<token>; this script then confirms it with a\n      POST, and only that puts the contact in Mailchimp. Mail filters open links but do not run this script, so they\n      cannot subscribe anyone.\n   The outcome is said in the status line, in the page's language. */\nconst taal = (document.documentElement.lang || '').slice(0, 2).toLowerCase();\nconst code = ['nl', 'en', 'de', 'fr', 'es'].includes(taal) ? taal : 'nl';\n\nconst TEKST = {\n  nl: {\n    ok: 'Bijna klaar! Je krijgt een e-mail van ons: bevestig daarin je aanmelding.',\n    'al-aangemeld': 'Je staat al op de lijst: je ontvangt onze nieuwsbrief al.',\n    bevestigd: 'Welkom! Je aanmelding is bevestigd: je ontvangt voortaan onze nieuwsbrief.',\n    opnieuw: 'Je had je eerder afgemeld. Mailchimp stuurt je nog één e-mail om je opnieuw aan te melden.',\n    verlopen: 'Deze bevestigingslink is verlopen. Meld je hieronder gewoon opnieuw aan.',\n    ongeldig: 'Deze bevestigingslink werkt niet. Meld je hieronder gewoon opnieuw aan.',\n    email: 'Dat e-mailadres lijkt niet te kloppen. Kijk het nog even na.',\n    'te-vaak': 'Je hebt je net al aangemeld. Kijk in je mailbox (en de spammap) voor de bevestigingsmail.',\n    fout: 'Er ging iets mis. Probeer het later nog eens, of mail ons op info@circusdrome.nl.',\n  },\n  en: {\n    ok: 'Almost there! We have sent you an email: please confirm your subscription in it.',\n    'al-aangemeld': 'You are already on the list: you already receive our newsletter.',\n    bevestigd: 'Welcome! Your subscription is confirmed: from now on you will receive our newsletter.',\n    opnieuw: 'You had unsubscribed before. Mailchimp will send you one more email to sign you up again.',\n    verlopen: 'This confirmation link has expired. Simply sign up again below.',\n    ongeldig: 'This confirmation link does not work. Simply sign up again below.',\n    email: 'That email address does not seem right. Please check it.',\n    'te-vaak': 'You have just signed up. Look in your inbox (and spam folder) for the confirmation email.',\n    fout: 'Something went wrong. Please try again later, or email us at info@circusdrome.nl.',\n  },\n  de: {\n    ok: 'Fast geschafft! Wir haben dir eine E-Mail geschickt: Bitte bestätige darin deine Anmeldung.',\n    'al-aangemeld': 'Du stehst schon auf der Liste: Du bekommst unseren Newsletter bereits.',\n    bevestigd: 'Willkommen! Deine Anmeldung ist bestätigt: Ab jetzt bekommst du unseren Newsletter.',\n    opnieuw: 'Du hattest dich früher abgemeldet. Mailchimp schickt dir noch eine E-Mail, um dich erneut anzumelden.',\n    verlopen: 'Dieser Bestätigungslink ist abgelaufen. Melde dich unten einfach erneut an.',\n    ongeldig: 'Dieser Bestätigungslink funktioniert nicht. Melde dich unten einfach erneut an.',\n    email: 'Diese E-Mail-Adresse scheint nicht zu stimmen. Bitte prüfe sie noch einmal.',\n    'te-vaak': 'Du hast dich gerade schon angemeldet. Schau in dein Postfach (und den Spamordner) nach der Bestätigungsmail.',\n    fout: 'Etwas ist schiefgegangen. Versuche es später noch einmal oder schreib uns an info@circusdrome.nl.',\n  },\n  fr: {\n    ok: 'Presque terminé ! Nous vous avons envoyé un e-mail : confirmez-y votre inscription.',\n    'al-aangemeld': 'Vous êtes déjà inscrit·e : vous recevez déjà notre bulletin.',\n    bevestigd: 'Bienvenue ! Votre inscription est confirmée : vous recevrez désormais notre bulletin.',\n    opnieuw: 'Vous vous étiez désinscrit·e. Mailchimp vous enverra encore un e-mail pour vous réinscrire.',\n    verlopen: 'Ce lien de confirmation a expiré. Inscrivez-vous simplement à nouveau ci-dessous.',\n    ongeldig: 'Ce lien de confirmation ne fonctionne pas. Inscrivez-vous simplement à nouveau ci-dessous.',\n    email: 'Cette adresse e-mail ne semble pas correcte. Merci de la vérifier.',\n    'te-vaak': 'Vous venez de vous inscrire. Cherchez l’e-mail de confirmation dans votre boîte (et vos spams).',\n    fout: 'Une erreur s’est produite. Réessayez plus tard, ou écrivez-nous à info@circusdrome.nl.',\n  },\n  es: {\n    ok: '¡Casi listo! Te hemos enviado un correo: confirma en él tu suscripción.',\n    'al-aangemeld': 'Ya estás en la lista: ya recibes nuestro boletín.',\n    bevestigd: '¡Te damos la bienvenida! Tu suscripción está confirmada: a partir de ahora recibirás nuestro boletín.',\n    opnieuw: 'Te habías dado de baja antes. Mailchimp te enviará un correo más para volver a suscribirte.',\n    verlopen: 'Este enlace de confirmación ha caducado. Vuelve a suscribirte abajo.',\n    ongeldig: 'Este enlace de confirmación no funciona. Vuelve a suscribirte abajo.',\n    email: 'Esa dirección de correo no parece correcta. Revísala, por favor.',\n    'te-vaak': 'Acabas de suscribirte. Busca el correo de confirmación en tu bandeja (y en spam).',\n    fout: 'Algo salió mal. Inténtalo más tarde o escríbenos a info@circusdrome.nl.',\n  },\n}[code];\n\nfor (const veld of document.querySelectorAll('.newsletter__taal')) {\n  if (veld instanceof HTMLInputElement) veld.value = code;\n}\n\nconst GOED = ['ok', 'al-aangemeld', 'bevestigd', 'opnieuw'];\nconst zeg = (/** @type {Element | null} */ regel, /** @type {string} */ reden) => {\n  if (!regel) return;\n  regel.textContent = TEKST[reden] ?? TEKST.fout;\n  regel.classList.toggle('is-fout', !GOED.includes(reden));\n};\nconst status = document.querySelector('.newsletter__status');\n\n/* Back from the form without scripts, or from a link that could not be read: the outcome is in the address. */\nconst adres = new URL(location.href);\nconst uitkomst = adres.searchParams.get('nieuwsbrief');\nif (uitkomst) zeg(status, uitkomst === 'bevestig' ? 'ok' : uitkomst);\n\n/* The confirmation link from the mail: confirm it, then take the token out of the address bar. */\nconst token = adres.searchParams.get('nieuwsbrief-bevestig');\nif (token) {\n  adres.searchParams.delete('nieuwsbrief-bevestig');\n  history.replaceState(null, '', adres.pathname + adres.search + adres.hash);\n  const body = new FormData();\n  body.append('t', token);\n  fetch('/api/nieuwsbrief/bevestig', { method: 'POST', body, headers: { accept: 'application/json' } })\n    .then((r) => r.json())\n    .then((data) => zeg(status, data.reden || (data.ok ? 'bevestigd' : 'fout')))\n    .catch(() => zeg(status, 'fout'))\n    .finally(() => status?.closest('.newsletter')?.scrollIntoView({ block: 'center' }));\n}\n\nfor (const form of document.querySelectorAll('.newsletter__form')) {\n  if (!(form instanceof HTMLFormElement)) continue;\n  const regel = form.querySelector('.newsletter__status');\n  const knop = form.querySelector('.newsletter__submit');\n  form.addEventListener('submit', async (e) => {\n    e.preventDefault();\n    if (knop instanceof HTMLButtonElement) knop.disabled = true;\n    try {\n      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { accept: 'application/json' } });\n      const data = await res.json().catch(() => ({ ok: false, reden: 'fout' }));\n      zeg(regel, data.ok ? (data.reden === 'al-aangemeld' ? 'al-aangemeld' : 'ok') : data.reden || 'fout');\n      if (data.ok) form.reset();\n    } catch {\n      zeg(regel, 'fout');\n    } finally {\n      if (knop instanceof HTMLButtonElement) knop.disabled = false;\n      for (const veld of form.querySelectorAll('.newsletter__taal')) if (veld instanceof HTMLInputElement) veld.value = code;\n    }\n  });\n}\n"
+      "js": "// @ts-check\n/* NewsletterSignup: signs up without leaving the page, with the site's own double opt-in in five languages.\n   1. The form posts to /api/nieuwsbrief. Someone already subscribed only has their details brought up to date and is\n      told so; anyone else gets a confirmation mail from Circusdrome in the page's language.\n   2. The link in that mail lands back here with ?nieuwsbrief-bevestig=<token>; this script then confirms it with a\n      POST, and only that puts the contact in Mailchimp. Mail filters open links but do not run this script, so they\n      cannot subscribe anyone.\n   The outcome is said in the status line, in the page's language. \"Eerdere nieuwsbrieven\" goes to the archive on the\n   newsletter page in this language. */\nconst taal = (document.documentElement.lang || '').slice(0, 2).toLowerCase();\nconst code = ['nl', 'en', 'de', 'fr', 'es'].includes(taal) ? taal : 'nl';\n\nconst TEKST = {\n  nl: {\n    ok: 'Bijna klaar! Je krijgt een e-mail van ons: bevestig daarin je aanmelding.',\n    'al-aangemeld': 'Je staat al op de lijst: je ontvangt onze nieuwsbrief al.',\n    bevestigd: 'Welkom! Je aanmelding is bevestigd: je ontvangt voortaan onze nieuwsbrief.',\n    opnieuw: 'Je had je eerder afgemeld. Mailchimp stuurt je nog één e-mail om je opnieuw aan te melden.',\n    verlopen: 'Deze bevestigingslink is verlopen. Meld je hieronder gewoon opnieuw aan.',\n    ongeldig: 'Deze bevestigingslink werkt niet. Meld je hieronder gewoon opnieuw aan.',\n    email: 'Dat e-mailadres lijkt niet te kloppen. Kijk het nog even na.',\n    'te-vaak': 'Je hebt je net al aangemeld. Kijk in je mailbox (en de spammap) voor de bevestigingsmail.',\n    fout: 'Er ging iets mis. Probeer het later nog eens, of mail ons op info@circusdrome.nl.',\n  },\n  en: {\n    ok: 'Almost there! We have sent you an email: please confirm your subscription in it.',\n    'al-aangemeld': 'You are already on the list: you already receive our newsletter.',\n    bevestigd: 'Welcome! Your subscription is confirmed: from now on you will receive our newsletter.',\n    opnieuw: 'You had unsubscribed before. Mailchimp will send you one more email to sign you up again.',\n    verlopen: 'This confirmation link has expired. Simply sign up again below.',\n    ongeldig: 'This confirmation link does not work. Simply sign up again below.',\n    email: 'That email address does not seem right. Please check it.',\n    'te-vaak': 'You have just signed up. Look in your inbox (and spam folder) for the confirmation email.',\n    fout: 'Something went wrong. Please try again later, or email us at info@circusdrome.nl.',\n  },\n  de: {\n    ok: 'Fast geschafft! Wir haben dir eine E-Mail geschickt: Bitte bestätige darin deine Anmeldung.',\n    'al-aangemeld': 'Du stehst schon auf der Liste: Du bekommst unseren Newsletter bereits.',\n    bevestigd: 'Willkommen! Deine Anmeldung ist bestätigt: Ab jetzt bekommst du unseren Newsletter.',\n    opnieuw: 'Du hattest dich früher abgemeldet. Mailchimp schickt dir noch eine E-Mail, um dich erneut anzumelden.',\n    verlopen: 'Dieser Bestätigungslink ist abgelaufen. Melde dich unten einfach erneut an.',\n    ongeldig: 'Dieser Bestätigungslink funktioniert nicht. Melde dich unten einfach erneut an.',\n    email: 'Diese E-Mail-Adresse scheint nicht zu stimmen. Bitte prüfe sie noch einmal.',\n    'te-vaak': 'Du hast dich gerade schon angemeldet. Schau in dein Postfach (und den Spamordner) nach der Bestätigungsmail.',\n    fout: 'Etwas ist schiefgegangen. Versuche es später noch einmal oder schreib uns an info@circusdrome.nl.',\n  },\n  fr: {\n    ok: 'Presque terminé ! Nous vous avons envoyé un e-mail : confirmez-y votre inscription.',\n    'al-aangemeld': 'Vous êtes déjà inscrit·e : vous recevez déjà notre bulletin.',\n    bevestigd: 'Bienvenue ! Votre inscription est confirmée : vous recevrez désormais notre bulletin.',\n    opnieuw: 'Vous vous étiez désinscrit·e. Mailchimp vous enverra encore un e-mail pour vous réinscrire.',\n    verlopen: 'Ce lien de confirmation a expiré. Inscrivez-vous simplement à nouveau ci-dessous.',\n    ongeldig: 'Ce lien de confirmation ne fonctionne pas. Inscrivez-vous simplement à nouveau ci-dessous.',\n    email: 'Cette adresse e-mail ne semble pas correcte. Merci de la vérifier.',\n    'te-vaak': 'Vous venez de vous inscrire. Cherchez l’e-mail de confirmation dans votre boîte (et vos spams).',\n    fout: 'Une erreur s’est produite. Réessayez plus tard, ou écrivez-nous à info@circusdrome.nl.',\n  },\n  es: {\n    ok: '¡Casi listo! Te hemos enviado un correo: confirma en él tu suscripción.',\n    'al-aangemeld': 'Ya estás en la lista: ya recibes nuestro boletín.',\n    bevestigd: '¡Te damos la bienvenida! Tu suscripción está confirmada: a partir de ahora recibirás nuestro boletín.',\n    opnieuw: 'Te habías dado de baja antes. Mailchimp te enviará un correo más para volver a suscribirte.',\n    verlopen: 'Este enlace de confirmación ha caducado. Vuelve a suscribirte abajo.',\n    ongeldig: 'Este enlace de confirmación no funciona. Vuelve a suscribirte abajo.',\n    email: 'Esa dirección de correo no parece correcta. Revísala, por favor.',\n    'te-vaak': 'Acabas de suscribirte. Busca el correo de confirmación en tu bandeja (y en spam).',\n    fout: 'Algo salió mal. Inténtalo más tarde o escríbenos a info@circusdrome.nl.',\n  },\n}[code];\n\nfor (const veld of document.querySelectorAll('.newsletter__taal')) {\n  if (veld instanceof HTMLInputElement) veld.value = code;\n}\n\n/* The newsletter page is an EmDash page, whose address sitereal does not put in the language itself. */\nfor (const link of document.querySelectorAll('.newsletter__archive')) {\n  if (link instanceof HTMLAnchorElement) link.href = (code === 'nl' ? '' : '/' + code) + '/nieuwsbrief#archief';\n}\n\nconst GOED = ['ok', 'al-aangemeld', 'bevestigd', 'opnieuw'];\nconst zeg = (/** @type {Element | null} */ regel, /** @type {string} */ reden) => {\n  if (!regel) return;\n  regel.textContent = TEKST[reden] ?? TEKST.fout;\n  regel.classList.toggle('is-fout', !GOED.includes(reden));\n};\nconst status = document.querySelector('.newsletter__status');\n\n/* Back from the form without scripts, or from a link that could not be read: the outcome is in the address. */\nconst adres = new URL(location.href);\nconst uitkomst = adres.searchParams.get('nieuwsbrief');\nif (uitkomst) zeg(status, uitkomst === 'bevestig' ? 'ok' : uitkomst);\n\n/* The confirmation link from the mail: confirm it, then take the token out of the address bar. */\nconst token = adres.searchParams.get('nieuwsbrief-bevestig');\nif (token) {\n  adres.searchParams.delete('nieuwsbrief-bevestig');\n  history.replaceState(null, '', adres.pathname + adres.search + adres.hash);\n  const body = new FormData();\n  body.append('t', token);\n  fetch('/api/nieuwsbrief/bevestig', { method: 'POST', body, headers: { accept: 'application/json' } })\n    .then((r) => r.json())\n    .then((data) => zeg(status, data.reden || (data.ok ? 'bevestigd' : 'fout')))\n    .catch(() => zeg(status, 'fout'))\n    .finally(() => status?.closest('.newsletter')?.scrollIntoView({ block: 'center' }));\n}\n\nfor (const form of document.querySelectorAll('.newsletter__form')) {\n  if (!(form instanceof HTMLFormElement)) continue;\n  const regel = form.querySelector('.newsletter__status');\n  const knop = form.querySelector('.newsletter__submit');\n  form.addEventListener('submit', async (e) => {\n    e.preventDefault();\n    if (knop instanceof HTMLButtonElement) knop.disabled = true;\n    try {\n      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { accept: 'application/json' } });\n      const data = await res.json().catch(() => ({ ok: false, reden: 'fout' }));\n      zeg(regel, data.ok ? (data.reden === 'al-aangemeld' ? 'al-aangemeld' : 'ok') : data.reden || 'fout');\n      if (data.ok) form.reset();\n    } catch {\n      zeg(regel, 'fout');\n    } finally {\n      if (knop instanceof HTMLButtonElement) knop.disabled = false;\n      for (const veld of form.querySelectorAll('.newsletter__taal')) if (veld instanceof HTMLInputElement) veld.value = code;\n    }\n  });\n}\n"
     },
     {
       "name": "PageDetail",
@@ -6519,6 +6517,211 @@
                   "text": "Meld je aan voor de nieuwsbrief",
                   "id": "a-mwtxjz2i-5073",
                   "children": []
+                },
+                {
+                  "tag": "div",
+                  "name": "archief (nieuwsbrief)",
+                  "classes": [
+                    "page-archief"
+                  ],
+                  "attrs": {
+                    "builder-data-element": "div",
+                    "id": "archief",
+                    "data-motion": "rise"
+                  },
+                  "cond": {
+                    "mode": "custom",
+                    "expr": "props.page.slug === 'nieuwsbrief'"
+                  },
+                  "children": [
+                    {
+                      "tag": "h2",
+                      "name": "titel",
+                      "classes": [
+                        "page-archief__titel"
+                      ],
+                      "attrs": {
+                        "builder-data-element": "heading"
+                      },
+                      "text": "Eerdere nieuwsbrieven",
+                      "id": "h2-mx8zpafq-1204"
+                    },
+                    {
+                      "tag": "loop",
+                      "name": "Nieuwsbrieven per taal",
+                      "attrs": {
+                        "builder-data-element": "loop"
+                      },
+                      "loop": {
+                        "source": "api",
+                        "api": "src-nieuwsbrieven",
+                        "apiSlug": "nieuwsbrieven",
+                        "itemName": "rij"
+                      },
+                      "children": [
+                        {
+                          "tag": "div",
+                          "name": "taal",
+                          "classes": [
+                            "page-archief__taal"
+                          ],
+                          "attrs": {
+                            "builder-data-element": "div"
+                          },
+                          "children": [
+                            {
+                              "tag": "ul",
+                              "name": "lijst",
+                              "classes": [
+                                "page-archief__lijst"
+                              ],
+                              "attrs": {
+                                "builder-data-element": "div",
+                                "role": "list"
+                              },
+                              "cond": {
+                                "mode": "custom",
+                                "expr": "rij.items?.length > 0 && rij.taal === ((l) => (['en', 'de', 'fr', 'es'].includes(l) ? l : 'nl'))(Astro.url.pathname.split('/')[1])"
+                              },
+                              "children": [
+                                {
+                                  "tag": "loop",
+                                  "name": "Nieuwsbrieven",
+                                  "attrs": {
+                                    "builder-data-element": "loop"
+                                  },
+                                  "loop": {
+                                    "source": "custom",
+                                    "custom": "rij.items",
+                                    "itemName": "brief"
+                                  },
+                                  "children": [
+                                    {
+                                      "tag": "li",
+                                      "name": "nieuwsbrief",
+                                      "classes": [
+                                        "page-archief__item"
+                                      ],
+                                      "attrs": {
+                                        "builder-data-element": "div"
+                                      },
+                                      "children": [
+                                        {
+                                          "tag": "a",
+                                          "name": "link",
+                                          "classes": [
+                                            "page-archief__link"
+                                          ],
+                                          "attrs": {
+                                            "builder-data-element": "link",
+                                            "href": "{brief.url}",
+                                            "target": "_blank",
+                                            "rel": "noopener"
+                                          },
+                                          "children": [
+                                            {
+                                              "tag": "span",
+                                              "name": "datum",
+                                              "classes": [
+                                                "page-archief__datum"
+                                              ],
+                                              "attrs": {
+                                                "builder-data-element": "span"
+                                              },
+                                              "text": "{brief.datum}",
+                                              "id": "span-mx8zpafq-1211"
+                                            },
+                                            {
+                                              "tag": "span",
+                                              "name": "onderwerp",
+                                              "classes": [
+                                                "page-archief__onderwerp"
+                                              ],
+                                              "attrs": {
+                                                "builder-data-element": "span"
+                                              },
+                                              "text": "{brief.onderwerp}",
+                                              "id": "span-mx8zpafq-1212"
+                                            },
+                                            {
+                                              "tag": "span",
+                                              "name": "nieuw venster",
+                                              "classes": [
+                                                "accessibly-hidden"
+                                              ],
+                                              "attrs": {
+                                                "builder-data-element": "span"
+                                              },
+                                              "text": "(opent in een nieuw venster)",
+                                              "id": "span-mx8zpafq-1213"
+                                            },
+                                            {
+                                              "tag": "svg",
+                                              "name": "pijl",
+                                              "classes": [
+                                                "page-archief__pijl"
+                                              ],
+                                              "attrs": {
+                                                "builder-data-element": "icon",
+                                                "viewBox": "0 0 24 24",
+                                                "aria-hidden": "true",
+                                                "data-icon": "lucide:arrow-up-right"
+                                              },
+                                              "html": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M7 7h10v10M7 17 17 7\"/>",
+                                              "id": "svg-mx8zpafq-1214"
+                                            }
+                                          ],
+                                          "id": "a-mx8zpafq-1210"
+                                        }
+                                      ],
+                                      "id": "li-mx8zpafq-1209"
+                                    }
+                                  ],
+                                  "id": "loop-mx8zpafq-1208"
+                                }
+                              ],
+                              "id": "ul-mx8zpafq-1207"
+                            },
+                            {
+                              "tag": "p",
+                              "name": "leeg",
+                              "classes": [
+                                "page-archief__leeg"
+                              ],
+                              "attrs": {
+                                "builder-data-element": "text"
+                              },
+                              "cond": {
+                                "mode": "custom",
+                                "expr": "!(rij.items?.length > 0) && rij.taal === ((l) => (['en', 'de', 'fr', 'es'].includes(l) ? l : 'nl'))(Astro.url.pathname.split('/')[1])"
+                              },
+                              "children": [
+                                {
+                                  "tag": "a",
+                                  "name": "alle nieuwsbrieven",
+                                  "classes": [
+                                    "page-archief__alles"
+                                  ],
+                                  "attrs": {
+                                    "builder-data-element": "link",
+                                    "href": "https://us3.campaign-archive.com/home/?u=6f70db581b491bebbf3ba1317&id=fc0dc18588",
+                                    "target": "_blank",
+                                    "rel": "noopener"
+                                  },
+                                  "text": "Bekijk alle eerdere nieuwsbrieven bij Mailchimp",
+                                  "id": "a-mx8zpafq-1216"
+                                }
+                              ],
+                              "id": "p-mx8zpafq-1215"
+                            }
+                          ],
+                          "id": "div-mx8zpafq-1206"
+                        }
+                      ],
+                      "id": "loop-mx8zpafq-1205"
+                    }
+                  ],
+                  "id": "div-mx8zpafp-1203"
                 }
               ],
               "id": "div-mwtxjz2i-5071"
@@ -6591,6 +6794,50 @@
             {
               "selector": ".page-clip__caption",
               "css": "font-family: var(--font-mono);\nfont-size: var(--text-xs);\nletter-spacing: 0.08em;\ncolor: var(--white-60);"
+            },
+            {
+              "selector": ".page-archief",
+              "css": "/* The sent newsletters of this page's language, newest first, as rows under a thin line: the date small, the subject large, an arrow that moves on hover. Each opens Mailchimp's web version in a new window. */\ndisplay: flex;\nflex-direction: column;\ngap: var(--space-m);\ninline-size: 100%;\npadding-block-start: var(--space-xl);\nscroll-margin-block-start: var(--space-xxl);"
+            },
+            {
+              "selector": ".page-archief__titel",
+              "css": "margin: 0;\nfont-size: var(--h3);"
+            },
+            {
+              "selector": ".page-archief__taal",
+              "css": "display: contents;"
+            },
+            {
+              "selector": ".page-archief__lijst",
+              "css": "margin: 0;\npadding: 0;\nlist-style: none;\nborder-block-end: var(--border-width) solid var(--white-10);"
+            },
+            {
+              "selector": ".page-archief__item",
+              "css": "border-block-start: var(--border-width) solid var(--white-10);"
+            },
+            {
+              "selector": ".page-archief__link",
+              "css": "display: grid;\ngrid-template-columns: 11rem minmax(0, 1fr) auto;\nalign-items: baseline;\ngap: var(--space-xxs) var(--space-m);\npadding-block: var(--space-s);\ncolor: var(--white);\ntext-decoration: none;\n\n&:focus-visible {\n  outline: var(--focus-width) var(--focus-style) var(--focus-color);\n  outline-offset: var(--focus-offset);\n}\n\n@media (max-width: 40rem) {\n  grid-template-columns: minmax(0, 1fr) auto;\n}"
+            },
+            {
+              "selector": ".page-archief__datum",
+              "css": "font-family: var(--font-mono);\nfont-size: var(--text-xs);\ncolor: var(--white-60);\n\n@media (max-width: 40rem) {\n  grid-column: 1 / -1;\n}"
+            },
+            {
+              "selector": ".page-archief__onderwerp",
+              "css": "font-size: var(--text-l);\ntransition: color var(--motion-duration) var(--motion-ease);\n\n.page-archief__link:is(:hover, :focus-visible) & {\n  color: var(--secondary);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  transition: none;\n}"
+            },
+            {
+              "selector": ".page-archief__pijl",
+              "css": "inline-size: 1.1em;\nblock-size: 1.1em;\ncolor: var(--secondary);\ntransition: translate var(--motion-duration) var(--motion-ease);\n\n.page-archief__link:is(:hover, :focus-visible) & {\n  translate: 0.15em -0.15em;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  transition: none;\n}"
+            },
+            {
+              "selector": ".page-archief__leeg",
+              "css": "margin: 0;"
+            },
+            {
+              "selector": ".page-archief__alles",
+              "css": "color: var(--white);\ntext-decoration: underline;\ntext-decoration-color: var(--secondary);\ntext-underline-offset: 0.2em;\n\n&:hover {\n  color: var(--secondary);\n}"
             }
           ]
         }
@@ -6628,6 +6875,33 @@
                   "by": "machine"
                 }
               }
+            },
+            "h2-mx8zpafq-1204": {
+              "text": "Past newsletters",
+              "marks": {
+                "text": {
+                  "from": "0gqa8ng0",
+                  "by": "machine"
+                }
+              }
+            },
+            "span-mx8zpafq-1213": {
+              "text": "(opens in a new window)",
+              "marks": {
+                "text": {
+                  "from": "1umnsat0",
+                  "by": "machine"
+                }
+              }
+            },
+            "a-mx8zpafq-1216": {
+              "text": "See all past newsletters on Mailchimp",
+              "marks": {
+                "text": {
+                  "from": "0doy2fr0",
+                  "by": "machine"
+                }
+              }
             }
           }
         },
@@ -6658,6 +6932,33 @@
               "marks": {
                 "attr:alt": {
                   "from": "0csljc71",
+                  "by": "machine"
+                }
+              }
+            },
+            "h2-mx8zpafq-1204": {
+              "text": "Frühere Newsletter",
+              "marks": {
+                "text": {
+                  "from": "0gqa8ng0",
+                  "by": "machine"
+                }
+              }
+            },
+            "span-mx8zpafq-1213": {
+              "text": "(öffnet in einem neuen Fenster)",
+              "marks": {
+                "text": {
+                  "from": "1umnsat0",
+                  "by": "machine"
+                }
+              }
+            },
+            "a-mx8zpafq-1216": {
+              "text": "Alle früheren Newsletter bei Mailchimp ansehen",
+              "marks": {
+                "text": {
+                  "from": "0doy2fr0",
                   "by": "machine"
                 }
               }
@@ -6694,6 +6995,33 @@
                   "by": "machine"
                 }
               }
+            },
+            "h2-mx8zpafq-1204": {
+              "text": "Bulletins précédents",
+              "marks": {
+                "text": {
+                  "from": "0gqa8ng0",
+                  "by": "machine"
+                }
+              }
+            },
+            "span-mx8zpafq-1213": {
+              "text": "(s’ouvre dans une nouvelle fenêtre)",
+              "marks": {
+                "text": {
+                  "from": "1umnsat0",
+                  "by": "machine"
+                }
+              }
+            },
+            "a-mx8zpafq-1216": {
+              "text": "Voir tous les bulletins précédents sur Mailchimp",
+              "marks": {
+                "text": {
+                  "from": "0doy2fr0",
+                  "by": "machine"
+                }
+              }
             }
           }
         },
@@ -6722,6 +7050,33 @@
               "marks": {
                 "attr:alt": {
                   "from": "0csljc71"
+                }
+              }
+            },
+            "h2-mx8zpafq-1204": {
+              "text": "Boletines anteriores",
+              "marks": {
+                "text": {
+                  "from": "0gqa8ng0",
+                  "by": "machine"
+                }
+              }
+            },
+            "span-mx8zpafq-1213": {
+              "text": "(se abre en una ventana nueva)",
+              "marks": {
+                "text": {
+                  "from": "1umnsat0",
+                  "by": "machine"
+                }
+              }
+            },
+            "a-mx8zpafq-1216": {
+              "text": "Ver todos los boletines anteriores en Mailchimp",
+              "marks": {
+                "text": {
+                  "from": "0doy2fr0",
+                  "by": "machine"
                 }
               }
             }
@@ -16071,6 +16426,50 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Nieuwsbrieven",
+      "slug": "nieuwsbrieven",
+      "kind": "code",
+      "url": "",
+      "code": "/* Sent Mailchimp campaigns per language, for the archive on the newsletter page. Circusdrome keeps its sent campaigns in a\n   folder per language (on the old site the Dutch archive was folder 15437); the folders are recognised by their names.\n   Read once per build through Mailchimp's API with MAILCHIMP_API_KEY (the site's .env, as for the signup form).\n   Without the key, or when Mailchimp does not answer, every language has an empty list and the page links to\n   Mailchimp's own archive instead. One row per language: { taal, map, items: [{ id, onderwerp, datum, start, url }] },\n   newest first, the date written in that language. Remembered 10 minutes, for the editor and the dev server. */\nconst CACHE = '__circusdromeNieuwsbrieven1';\nconst held = globalThis[CACHE];\nif (held && Date.now() - held.at < 10 * 60_000) return held.promise;\n\nconst TALEN = {\n  nl: /nederl|dutch|^\\s*nl\\s*$/i,\n  en: /engels|english|^\\s*en\\s*$/i,\n  de: /duits|deutsch|german|^\\s*de\\s*$/i,\n  fr: /frans|fran[cç]ais|french|^\\s*fr\\s*$/i,\n  es: /spaans|espa[nñ]ol|spanish|^\\s*es\\s*$/i,\n};\nconst leeg = () => Object.keys(TALEN).map((taal) => ({ taal, map: '', items: [] }));\n\nconst build = async () => {\n  const KEY = (typeof import.meta.env === 'undefined' ? undefined : import.meta.env.MAILCHIMP_API_KEY) ?? process.env.MAILCHIMP_API_KEY;\n  if (!KEY || !KEY.includes('-')) {\n    console.warn('Nieuwsbrieven: MAILCHIMP_API_KEY is not set — the archive stays empty.');\n    return leeg();\n  }\n  const dc = KEY.split('-')[1];\n  const auth = 'Basic ' + Buffer.from('circusdrome:' + KEY).toString('base64');\n  const vraag = async (pad) => {\n    const r = await fetch(`https://${dc}.api.mailchimp.com/3.0${pad}`, { headers: { authorization: auth }, signal: AbortSignal.timeout(15000) });\n    if (!r.ok) throw new Error('Mailchimp ' + r.status + ' on ' + pad.split('?')[0]);\n    return r.json();\n  };\n  try {\n    const { folders = [] } = await vraag('/campaign-folders?count=100');\n    const datum = Object.fromEntries(Object.keys(TALEN).map((l) => [l, new Intl.DateTimeFormat(l, { dateStyle: 'long', timeZone: 'Europe/Amsterdam' })]));\n    return await Promise.all(Object.entries(TALEN).map(async ([taal, naam]) => {\n      const map = folders.find((f) => naam.test(String(f.name || '')));\n      if (!map) return { taal, map: '', items: [] };\n      const { campaigns = [] } = await vraag(`/campaigns?status=sent&folder_id=${map.id}&count=200&sort_field=send_time&sort_dir=DESC&fields=campaigns.id,campaigns.send_time,campaigns.long_archive_url,campaigns.archive_url,campaigns.settings.subject_line,campaigns.settings.title`);\n      const items = campaigns\n        .map((c) => ({\n          id: c.id,\n          onderwerp: c.settings?.subject_line || c.settings?.title || '',\n          datum: c.send_time ? datum[taal].format(new Date(c.send_time)) : '',\n          start: c.send_time || '',\n          url: c.long_archive_url || c.archive_url || '',\n        }))\n        .filter((c) => c.url && c.onderwerp);\n      return { taal, map: map.name, items };\n    }));\n  } catch (e) {\n    console.warn('Nieuwsbrieven: ' + (e?.message || e) + ' — the archive stays empty.');\n    return leeg();\n  }\n};\n\nconst promise = build();\nglobalThis[CACHE] = { at: Date.now(), promise };\nreturn promise;",
+      "fields": [
+        {
+          "key": "taal",
+          "type": "text"
+        },
+        {
+          "key": "map",
+          "type": "text"
+        },
+        {
+          "key": "items",
+          "type": "list",
+          "items": [
+            {
+              "key": "id",
+              "type": "text"
+            },
+            {
+              "key": "onderwerp",
+              "type": "text"
+            },
+            {
+              "key": "datum",
+              "type": "text"
+            },
+            {
+              "key": "start",
+              "type": "date"
+            },
+            {
+              "key": "url",
+              "type": "url"
+            }
+          ]
+        }
+      ],
+      "id": "src-nieuwsbrieven"
     }
   ],
   "media": {
@@ -34520,16 +34919,16 @@
     "src/components/GigRow.es.astro": "6dd0da0712320341",
     "src/components/GigRow.fr.astro": "f9993ed05d591201",
     "src/components/LichtBord.astro": "8ed77f517d47b5bb",
-    "src/components/NewsletterSignup.astro": "bbe824325e14958a",
-    "src/components/NewsletterSignup.de.astro": "eb657e35c85f8334",
-    "src/components/NewsletterSignup.en.astro": "ba057d84b32d7c3e",
-    "src/components/NewsletterSignup.es.astro": "d027ebe82e237a63",
-    "src/components/NewsletterSignup.fr.astro": "44fdb703b5a15555",
-    "src/components/PageDetail.astro": "96032e55ab62fbef*4ec1ec7cdab503a4",
-    "src/components/PageDetail.de.astro": "0caf0ff9c97da86e*bb8f9e9cc1779c43",
-    "src/components/PageDetail.en.astro": "a0c7243bf188f599*6fc6547f3f1bed19",
-    "src/components/PageDetail.es.astro": "dbe8ba1805599f66*de1fe21ffa3844df",
-    "src/components/PageDetail.fr.astro": "12b7e5b5078bd585*104a92dc0019ad24",
+    "src/components/NewsletterSignup.astro": "3b7b0988c32cc0f1",
+    "src/components/NewsletterSignup.de.astro": "e251b64159908d0d",
+    "src/components/NewsletterSignup.en.astro": "1d92832174f49e22",
+    "src/components/NewsletterSignup.es.astro": "0111dcb407f1ca7c",
+    "src/components/NewsletterSignup.fr.astro": "e2bb7517e5b1c04a",
+    "src/components/PageDetail.astro": "72edb2034d8f172b*5935efe78a3b886c",
+    "src/components/PageDetail.de.astro": "ad6578aa195500c6*a896c166a23c979e",
+    "src/components/PageDetail.en.astro": "1a3dcab269c7c50a*fcb11c35c44def24",
+    "src/components/PageDetail.es.astro": "30fd767b85d46d66*cb363b6c567c9c0e",
+    "src/components/PageDetail.fr.astro": "3d57d411946f1602*a14189be188c26ad",
     "src/components/popups/FilmModalPopup.astro": "d0c6646effb47aae",
     "src/components/popups/FilmModalPopup.de.astro": "f7323fca7b763724",
     "src/components/popups/FilmModalPopup.en.astro": "33d7a0fc0235a09d",
@@ -34577,6 +34976,7 @@
     "src/data/sources/emdash-voorstellingen.es.js": "1493d7c96d010732",
     "src/data/sources/emdash-voorstellingen.fr.js": "c971c7faaac9ac08",
     "src/data/sources/emdash-voorstellingen.js": "3227f792350b8a9f",
+    "src/data/sources/nieuwsbrieven.js": "6ab576662b2cd4be",
     "src/data/sources/speellijst-overzicht.js": "bf0e3a94b986784b",
     "src/data/verhuur.de.json": "71793c7e4acadb24",
     "src/data/verhuur.en.json": "5e578b2ee680e563",

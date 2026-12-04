@@ -8,6 +8,8 @@ interface Props {
   page?: Record<string, any>;
 }
 const { page = {} } = Astro.props;
+import { nieuwsbrieven } from "../data/sources/nieuwsbrieven.js";
+let nieuwsbrievenEntries: Record<string, any>[] = [...(await nieuwsbrieven())];
 ---
 <section class="page-hero" builder-data-element="section" data-hero="">
   {(page.slug === 'pers') && (
@@ -45,6 +47,34 @@ const { page = {} } = Astro.props;
         Zum Newsletter anmelden
         
       </a>
+    )}
+    {(page.slug === 'nieuwsbrief') && (
+      <div class="page-archief" builder-data-element="div" id="archief" data-motion="rise">
+        <h2 class="page-archief__titel" builder-data-element="heading">Frühere Newsletter</h2>
+        {nieuwsbrievenEntries.map((rij) => (
+          <div class="page-archief__taal" builder-data-element="div">
+            {(rij.items?.length > 0 && rij.taal === ((l) => (['en', 'de', 'fr', 'es'].includes(l) ? l : 'nl'))(Astro.url.pathname.split('/')[1])) && (
+              <ul class="page-archief__lijst" builder-data-element="div" role="list">
+                {((rij.items ?? []) as any[]).map((brief) => (
+                  <li class="page-archief__item" builder-data-element="div">
+                    <a class="page-archief__link" builder-data-element="link" href={brief.url} target="_blank" rel="noopener">
+                      <span class="page-archief__datum" builder-data-element="span">{brief.datum}</span>
+                      <span class="page-archief__onderwerp" builder-data-element="span">{brief.onderwerp}</span>
+                      <span class="accessibly-hidden" builder-data-element="span">(öffnet in einem neuen Fenster)</span>
+                      <svg class="page-archief__pijl" builder-data-element="icon" viewBox="0 0 24 24" aria-hidden="true" data-icon="lucide:arrow-up-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10M7 17 17 7"/></svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {(!(rij.items?.length > 0) && rij.taal === ((l) => (['en', 'de', 'fr', 'es'].includes(l) ? l : 'nl'))(Astro.url.pathname.split('/')[1])) && (
+              <p class="page-archief__leeg" builder-data-element="text">
+                <a class="page-archief__alles" builder-data-element="link" href="https://us3.campaign-archive.com/home/?u=6f70db581b491bebbf3ba1317&id=fc0dc18588" target="_blank" rel="noopener">Alle früheren Newsletter bei Mailchimp ansehen</a>
+              </p>
+            )}
+          </div>
+        ))}
+      </div>
     )}
   </div>
 </section>
@@ -229,6 +259,108 @@ const { page = {} } = Astro.props;
     font-size: var(--text-xs);
     letter-spacing: 0.08em;
     color: var(--white-60);
+  }
+
+  .page-archief {
+    /* The sent newsletters of this page's language, newest first, as rows under a thin line: the date small, the subject large, an arrow that moves on hover. Each opens Mailchimp's web version in a new window. */
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    inline-size: 100%;
+    padding-block-start: var(--space-xl);
+    scroll-margin-block-start: var(--space-xxl);
+  }
+
+  .page-archief__titel {
+    margin: 0;
+    font-size: var(--h3);
+  }
+
+  .page-archief__taal {
+    display: contents;
+  }
+
+  .page-archief__lijst {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-end: var(--border-width) solid var(--white-10);
+  }
+
+  .page-archief__item {
+    border-block-start: var(--border-width) solid var(--white-10);
+  }
+
+  .page-archief__link {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--space-xxs) var(--space-m);
+    padding-block: var(--space-s);
+    color: var(--white);
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: var(--focus-width) var(--focus-style) var(--focus-color);
+      outline-offset: var(--focus-offset);
+    }
+
+    @media (max-width: 40rem) {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+
+  .page-archief__datum {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--white-60);
+
+    @media (max-width: 40rem) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .page-archief__onderwerp {
+    font-size: var(--text-l);
+    transition: color var(--motion-duration) var(--motion-ease);
+
+    .page-archief__link:is(:hover, :focus-visible) & {
+      color: var(--secondary);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .page-archief__pijl {
+    inline-size: 1.1em;
+    block-size: 1.1em;
+    color: var(--secondary);
+    transition: translate var(--motion-duration) var(--motion-ease);
+
+    .page-archief__link:is(:hover, :focus-visible) & {
+      translate: 0.15em -0.15em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .page-archief__leeg {
+    margin: 0;
+  }
+
+  .page-archief__alles {
+    color: var(--white);
+    text-decoration: underline;
+    text-decoration-color: var(--secondary);
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      color: var(--secondary);
+    }
   }
 </style>
 <script>

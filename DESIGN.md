@@ -418,3 +418,9 @@ Engels, Duits, Frans en Spaans (machinevertaling, nog na te kijken). Geen noinde
   speellijst. Heeft een voorstelling niets gepland, dan heet het blok "Onlangs gespeeld" en toont het de laatste drie
   gespeelde data (zonder opties). Koppeling per taal via showId in de bron Speellijst overzicht (het id van de
   Nederlandse voorstelling, translationGroup), zodat ook vertaalde slugs (showtime-2) kloppen.
+- **Nieuwsbriefarchief per taal** (4 december 2026): de nieuwsbriefpagina (een EmDash-pagina, component PageDetail)
+  toont onder "Eerdere nieuwsbrieven" de verzonden Mailchimp-campagnes uit de map van die taal, nieuwste eerst, elk met
+  datum en onderwerp en een link naar de webversie. De bron Nieuwsbrieven haalt ze bij het bouwen op via de Mailchimp-
+  API en herkent de taalmappen aan hun naam (Nederlands, Duits, Frans, Engels, Spaans). Zonder sleutel of antwoord:
+  een link naar het hele Mailchimp-archief. Nieuwe nieuwsbrieven verschijnen na de volgende deploy (uiterlijk 04:00).
+  De link "Eerdere nieuwsbrieven" bij het aanmeldformulier gaat naar dit archief in de taal van de pagina.

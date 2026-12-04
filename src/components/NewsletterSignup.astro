@@ -35,7 +35,7 @@
     </div>
     <input class="newsletter__taal" builder-data-element="form-input" type="hidden" name="MC_LANGUAGE" value="" />
     <div class="newsletter__send" builder-data-element="div">
-      <a class="newsletter__archive" builder-data-element="link" href="https://us3.campaign-archive.com/home/?u=6f70db581b491bebbf3ba1317&id=fc0dc18588" target="_blank" rel="noopener">Eerdere nieuwsbrieven</a>
+      <a class="newsletter__archive" builder-data-element="link" href="/nieuwsbrief#archief">Eerdere nieuwsbrieven</a>
     </div>
     <p class="newsletter__note" builder-data-element="text">Je ontvangt eerst een e-mail om je aanmelding te bevestigen. Afmelden kan altijd, via de link onderaan elke nieuwsbrief.</p>
     <p class="newsletter__status" builder-data-element="text" role="status" aria-live="polite"></p>
@@ -256,7 +256,8 @@
      2. The link in that mail lands back here with ?nieuwsbrief-bevestig=<token>; this script then confirms it with a
         POST, and only that puts the contact in Mailchimp. Mail filters open links but do not run this script, so they
         cannot subscribe anyone.
-     The outcome is said in the status line, in the page's language. */
+     The outcome is said in the status line, in the page's language. "Eerdere nieuwsbrieven" goes to the archive on the
+     newsletter page in this language. */
   const taal = (document.documentElement.lang || '').slice(0, 2).toLowerCase();
   const code = ['nl', 'en', 'de', 'fr', 'es'].includes(taal) ? taal : 'nl';
 
@@ -320,6 +321,11 @@
 
   for (const veld of document.querySelectorAll('.newsletter__taal')) {
     if (veld instanceof HTMLInputElement) veld.value = code;
+  }
+
+  /* The newsletter page is an EmDash page, whose address sitereal does not put in the language itself. */
+  for (const link of document.querySelectorAll('.newsletter__archive')) {
+    if (link instanceof HTMLAnchorElement) link.href = (code === 'nl' ? '' : '/' + code) + '/nieuwsbrief#archief';
   }
 
   const GOED = ['ok', 'al-aangemeld', 'bevestigd', 'opnieuw'];
