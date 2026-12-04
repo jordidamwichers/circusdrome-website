@@ -720,6 +720,10 @@
         {
           "selector": ".bundel__link",
           "css": "--btn-text-color-hover: var(--secondary);"
+        },
+        {
+          "selector": ".voorstellingswand > .voorstellingskaart",
+          "css": "/* Every card fills its columns. Safari (and so every browser on an iPhone) otherwise sizes a grid item that has an aspect-ratio to its content, and everything in a card is positioned absolutely: the cards came out 0 by 0 and the wall stood empty there. Chrome stretched them anyway, which is why it went unnoticed. */\njustify-self: stretch;"
         }
       ],
       "id": "glob-typography"
@@ -26908,7 +26912,7 @@
             },
             {
               "selector": ".about-gallery__grid",
-              "css": "/* Prints on a board, as on the show pages: four photos side by side, slightly askew, straightening up under the pointer. */\ndisplay: grid;\ngrid-template-columns: repeat(4, minmax(0, 1fr));\nalign-items: center;\ngap: var(--space-xl) var(--space-l);\nmax-inline-size: var(--content-width);\nmargin-inline: auto;\n\n@media (max-width: 56rem) {\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n}\n\n@media (max-width: 30rem) {\n  gap: var(--space-l) var(--space-s);\n}"
+              "css": "/* Prints on a board, as on the show pages: four photos side by side, slightly askew, straightening up under the pointer.\n   inline-size: 100% because the section is a flex column: with margin-inline: auto Safari (every browser on an iPhone) sizes the grid to its content, and photos that only have an aspect ratio left it 108px wide with the photos at 0 by 0. */\ndisplay: grid;\ngrid-template-columns: repeat(4, minmax(0, 1fr));\nalign-items: center;\ngap: var(--space-xl) var(--space-l);\ninline-size: 100%;\nmax-inline-size: var(--content-width);\nmargin-inline: auto;\n\n@media (max-width: 56rem) {\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n}\n\n@media (max-width: 30rem) {\n  gap: var(--space-l) var(--space-s);\n}"
             },
             {
               "selector": ".about-gallery__item",
@@ -35044,13 +35048,13 @@
     "src/snippets/snip-donker-vanaf-het-eerste-beeld.html": "ca6bcba9c5277d37",
     "src/snippets/snip-lettertypes-voorladen-op-home-3.html": "032ee2d79a90284b",
     "src/styles/generated/framework.css": "5d1db9910bb351e1",
-    "src/styles/generated/global.css": "c1fdac96b6612e71",
+    "src/styles/generated/global.css": "9c882221402e7e22",
     "src/styles/generated/lang-switch.css": "d108b53bc4ff5c51",
     "src/styles/generated/pages/boeken.css": "fc5c5800bb486d8f",
     "src/styles/generated/pages/contact.css": "504e4ebed66f3e44",
     "src/styles/generated/pages/index.css": "cca86bda7549b226",
     "src/styles/generated/pages/niet-gevonden.css": "9708eb28cb090147",
-    "src/styles/generated/pages/over-ons.css": "13aba91c53c6f4ca",
+    "src/styles/generated/pages/over-ons.css": "b4a1d6d37c86e932",
     "src/styles/generated/pages/privacy.css": "632604c79d33488b",
     "src/styles/generated/pages/speellijst.css": "ecfe5c1594b8c759",
     "src/styles/generated/pages/verhuur.css": "e4ba6bdf96a38ec1",

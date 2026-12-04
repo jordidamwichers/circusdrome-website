@@ -275,11 +275,13 @@
 }
 
 .about-gallery__grid {
-  /* Prints on a board, as on the show pages: four photos side by side, slightly askew, straightening up under the pointer. */
+  /* Prints on a board, as on the show pages: four photos side by side, slightly askew, straightening up under the pointer.
+     inline-size: 100% because the section is a flex column: with margin-inline: auto Safari (every browser on an iPhone) sizes the grid to its content, and photos that only have an aspect ratio left it 108px wide with the photos at 0 by 0. */
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
   gap: var(--space-xl) var(--space-l);
+  inline-size: 100%;
   max-inline-size: var(--content-width);
   margin-inline: auto;
 
