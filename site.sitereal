@@ -252,7 +252,7 @@
       "modules": {},
       "colors": {
         "primary": {
-          "hex": "#5b8cff",
+          "hex": "#b42428",
           "on": true
         },
         "secondary": {
@@ -268,7 +268,7 @@
           "on": true
         },
         "base": {
-          "hex": "#0e1220",
+          "hex": "#0b0b0d",
           "on": true
         },
         "neutral": {
@@ -376,7 +376,7 @@
             "label": "Tertiary",
             "kind": "color",
             "color": "tertiary",
-            "on": true,
+            "on": false,
             "builtin": true
           },
           {
@@ -408,7 +408,7 @@
             "label": "Success",
             "kind": "color",
             "color": "success",
-            "on": true,
+            "on": false,
             "builtin": true
           },
           {
@@ -416,7 +416,7 @@
             "label": "Warning",
             "kind": "color",
             "color": "warning",
-            "on": true,
+            "on": false,
             "builtin": true
           },
           {
@@ -424,7 +424,7 @@
             "label": "Info",
             "kind": "color",
             "color": "info",
-            "on": true,
+            "on": false,
             "builtin": true
           },
           {
@@ -432,7 +432,7 @@
             "label": "Danger",
             "kind": "color",
             "color": "danger",
-            "on": true,
+            "on": false,
             "builtin": true
           },
           {
@@ -724,6 +724,10 @@
         {
           "selector": ".voorstellingswand > .voorstellingskaart",
           "css": "/* Every card fills its columns. Safari (and so every browser on an iPhone) otherwise sizes a grid item that has an aspect-ratio to its content, and everything in a card is positioned absolutely: the cards came out 0 by 0 and the wall stood empty there. Chrome stretched them anyway, which is why it went unnoticed. */\njustify-self: stretch;"
+        },
+        {
+          "selector": ":root",
+          "css": "/* Keyboard focus ring and plain links in Circusdrome gold: the site is dark, and the design system's own choice (primary, the red) would stand out too little against the black. */\n--focus-color: var(--secondary);\n--link-color: var(--secondary);\n--link-color-hover: var(--white);"
         }
       ],
       "id": "glob-typography"
@@ -12044,35 +12048,6 @@
           }
         }
       }
-    },
-    {
-      "id": "tpl-mwtp7yvl-2",
-      "name": "404",
-      "root": [
-        {
-          "id": "main-mwtp7yvl-3",
-          "tag": "main",
-          "attrs": {
-            "builder-data-element": "site-content",
-            "id": "main"
-          },
-          "children": [
-            {
-              "id": "page-content-mwtp7yvl-4",
-              "tag": "page-content",
-              "attrs": {
-                "builder-data-element": "page-content"
-              }
-            }
-          ]
-        }
-      ],
-      "stylesheets": [],
-      "applyTo": {
-        "routes": [
-          "404"
-        ]
-      }
     }
   ],
   "popups": [
@@ -12624,7 +12599,7 @@
     },
     {
       "id": "snip-lettertypes-voorladen-op-home-3",
-      "name": "Lettertypes voorladen op /home-4",
+      "name": "Home: lettertypes voorladen",
       "lang": "html",
       "placement": "head",
       "applyTo": {
@@ -12637,7 +12612,7 @@
     },
     {
       "id": "snip-mx7cu09e-3",
-      "name": "Page script: home",
+      "name": "Home: stille kop op telefoon en foto's vooruit laden",
       "lang": "js",
       "enabled": true,
       "placement": "body-end",
@@ -34902,7 +34877,7 @@
     "public/scripts/snippets/snip-cijfers-tellen-op.js": "245847c50ba103e5",
     "public/scripts/snippets/snip-cinematic-video-and-hero-scroll.js": "2960b286f6aae74d",
     "public/scripts/snippets/snip-lampjes-op-rode-knoppen.js": "039bd80b5fbf4b4f",
-    "public/scripts/snippets/snip-mx7cu09e-3.js": "c6ff8e4969fd2fe2",
+    "public/scripts/snippets/snip-mx7cu09e-3.js": "fdd46e3d2f16b9c6",
     "public/scripts/snippets/snip-programma-samenstellen.js": "94411fcc101f0aa5",
     "public/scripts/snippets/snip-smooth-scroll-and-magnetic-buttons.js": "9398c60b231756c8",
     "public/scripts/snippets/snip-sterren-scheef.js": "9063872f78d501c9",
@@ -34952,7 +34927,7 @@
     "src/components/sitereal/Image.astro": "ae0fdd096a0df7bf",
     "src/components/sitereal/RichText.astro": "b8cd89e0644978ba",
     "src/components/snippets/DonkerVanafHetEersteBeeldSnippet.astro": "09b99e79b89c664f",
-    "src/components/snippets/LettertypesVoorladenOpHome4Snippet.astro": "41280fa46c94522d",
+    "src/components/snippets/HomeLettertypesVoorladenSnippet.astro": "0e0c5f19d2e13e44",
     "src/components/SocialLinks.astro": "a80797eaefd82f5f",
     "src/components/SocialLinks.de.astro": "04a161d97014db29",
     "src/components/SocialLinks.en.astro": "e2a788de8e49e210",
@@ -34992,7 +34967,6 @@
     "src/layouts/MainLayout.en.astro": "2eede8a4e7bf172e",
     "src/layouts/MainLayout.es.astro": "d196583c22fad7e2",
     "src/layouts/MainLayout.fr.astro": "a3f7c2657f083078",
-    "src/layouts/Template404Layout.astro": "ae088b9e70092dc2",
     "src/pages/[...emdashPages].astro": "0d3d66a0de2ca263",
     "src/pages/404.astro": "31d9e282d4ffaf20",
     "src/pages/api/forms/form-boeken.ts": "f853afaa46c1f0e5",
@@ -35001,7 +34975,7 @@
     "src/pages/de/[...emdashPages].astro": "db4e273ea8172196",
     "src/pages/de/boeken.astro": "03a1053423327662",
     "src/pages/de/contact.astro": "280d4e5e61b21f75",
-    "src/pages/de/index.astro": "5d3633b74ce064be",
+    "src/pages/de/index.astro": "f5b59f3fb641b381",
     "src/pages/de/over-ons.astro": "a89669d821b7446b",
     "src/pages/de/privacy.astro": "9bd1318ed161b249",
     "src/pages/de/speellijst.astro": "1a29d224d3deaec4",
@@ -35011,7 +34985,7 @@
     "src/pages/en/[...emdashPages].astro": "e0d04cbedc725a05",
     "src/pages/en/boeken.astro": "9f3404c73c316e2d",
     "src/pages/en/contact.astro": "3f8e2ed5f1f21cee",
-    "src/pages/en/index.astro": "4562b42d648dfc15",
+    "src/pages/en/index.astro": "037a9acb785f8a92",
     "src/pages/en/over-ons.astro": "56292e67f8c89b16",
     "src/pages/en/privacy.astro": "e1d164cbdc2e1cc1",
     "src/pages/en/speellijst.astro": "ca2b1178738042ab",
@@ -35021,7 +34995,7 @@
     "src/pages/es/[...emdashPages].astro": "a7b51f19a44950c6",
     "src/pages/es/boeken.astro": "a408c7220f65bb48",
     "src/pages/es/contact.astro": "e709f9320c35cd44",
-    "src/pages/es/index.astro": "b1125c7394591412",
+    "src/pages/es/index.astro": "80811a302b3f2e0c",
     "src/pages/es/over-ons.astro": "0e94ae39fe32782e",
     "src/pages/es/privacy.astro": "d614ebd2710cddc5",
     "src/pages/es/speellijst.astro": "7969253672cbccc1",
@@ -35031,14 +35005,14 @@
     "src/pages/fr/[...emdashPages].astro": "ec78abac60f9d15f",
     "src/pages/fr/boeken.astro": "0e69bf3d2e71bc06",
     "src/pages/fr/contact.astro": "15a0e5adc4eb3643",
-    "src/pages/fr/index.astro": "de9787233b17d7d4",
+    "src/pages/fr/index.astro": "c6c5958b8e320bf9",
     "src/pages/fr/over-ons.astro": "a1db80dec0810a1d",
     "src/pages/fr/privacy.astro": "c6eda848f7020047",
     "src/pages/fr/speellijst.astro": "ed0935450b3157c0",
     "src/pages/fr/verhuur.astro": "0856fce2aea7a5be",
     "src/pages/fr/voorstellingen.astro": "1a570f15461a4f34",
     "src/pages/fr/voorstellingen/[...emdashVoorstellingen].astro": "61828d13e3b13efa",
-    "src/pages/index.astro": "f2136e81cc358702",
+    "src/pages/index.astro": "f9a2da4209992e77",
     "src/pages/over-ons.astro": "831ecab291c661b2",
     "src/pages/privacy.astro": "141a3e384b961e90",
     "src/pages/speellijst.astro": "1fe0110a8a447e7c",
@@ -35046,9 +35020,9 @@
     "src/pages/voorstellingen.astro": "676ebb1ec21b6d69",
     "src/pages/voorstellingen/[...emdashVoorstellingen].astro": "3240f50bf114df10",
     "src/snippets/snip-donker-vanaf-het-eerste-beeld.html": "ca6bcba9c5277d37",
-    "src/snippets/snip-lettertypes-voorladen-op-home-3.html": "032ee2d79a90284b",
-    "src/styles/generated/framework.css": "5d1db9910bb351e1",
-    "src/styles/generated/global.css": "9c882221402e7e22",
+    "src/snippets/snip-lettertypes-voorladen-op-home-3.html": "cd51efbbf0d5cd07",
+    "src/styles/generated/framework.css": "db93fa93d17f54e4",
+    "src/styles/generated/global.css": "5135d47d2182cd19",
     "src/styles/generated/lang-switch.css": "d108b53bc4ff5c51",
     "src/styles/generated/pages/boeken.css": "fc5c5800bb486d8f",
     "src/styles/generated/pages/contact.css": "504e4ebed66f3e44",

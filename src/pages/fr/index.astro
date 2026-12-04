@@ -18,7 +18,7 @@ import '../../styles/generated/snippets/snip-pagina-overgang-kijkgat.css';
 import '../../styles/generated/lang-switch.css';
 import FilmModalPopup from '../../components/popups/FilmModalPopup.fr.astro';
 import LanguageSuggestionPopup from '../../components/popups/LanguageSuggestionPopup.astro';
-import LettertypesVoorladenOpHome4Snippet from '../../components/snippets/LettertypesVoorladenOpHome4Snippet.astro';
+import HomeLettertypesVoorladenSnippet from '../../components/snippets/HomeLettertypesVoorladenSnippet.astro';
 import DonkerVanafHetEersteBeeldSnippet from '../../components/snippets/DonkerVanafHetEersteBeeldSnippet.astro';
 import { speellijstOverzicht } from "../../data/sources/speellijst-overzicht.js";
 let speellijstoverzichtEntries: Record<string, any>[] = [...(await speellijstOverzicht())];
@@ -44,7 +44,7 @@ speellijstoverzicht2Entries = speellijstoverzicht2Entries.filter((e) => ((x) => 
     <meta property="og:locale:alternate" content="de_DE" />
     <meta property="og:locale:alternate" content="es_ES" />
     <script is:inline>(function(){var d=document.documentElement;if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.setAttribute('data-motion-armed','');var s=document.createElement('style');s.textContent='[data-motion-armed] [data-motion],[data-motion-armed] [data-motion-stagger] *{opacity:0}';document.head.appendChild(s);setTimeout(function(){d.removeAttribute('data-motion-armed')},2500)})();</script>
-    <LettertypesVoorladenOpHome4Snippet />
+    <HomeLettertypesVoorladenSnippet />
     <DonkerVanafHetEersteBeeldSnippet />
   </Fragment>
   <MainLayout>

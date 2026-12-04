@@ -209,3 +209,10 @@
   /* Every card fills its columns. Safari (and so every browser on an iPhone) otherwise sizes a grid item that has an aspect-ratio to its content, and everything in a card is positioned absolutely: the cards came out 0 by 0 and the wall stood empty there. Chrome stretched them anyway, which is why it went unnoticed. */
   justify-self: stretch;
 }
+
+:root {
+  /* Keyboard focus ring and plain links in Circusdrome gold: the site is dark, and the design system's own choice (primary, the red) would stand out too little against the black. */
+  --focus-color: var(--secondary);
+  --link-color: var(--secondary);
+  --link-color-hover: var(--white);
+}
