@@ -26,7 +26,7 @@ speellijstoverzichtEntries = speellijstoverzichtEntries.filter((e) => ((x) => x 
 let speellijstoverzicht2Entries: Record<string, any>[] = [...(await speellijstOverzicht())];
 speellijstoverzicht2Entries = speellijstoverzicht2Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.groep ?? e.groep)) === "komend");
 ---
-<Base title="Circusdrome | Asombro en un centímetro cuadrado" description="Circusdrome presenta pequeños espectáculos entre el teatro de calle y el circo, en sus propios carromatos y casetas. Descubre los espectáculos, las fechas y contrátanos." image="https://circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://circusdrome.nl/es/" lang="es">
+<Base title="Circusdrome | Asombro en un metro cuadrado" description="Circusdrome presenta pequeños espectáculos entre el teatro de calle y el circo, en sus propios carromatos y casetas. Descubre los espectáculos, las fechas y contrátanos." image="https://circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://circusdrome.nl/es/" lang="es">
   <Fragment slot="head">
     <link rel="icon" href="/favicon.svg?v=cc4296c154" type="image/svg+xml" />
     <meta name="theme-color" content="#b42428" />
@@ -56,7 +56,7 @@ speellijstoverzicht2Entries = speellijstoverzicht2Entries.filter((e) => ((x) => 
       <div class="hero__container" builder-data-element="container">
         <div class="hero__content" builder-data-element="div">
           <p class="hero__label eyebrow eyebrow--plaat" builder-data-element="text" data-motion="fade" data-motion-trigger="load">En festivales desde 2008</p>
-          <h1 class="hero__title" builder-data-element="heading">Asombro en un centímetro cuadrado</h1>
+          <h1 class="hero__title" builder-data-element="heading">Asombro en un metro cuadrado</h1>
           <p class="hero__lead" builder-data-element="text">Circusdrome presenta espectáculos entre el teatro de calle y el circo. Actuamos en carromatos y carpas nostálgicos de nuestro propio taller, pequeñas obras de arte en sí mismos. ¡Pasen y vean!</p>
           <div class="hero__actions" builder-data-element="flex" data-motion="rise" data-motion-trigger="load" data-motion-delay="450">
             <a class="hero__cta btn btn--accent btn--pill btn--l" builder-data-element="button" href="/es/boeken" data-magnetic="">

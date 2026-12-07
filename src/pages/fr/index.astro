@@ -26,7 +26,7 @@ speellijstoverzichtEntries = speellijstoverzichtEntries.filter((e) => ((x) => x 
 let speellijstoverzicht2Entries: Record<string, any>[] = [...(await speellijstOverzicht())];
 speellijstoverzicht2Entries = speellijstoverzicht2Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.groep ?? e.groep)) === "komend");
 ---
-<Base title="Circusdrome | L’émerveillement au centimètre carré" description="Circusdrome joue de petits spectacles entre théâtre de rue et cirque, dans ses propres roulottes et baraques. Découvrez les spectacles, les dates et réservez-nous." image="https://circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://circusdrome.nl/fr/" lang="fr">
+<Base title="Circusdrome | L’émerveillement au mètre carré" description="Circusdrome joue de petits spectacles entre théâtre de rue et cirque, dans ses propres roulottes et baraques. Découvrez les spectacles, les dates et réservez-nous." image="https://circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://circusdrome.nl/fr/" lang="fr">
   <Fragment slot="head">
     <link rel="icon" href="/favicon.svg?v=cc4296c154" type="image/svg+xml" />
     <meta name="theme-color" content="#b42428" />
@@ -56,7 +56,7 @@ speellijstoverzicht2Entries = speellijstoverzicht2Entries.filter((e) => ((x) => 
       <div class="hero__container" builder-data-element="container">
         <div class="hero__content" builder-data-element="div">
           <p class="hero__label eyebrow eyebrow--plaat" builder-data-element="text" data-motion="fade" data-motion-trigger="load">Dans les festivals depuis 2008</p>
-          <h1 class="hero__title" builder-data-element="heading">L’émerveillement au centimètre carré</h1>
+          <h1 class="hero__title" builder-data-element="heading">L’émerveillement au mètre carré</h1>
           <p class="hero__lead" builder-data-element="text">Circusdrome joue des spectacles entre théâtre de rue et cirque. Nous jouons dans des roulottes et des chapiteaux nostalgiques sortis de notre propre atelier, de petites œuvres d’art en soi. Approchez, approchez !</p>
           <div class="hero__actions" builder-data-element="flex" data-motion="rise" data-motion-trigger="load" data-motion-delay="450">
             <a class="hero__cta btn btn--accent btn--pill btn--l" builder-data-element="button" href="/fr/boeken" data-magnetic="">

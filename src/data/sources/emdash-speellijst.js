@@ -1244,13 +1244,22 @@ const named = (error) => {
    module stays loaded: there a page asked again asks again, so what was
    published since shows — the loops of one page, within two seconds, share. */
 const DEV = typeof import.meta.env !== 'undefined' && !!import.meta.env.DEV;
+/* Hand edit (7 December 2026): fetching every booking takes about two minutes (some eight hundred
+   requests), and the preview waited for it. On this computer — astro dev, and sitereal's canvas, where
+   import.meta.env does not exist — the rows of the last fetch that worked are used at once. A real build
+   (the live site) still fetches, and sitereal's build check still renews the copy. No copy yet: fetch. */
+const LOCAL = DEV || typeof import.meta.env === 'undefined';
+async function localRows() {
+  const copy = await readFile(SNAPSHOT, 'utf8').then(JSON.parse).catch(() => null);
+  return Array.isArray(copy) && copy.length ? copy : load().then(kept, lastRows);
+}
 let rows;
 let asked = 0;
 /** Every row of "Boekingen". */
 export function emdashSpeellijst() {
   if (DEV && rows && Date.now() - asked > 2000) rows = undefined;
   if (!rows) asked = Date.now();
-  return (rows ??= (CHECK ? checked() : load().then(kept, lastRows)).then(local).catch(named));
+  return (rows ??= (CHECK ? checked() : LOCAL ? localRows() : load().then(kept, lastRows)).then(local).catch(named));
 }
 
 let media;

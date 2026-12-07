@@ -12776,11 +12776,7 @@
    "url": ""
   },
   "evenement": {
-   "id": "01M82648YV4W35F2DVBMNNCYQ8",
-   "slug": "festival-bockesprongen-boxtel",
-   "title": "Festival Bockesprongen",
-   "collection": "evenementen",
-   "url": ""
+   "id": "01M82648YV4W35F2DVBMNNCYQ8"
   },
   "id": "01M8264QRWD1S2K1XC80T08R1Z",
   "slug": "2024-09-15-de-sleutel-van-het-circus-festival-bockesprongen",
@@ -12813,7 +12809,11 @@
    "url": ""
   },
   "evenement": {
-   "id": "01M82649CH244Q5PKY9K95VADY"
+   "id": "01M82649CH244Q5PKY9K95VADY",
+   "slug": "straattheaterfestival-uithuizen",
+   "title": "Straattheaterfestival",
+   "collection": "evenementen",
+   "url": ""
   },
   "id": "01M8264QRGST62N8FC4Z4TDKAT",
   "slug": "2024-09-21-de-sleutel-van-het-circus-straattheaterfestival",
@@ -14566,11 +14566,7 @@
    "id": "01M81BNMN3EX2ZE0YGMAXDNACD"
   },
   "evenement": {
-   "id": "01M82648YV4W35F2DVBMNNCYQ8",
-   "slug": "festival-bockesprongen-boxtel",
-   "title": "Festival Bockesprongen",
-   "collection": "evenementen",
-   "url": ""
+   "id": "01M82648YV4W35F2DVBMNNCYQ8"
   },
   "id": "01M8264Q1FWBNTFVHY7A0KA0QR",
   "slug": "2026-09-20-la-fuente-del-amor-festival-bockesprongen",

@@ -26,7 +26,7 @@ speellijstoverzichtEntries = speellijstoverzichtEntries.filter((e) => ((x) => x 
 let speellijstoverzicht2Entries: Record<string, any>[] = [...(await speellijstOverzicht())];
 speellijstoverzicht2Entries = speellijstoverzicht2Entries.filter((e) => ((x) => x instanceof Date ? x.toISOString().slice(0, 10) : String(x ?? ''))((e.data?.groep ?? e.groep)) === "komend");
 ---
-<Base title="Circusdrome | Wonder by the square centimetre" description="Circusdrome plays small shows on the borderline between street theatre and circus, in its own wagons and booths. See the shows, the tour dates and book us." image="https://circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://circusdrome.nl/en/" lang="en">
+<Base title="Circusdrome | Wonder by the square metre" description="Circusdrome plays small shows on the borderline between street theatre and circus, in its own wagons and booths. See the shows, the tour dates and book us." image="https://circusdrome.nl/images/karavaan-festival.jpg" siteName="Circusdrome" canonical="https://circusdrome.nl/en/" lang="en">
   <Fragment slot="head">
     <link rel="icon" href="/favicon.svg?v=cc4296c154" type="image/svg+xml" />
     <meta name="theme-color" content="#b42428" />
@@ -56,7 +56,7 @@ speellijstoverzicht2Entries = speellijstoverzicht2Entries.filter((e) => ((x) => 
       <div class="hero__container" builder-data-element="container">
         <div class="hero__content" builder-data-element="div">
           <p class="hero__label eyebrow eyebrow--plaat" builder-data-element="text" data-motion="fade" data-motion-trigger="load">At festivals since 2008</p>
-          <h1 class="hero__title" builder-data-element="heading">Wonder by the square centimetre</h1>
+          <h1 class="hero__title" builder-data-element="heading">Wonder by the square metre</h1>
           <p class="hero__lead" builder-data-element="text">Circusdrome plays shows on the borderline between street theatre and circus. We perform in nostalgic wagons and tents from our own workshop, little works of art in themselves. Roll up, roll up!</p>
           <div class="hero__actions" builder-data-element="flex" data-motion="rise" data-motion-trigger="load" data-motion-delay="450">
             <a class="hero__cta btn btn--accent btn--pill btn--l" builder-data-element="button" href="/en/boeken" data-magnetic="">
