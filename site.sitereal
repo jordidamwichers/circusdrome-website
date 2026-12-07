@@ -7881,8 +7881,7 @@
               "text": "More information",
               "marks": {
                 "text": {
-                  "from": "1xyrb9z1",
-                  "by": "machine"
+                  "from": "1xyrb9z1"
                 }
               }
             },
@@ -7890,8 +7889,7 @@
               "text": "Request a quote",
               "marks": {
                 "text": {
-                  "from": "1b3utqs1",
-                  "by": "machine"
+                  "from": "1b3utqs1"
                 }
               }
             }
@@ -23078,7 +23076,7 @@
                       "attrs": {
                         "builder-data-element": "heading"
                       },
-                      "text": "Verwondering op de vierkante centimeter",
+                      "text": "Verwondering op de vierkante meter",
                       "name": "title",
                       "id": "h1-mx79kv6q-146"
                     },
@@ -24048,11 +24046,10 @@
       "js": "",
       "translations": {
         "en": {
-          "title": "Circusdrome | Wonder by the square centimetre",
+          "title": "Circusdrome | Wonder by the square metre",
           "marks": {
             "title": {
-              "from": "1qzxan10",
-              "by": "machine"
+              "from": "1qzxan10"
             },
             "seo.description": {
               "from": "0sjg1mg0",
@@ -24439,11 +24436,10 @@
           }
         },
         "de": {
-          "title": "Circusdrome | Staunen auf dem Quadratzentimeter",
+          "title": "Circusdrome | Staunen auf dem Quadratmeter",
           "marks": {
             "title": {
-              "from": "1qzxan10",
-              "by": "machine"
+              "from": "1qzxan10"
             },
             "seo.description": {
               "from": "0sjg1mg0",
@@ -24830,11 +24826,10 @@
           }
         },
         "fr": {
-          "title": "Circusdrome | L’émerveillement au centimètre carré",
+          "title": "Circusdrome | L’émerveillement au mètre carré",
           "marks": {
             "title": {
-              "from": "1qzxan10",
-              "by": "machine"
+              "from": "1qzxan10"
             },
             "seo.description": {
               "from": "0sjg1mg0",
@@ -25221,11 +25216,10 @@
           }
         },
         "es": {
-          "title": "Circusdrome | Asombro en un centímetro cuadrado",
+          "title": "Circusdrome | Asombro en un metro cuadrado",
           "marks": {
             "title": {
-              "from": "1qzxan10",
-              "by": "machine"
+              "from": "1qzxan10"
             },
             "seo.description": {
               "from": "0sjg1mg0",
@@ -35026,7 +35020,7 @@
     "src/pages/fr/verhuur.astro": "0856fce2aea7a5be",
     "src/pages/fr/voorstellingen.astro": "1a570f15461a4f34",
     "src/pages/fr/voorstellingen/[...emdashVoorstellingen].astro": "61828d13e3b13efa",
-    "src/pages/index.astro": "f9a2da4209992e77",
+    "src/pages/index.astro": "0c2f7d9b92c12bc5",
     "src/pages/over-ons.astro": "65e941a63f7a54e0",
     "src/pages/privacy.astro": "141a3e384b961e90",
     "src/pages/speellijst.astro": "1fe0110a8a447e7c",
