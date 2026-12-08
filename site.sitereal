@@ -6510,7 +6510,7 @@
                       "loop": {
                         "source": "custom",
                         "itemName": "clip",
-                        "custom": "[...String(props.page.content ?? '').matchAll(/<a[^>]+href=\"([^\"]+)\"[^>]*>([^<]*)<\\/a>/gi)].map((m) => { const title = m[2].trim(); const film = m[1].match(/(?:youtube\\.com\\/(?:watch\\?(?:.*&)?(?:amp;)?v=|shorts\\/)|youtu\\.be\\/)([\\w-]{11})/i); if (film) return { href: 'https://www.youtube.com/watch?v=' + film[1], src: '/images/pers/youtube-' + film[1] + '.jpg', title, film: true, target: '_blank', rel: 'noopener' }; return /\\.(?:jpe?g|png|webp)$/i.test(m[1]) ? { href: m[1], src: m[1], title } : null; }).filter(Boolean).map((c, i) => ({ ...c, wacht: (i % 4) * 60, draai: i % 2 ? 3 : -3 }))"
+                        "custom": "[...String(props.page.content ?? '').replace(/(?<=href=\"([^\"]+)\"[^>]*>[^<]*)<\\/a>(\\s*)<a[^>]+href=\"\\1\"[^>]*>/gi, '$2').matchAll(/<a[^>]+href=\"([^\"]+)\"[^>]*>([^<]*)<\\/a>/gi)].map((m) => { const title = m[2].trim(); const film = m[1].match(/(?:youtube\\.com\\/(?:watch\\?(?:.*&)?(?:amp;)?v=|shorts\\/)|youtu\\.be\\/)([\\w-]{11})/i); if (film) return { href: 'https://www.youtube.com/watch?v=' + film[1], src: '/images/pers/youtube-' + film[1] + '.jpg', title, film: true, target: '_blank', rel: 'noopener' }; return /\\.(?:jpe?g|png|webp)$/i.test(m[1]) ? { href: m[1], src: m[1], title } : null; }).filter(Boolean).map((c, i) => ({ ...c, wacht: (i % 4) * 60, draai: i % 2 ? 3 : -3 }))"
                       },
                       "children": [
                         {
@@ -35553,11 +35553,11 @@
     "src/components/NewsletterSignup.en.astro": "48224430bd168278",
     "src/components/NewsletterSignup.es.astro": "8a3392bb82b7b34b",
     "src/components/NewsletterSignup.fr.astro": "e2a1ff94969f5682",
-    "src/components/PageDetail.astro": "f1aaeb11834c3baa*f1aaeb11834c3baa",
-    "src/components/PageDetail.de.astro": "7094379c6d3753d4",
-    "src/components/PageDetail.en.astro": "3542900309247738",
-    "src/components/PageDetail.es.astro": "d50b2d956ed6b981",
-    "src/components/PageDetail.fr.astro": "d08c42ecba4d9311",
+    "src/components/PageDetail.astro": "72475b5b5d433cf9*72475b5b5d433cf9",
+    "src/components/PageDetail.de.astro": "a2ae91d550381ee9",
+    "src/components/PageDetail.en.astro": "90f3ca2cbde92712",
+    "src/components/PageDetail.es.astro": "e52da715f0750a0f",
+    "src/components/PageDetail.fr.astro": "8754e2927c07c194",
     "src/components/popups/FilmModalPopup.astro": "d0c6646effb47aae",
     "src/components/popups/FilmModalPopup.de.astro": "f7323fca7b763724",
     "src/components/popups/FilmModalPopup.en.astro": "33d7a0fc0235a09d",
