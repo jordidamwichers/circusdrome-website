@@ -9,7 +9,7 @@ interface Props {
 }
 const { page = {} } = Astro.props;
 import { nieuwsbrieven } from "../data/sources/nieuwsbrieven.js";
-let nieuwsbrievenEntries: Record<string, any>[] = [...(await nieuwsbrieven())];
+let nieuwsbrieven2Entries: Record<string, any>[] = [...(await nieuwsbrieven())];
 ---
 <section class="page-hero" builder-data-element="section" data-hero="">
   {(page.slug === 'pers') && (
@@ -32,10 +32,18 @@ let nieuwsbrievenEntries: Record<string, any>[] = [...(await nieuwsbrieven())];
     )}
     {(page.slug === 'pers') && (
       <div class="page-clips" builder-data-element="div" data-motion="rise" data-motion-stagger="60">
-        {(([...String(page.content ?? '').matchAll(/<a[^>]+href="([^"]+\.(?:jpe?g|png|webp))"[^>]*>([^<]*)<\/a>/gi)].map((m) => ({ src: m[1], title: m[2].trim() })) ?? []) as any[]).map((clip) => (
+        {(([...String(page.content ?? '').matchAll(/<a[^>]+href="([^"]+)"[^>]*>([^<]*)<\/a>/gi)].map((m) => { const title = m[2].trim(); const film = m[1].match(/(?:youtube\.com\/(?:watch\?(?:.*&)?(?:amp;)?v=|shorts\/)|youtu\.be\/)([\w-]{11})/i); if (film) return { href: 'https://www.youtube.com/watch?v=' + film[1], src: '/images/pers/youtube-' + film[1] + '.jpg', title, film: true, target: '_blank', rel: 'noopener' }; return /\.(?:jpe?g|png|webp)$/i.test(m[1]) ? { href: m[1], src: m[1], title } : null; }).filter(Boolean) ?? []) as any[]).map((clip) => (
           <figure class="page-clip" builder-data-element="figure">
-            <a class="page-clip__link" builder-data-element="link" href={clip.src}>
+            <a class="page-clip__link" builder-data-element="link" href={clip.href} target={clip.target} rel={clip.rel}>
               <SiterealImage src={clip.src} sizing={{ widths: [480, 768, 1200, 1600, 2000] }} resolution={clip?.resolution} remoteSrcset={clip?.srcset || undefined} remoteWidth={clip?.width || undefined} remoteHeight={clip?.height || undefined} class="page-clip__image" builder-data-element="image" alt={clip.title} loading="lazy" sizes="(min-width: 56rem) 30vw, (min-width: 36rem) 45vw, 90vw" style={clip?.focus ? `object-position: ${clip?.focus}` : undefined} />
+              {(clip.film) && (
+                <span class="page-clip__play" builder-data-element="span" aria-hidden="true">
+                  <svg class="page-clip__play-icon" builder-data-element="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                </span>
+              )}
+              {(clip.film) && (
+                <span class="accessibly-hidden" builder-data-element="span">(vidéo sur YouTube, s’ouvre dans une nouvelle fenêtre)</span>
+              )}
             </a>
             <figcaption class="page-clip__caption" builder-data-element="text">{clip.title}</figcaption>
           </figure>
@@ -48,7 +56,7 @@ let nieuwsbrievenEntries: Record<string, any>[] = [...(await nieuwsbrieven())];
     {(page.slug === 'nieuwsbrief') && (
       <div class="page-archief" builder-data-element="div" id="archief" data-motion="rise">
         <h2 class="page-archief__titel" builder-data-element="heading">Bulletins précédents</h2>
-        {nieuwsbrievenEntries.map((rij) => (
+        {nieuwsbrieven2Entries.map((rij) => (
           <div class="page-archief__taal" builder-data-element="div">
             {(rij.items?.length > 0 && rij.taal === ((l) => (['en', 'de', 'fr', 'es'].includes(l) ? l : 'nl'))(Astro.url.pathname.split('/')[1])) && (
               <ul class="page-archief__lijst" builder-data-element="div" role="list">
@@ -242,6 +250,7 @@ let nieuwsbrievenEntries: Record<string, any>[] = [...(await nieuwsbrieven())];
   }
 
   .page-clip__link {
+    position: relative;
     display: block;
     box-shadow: 0 0.75rem 2rem var(--black-60);
 
@@ -364,6 +373,26 @@ let nieuwsbrievenEntries: Record<string, any>[] = [...(await nieuwsbrieven())];
     &:hover {
       color: var(--secondary);
     }
+  }
+
+  .page-clip__play {
+    /* A report on YouTube (no embed): a play mark in the middle of its still, which opens YouTube in a new window. */
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    pointer-events: none;
+    color: var(--white);
+  }
+
+  .page-clip__play-icon {
+    display: block;
+    inline-size: 4rem;
+    block-size: 4rem;
+    padding: var(--space-s);
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0.25rem 1rem var(--black-60);
   }
 </style>
 <script>

@@ -6504,13 +6504,124 @@
                   },
                   "children": [
                     {
-                      "id": "r-code-i2",
-                      "tag": "astro-code",
+                      "tag": "loop",
+                      "name": "Knipsels en reportages",
                       "attrs": {
-                        "builder-data-element": "code"
+                        "builder-data-element": "loop"
                       },
-                      "children": [],
-                      "html": "{(([...String(page.content ?? '').matchAll(/<a[^>]+href=\"([^\"]+\\.(?:jpe?g|png|webp))\"[^>]*>([^<]*)<\\/a>/gi)].map((m) => ({ src: m[1], title: m[2].trim() })) ?? []) as any[]).map((clip) => (\n          <figure class=\"page-clip\" builder-data-element=\"figure\">\n            <a class=\"page-clip__link\" builder-data-element=\"link\" href={clip.src}>\n              <SiterealImage src={clip.src} sizing={{ widths: [480, 768, 1200, 1600, 2000] }} resolution={clip?.resolution} remoteSrcset={clip?.srcset || undefined} remoteWidth={clip?.width || undefined} remoteHeight={clip?.height || undefined} class=\"page-clip__image\" builder-data-element=\"image\" alt={clip.title} loading=\"lazy\" sizes=\"(min-width: 56rem) 30vw, (min-width: 36rem) 45vw, 90vw\" style={clip?.focus ? `object-position: ${clip?.focus}` : undefined} />\n            </a>\n            <figcaption class=\"page-clip__caption\" builder-data-element=\"text\">{clip.title}</figcaption>\n          </figure>\n        ))}"
+                      "loop": {
+                        "source": "custom",
+                        "itemName": "clip",
+                        "custom": "[...String(props.page.content ?? '').matchAll(/<a[^>]+href=\"([^\"]+)\"[^>]*>([^<]*)<\\/a>/gi)].map((m) => { const title = m[2].trim(); const film = m[1].match(/(?:youtube\\.com\\/(?:watch\\?(?:.*&)?(?:amp;)?v=|shorts\\/)|youtu\\.be\\/)([\\w-]{11})/i); if (film) return { href: 'https://www.youtube.com/watch?v=' + film[1], src: '/images/pers/youtube-' + film[1] + '.jpg', title, film: true, target: '_blank', rel: 'noopener' }; return /\\.(?:jpe?g|png|webp)$/i.test(m[1]) ? { href: m[1], src: m[1], title } : null; }).filter(Boolean)"
+                      },
+                      "children": [
+                        {
+                          "tag": "figure",
+                          "name": "knipsel",
+                          "classes": [
+                            "page-clip"
+                          ],
+                          "attrs": {
+                            "builder-data-element": "figure"
+                          },
+                          "children": [
+                            {
+                              "tag": "a",
+                              "name": "link",
+                              "classes": [
+                                "page-clip__link"
+                              ],
+                              "attrs": {
+                                "builder-data-element": "link",
+                                "href": "{clip.href}",
+                                "target": "{clip.target}",
+                                "rel": "{clip.rel}"
+                              },
+                              "children": [
+                                {
+                                  "tag": "img",
+                                  "name": "image",
+                                  "classes": [
+                                    "page-clip__image"
+                                  ],
+                                  "attrs": {
+                                    "builder-data-element": "image",
+                                    "src": "{clip.src}",
+                                    "alt": "{clip.title}",
+                                    "loading": "lazy",
+                                    "data-image-widths": "auto",
+                                    "sizes": "(min-width: 56rem) 30vw, (min-width: 36rem) 45vw, 90vw"
+                                  },
+                                  "id": "img-mxemqpx8-3"
+                                },
+                                {
+                                  "tag": "span",
+                                  "name": "play",
+                                  "classes": [
+                                    "page-clip__play"
+                                  ],
+                                  "attrs": {
+                                    "builder-data-element": "span",
+                                    "aria-hidden": "true"
+                                  },
+                                  "cond": {
+                                    "mode": "custom",
+                                    "expr": "clip.film"
+                                  },
+                                  "children": [
+                                    {
+                                      "tag": "svg",
+                                      "name": "icoon",
+                                      "classes": [
+                                        "page-clip__play-icon"
+                                      ],
+                                      "attrs": {
+                                        "builder-data-element": "icon",
+                                        "viewBox": "0 0 24 24",
+                                        "aria-hidden": "true"
+                                      },
+                                      "html": "<path fill=\"currentColor\" d=\"M8 5v14l11-7z\"/>",
+                                      "id": "svg-mxemqpx8-5"
+                                    }
+                                  ],
+                                  "id": "span-mxemqpx8-4"
+                                },
+                                {
+                                  "tag": "span",
+                                  "name": "nieuw venster",
+                                  "classes": [
+                                    "accessibly-hidden"
+                                  ],
+                                  "attrs": {
+                                    "builder-data-element": "span"
+                                  },
+                                  "cond": {
+                                    "mode": "custom",
+                                    "expr": "clip.film"
+                                  },
+                                  "text": "(video op YouTube, opent in een nieuw venster)",
+                                  "id": "span-mxemqpx8-6"
+                                }
+                              ],
+                              "id": "a-mxemqpx8-2"
+                            },
+                            {
+                              "tag": "figcaption",
+                              "name": "caption",
+                              "classes": [
+                                "page-clip__caption"
+                              ],
+                              "attrs": {
+                                "builder-data-element": "text"
+                              },
+                              "text": "{clip.title}",
+                              "id": "figcaption-mxemqpx8-7"
+                            }
+                          ],
+                          "id": "figure-mxemqpx8-1"
+                        }
+                      ],
+                      "id": "r-code-i2"
                     }
                   ],
                   "id": "div-mwus5pba-1294"
@@ -6805,7 +6916,7 @@
             },
             {
               "selector": ".page-clip__link",
-              "css": "display: block;\nbox-shadow: 0 0.75rem 2rem var(--black-60);\n\n&:focus-visible {\n  outline: var(--focus-width) var(--focus-style) var(--focus-color);\n  outline-offset: var(--focus-offset);\n}"
+              "css": "position: relative;\ndisplay: block;\nbox-shadow: 0 0.75rem 2rem var(--black-60);\n\n&:focus-visible {\n  outline: var(--focus-width) var(--focus-style) var(--focus-color);\n  outline-offset: var(--focus-offset);\n}"
             },
             {
               "selector": ".page-clip__image",
@@ -6858,6 +6969,14 @@
             {
               "selector": ".page-archief__alles",
               "css": "color: var(--white);\ntext-decoration: underline;\ntext-decoration-color: var(--secondary);\ntext-underline-offset: 0.2em;\n\n&:hover {\n  color: var(--secondary);\n}"
+            },
+            {
+              "selector": ".page-clip__play",
+              "css": "/* A report on YouTube (no embed): a play mark in the middle of its still, which opens YouTube in a new window. */\nposition: absolute;\ninset: 0;\ndisplay: grid;\nplace-content: center;\npointer-events: none;\ncolor: var(--white);"
+            },
+            {
+              "selector": ".page-clip__play-icon",
+              "css": "display: block;\ninline-size: 4rem;\nblock-size: 4rem;\npadding: var(--space-s);\nborder-radius: 50%;\nbackground: var(--primary);\nbox-shadow: 0 0.25rem 1rem var(--black-60);"
             }
           ]
         }
@@ -6922,6 +7041,15 @@
                   "by": "machine"
                 }
               }
+            },
+            "span-mxemqpx8-6": {
+              "text": "(video on YouTube, opens in a new window)",
+              "marks": {
+                "text": {
+                  "from": "0jucx4g1",
+                  "by": "machine"
+                }
+              }
             }
           }
         },
@@ -6979,6 +7107,15 @@
               "marks": {
                 "text": {
                   "from": "0doy2fr0",
+                  "by": "machine"
+                }
+              }
+            },
+            "span-mxemqpx8-6": {
+              "text": "(Video auf YouTube, öffnet in einem neuen Fenster)",
+              "marks": {
+                "text": {
+                  "from": "0jucx4g1",
                   "by": "machine"
                 }
               }
@@ -7042,6 +7179,15 @@
                   "by": "machine"
                 }
               }
+            },
+            "span-mxemqpx8-6": {
+              "text": "(vidéo sur YouTube, s’ouvre dans une nouvelle fenêtre)",
+              "marks": {
+                "text": {
+                  "from": "0jucx4g1",
+                  "by": "machine"
+                }
+              }
             }
           }
         },
@@ -7096,6 +7242,15 @@
               "marks": {
                 "text": {
                   "from": "0doy2fr0",
+                  "by": "machine"
+                }
+              }
+            },
+            "span-mxemqpx8-6": {
+              "text": "(vídeo en YouTube, se abre en una ventana nueva)",
+              "marks": {
+                "text": {
+                  "from": "0jucx4g1",
                   "by": "machine"
                 }
               }
@@ -34903,11 +35058,11 @@
     "src/components/NewsletterSignup.en.astro": "48224430bd168278",
     "src/components/NewsletterSignup.es.astro": "8a3392bb82b7b34b",
     "src/components/NewsletterSignup.fr.astro": "e2a1ff94969f5682",
-    "src/components/PageDetail.astro": "b838998777703887*e617beb3fd545457",
-    "src/components/PageDetail.de.astro": "f7da0358f64705be*00b23c1204342817",
-    "src/components/PageDetail.en.astro": "6de22158ae9d251a*95c2a92de6c30dcc",
-    "src/components/PageDetail.es.astro": "1f80e9c0c139b2ff*ead364f0a25481a3",
-    "src/components/PageDetail.fr.astro": "cde1e3ecbbc7c845*886f0f84ca4e89a6",
+    "src/components/PageDetail.astro": "42767142716b3d09*42767142716b3d09",
+    "src/components/PageDetail.de.astro": "e913e28af50866ba",
+    "src/components/PageDetail.en.astro": "74a49076c7fc6615",
+    "src/components/PageDetail.es.astro": "cbb16e85078e581d",
+    "src/components/PageDetail.fr.astro": "4eafaa68b598297b",
     "src/components/popups/FilmModalPopup.astro": "d0c6646effb47aae",
     "src/components/popups/FilmModalPopup.de.astro": "f7323fca7b763724",
     "src/components/popups/FilmModalPopup.en.astro": "33d7a0fc0235a09d",

@@ -17,6 +17,36 @@
   "etag": "W/\"226116-1795535238344\"",
   "modified": "Tue, 24 Nov 2026 15:47:18 GMT"
  },
+ "https://cms.circusdrome.nl/_emdash/api/media/file/01M9ANHHTPV8B5NDSD5GSPPVQ4.01M9ANHK97TVA7YXMBVC07AYM8.jpg": {
+  "path": "/media/sources/emdash-pages/01M9ANHHTPV8B5NDSD5GSPPVQ4.01M9ANHK97TVA7YXMBVC07AYM8.jpg",
+  "size": 2795013,
+  "etag": "W/\"2795013-1796728213100\"",
+  "modified": "Tue, 08 Dec 2026 11:10:13 GMT"
+ },
+ "https://cms.circusdrome.nl/_emdash/api/media/file/01M9ANHHVMG82TGEA7R7NJSENP.01M9ANHJQ8GYTGY6C48CQGW370.png": {
+  "path": "/media/sources/emdash-pages/01M9ANHHVMG82TGEA7R7NJSENP.01M9ANHJQ8GYTGY6C48CQGW370.png",
+  "size": 745754,
+  "etag": "W/\"745754-1796728212450\"",
+  "modified": "Tue, 08 Dec 2026 11:10:12 GMT"
+ },
+ "https://cms.circusdrome.nl/_emdash/api/media/file/01M9ANHKA1EH1RQXKSV28Z4PXZ.01M9ANHKJE13X09HPPGW5Q2C66.jpg": {
+  "path": "/media/sources/emdash-pages/01M9ANHKA1EH1RQXKSV28Z4PXZ.01M9ANHKJE13X09HPPGW5Q2C66.jpg",
+  "size": 334737,
+  "etag": "W/\"334737-1796728213248\"",
+  "modified": "Tue, 08 Dec 2026 11:10:13 GMT"
+ },
+ "https://cms.circusdrome.nl/_emdash/api/media/file/01M9ANHKQBYHQMTCE05X2B8N72.01M9ANHM1KNKRFCRWAPH3GS4R5.jpg": {
+  "path": "/media/sources/emdash-pages/01M9ANHKQBYHQMTCE05X2B8N72.01M9ANHM1KNKRFCRWAPH3GS4R5.jpg",
+  "size": 376589,
+  "etag": "W/\"376589-1796728213838\"",
+  "modified": "Tue, 08 Dec 2026 11:10:13 GMT"
+ },
+ "https://cms.circusdrome.nl/_emdash/api/media/file/01M9ANRCZ672B95CYZVZYK74TP.01M9ANRD4KW09YSBRJQ7X6X3CY.jpg": {
+  "path": "/media/sources/emdash-pages/01M9ANRCZ672B95CYZVZYK74TP.01M9ANRD4KW09YSBRJQ7X6X3CY.jpg",
+  "size": 98664,
+  "etag": "W/\"98664-1796728436111\"",
+  "modified": "Tue, 08 Dec 2026 11:13:56 GMT"
+ },
  "https://cms.circusdrome.nl/_emdash/api/media/file/09N32JSXHYEKAPCEV06WKN6TDC.jpg": {
   "path": "/media/sources/emdash-pages/09N32JSXHYEKAPCEV06WKN6TDC.jpg",
   "size": 466121,
