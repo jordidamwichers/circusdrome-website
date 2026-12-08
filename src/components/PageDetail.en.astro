@@ -31,22 +31,24 @@ let nieuwsbrieven2Entries: Record<string, any>[] = [...(await nieuwsbrieven())];
       <div class="page-body__content" builder-data-element="rich-text" data-motion="rise"><SiterealRichText html={page.content} /></div>
     )}
     {(page.slug === 'pers') && (
-      <div class="page-clips" builder-data-element="div" data-motion="rise" data-motion-stagger="60">
-        {(([...String(page.content ?? '').matchAll(/<a[^>]+href="([^"]+)"[^>]*>([^<]*)<\/a>/gi)].map((m) => { const title = m[2].trim(); const film = m[1].match(/(?:youtube\.com\/(?:watch\?(?:.*&)?(?:amp;)?v=|shorts\/)|youtu\.be\/)([\w-]{11})/i); if (film) return { href: 'https://www.youtube.com/watch?v=' + film[1], src: '/images/pers/youtube-' + film[1] + '.jpg', title, film: true, target: '_blank', rel: 'noopener' }; return /\.(?:jpe?g|png|webp)$/i.test(m[1]) ? { href: m[1], src: m[1], title } : null; }).filter(Boolean) ?? []) as any[]).map((clip) => (
-          <figure class="page-clip" builder-data-element="figure">
-            <a class="page-clip__link" builder-data-element="link" href={clip.href} target={clip.target} rel={clip.rel}>
-              <SiterealImage src={clip.src} sizing={{ widths: [480, 768, 1200, 1600, 2000] }} resolution={clip?.resolution} remoteSrcset={clip?.srcset || undefined} remoteWidth={clip?.width || undefined} remoteHeight={clip?.height || undefined} class="page-clip__image" builder-data-element="image" alt={clip.title} loading="lazy" sizes="(min-width: 56rem) 30vw, (min-width: 36rem) 45vw, 90vw" style={clip?.focus ? `object-position: ${clip?.focus}` : undefined} />
-              {(clip.film) && (
-                <span class="page-clip__play" builder-data-element="span" aria-hidden="true">
-                  <svg class="page-clip__play-icon" builder-data-element="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
-                </span>
-              )}
-              {(clip.film) && (
-                <span class="accessibly-hidden" builder-data-element="span">(video on YouTube, opens in a new window)</span>
-              )}
-            </a>
-            <figcaption class="page-clip__caption" builder-data-element="text">{clip.title}</figcaption>
-          </figure>
+      <div class="page-clips" builder-data-element="div">
+        {(([...String(page.content ?? '').matchAll(/<a[^>]+href="([^"]+)"[^>]*>([^<]*)<\/a>/gi)].map((m) => { const title = m[2].trim(); const film = m[1].match(/(?:youtube\.com\/(?:watch\?(?:.*&)?(?:amp;)?v=|shorts\/)|youtu\.be\/)([\w-]{11})/i); if (film) return { href: 'https://www.youtube.com/watch?v=' + film[1], src: '/images/pers/youtube-' + film[1] + '.jpg', title, film: true, target: '_blank', rel: 'noopener' }; return /\.(?:jpe?g|png|webp)$/i.test(m[1]) ? { href: m[1], src: m[1], title } : null; }).filter(Boolean).map((c, i) => ({ ...c, wacht: (i % 4) * 60, draai: i % 2 ? 3 : -3 })) ?? []) as any[]).map((clip) => (
+          <div class="page-clip" builder-data-element="div" data-motion="rise" data-motion-rotate={clip.draai} data-motion-delay={clip.wacht}>
+            <figure class="page-clip__blad" builder-data-element="figure">
+              <a class="page-clip__link" builder-data-element="link" href={clip.href} target={clip.target} rel={clip.rel}>
+                <SiterealImage src={clip.src} sizing={{ widths: [480, 768, 1200, 1600, 2000] }} resolution={clip?.resolution} remoteSrcset={clip?.srcset || undefined} remoteWidth={clip?.width || undefined} remoteHeight={clip?.height || undefined} class="page-clip__image" builder-data-element="image" alt={clip.title} loading="lazy" sizes="(min-width: 56rem) 30vw, (min-width: 36rem) 45vw, 90vw" style={clip?.focus ? `object-position: ${clip?.focus}` : undefined} />
+                {(clip.film) && (
+                  <span class="page-clip__play" builder-data-element="span" aria-hidden="true">
+                    <svg class="page-clip__play-icon" builder-data-element="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+                  </span>
+                )}
+                {(clip.film) && (
+                  <span class="accessibly-hidden" builder-data-element="span">(video on YouTube, opens in a new window)</span>
+                )}
+              </a>
+              <figcaption class="page-clip__caption" builder-data-element="text">{clip.title}</figcaption>
+            </figure>
+          </div>
         ))}
       </div>
     )}
@@ -83,6 +85,31 @@ let nieuwsbrieven2Entries: Record<string, any>[] = [...(await nieuwsbrieven())];
     )}
   </div>
 </section>
+{(page.slug === 'pers') && (
+  <dialog class="clip-view" builder-data-element="div" aria-label="View clipping">
+    <button class="clip-view__close clip-view__knop" builder-data-element="button" type="button" aria-label="Close">
+      <svg class="clip-view__icon" builder-data-element="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <button class="clip-view__zoom clip-view__knop" builder-data-element="button" type="button" aria-label="Zoom in" aria-pressed="false">
+      <svg class="clip-view__icon" builder-data-element="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35M11 8v6M8 11h6"/></svg>
+    </button>
+    <div class="clip-view__stage" builder-data-element="div" tabindex="-1">
+      <img class="clip-view__image" builder-data-element="image" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" draggable="false" />
+    </div>
+    <div class="clip-view__bar" builder-data-element="div">
+      <button class="clip-view__prev clip-view__knop" builder-data-element="button" type="button" aria-label="Previous">
+        <svg class="clip-view__icon" builder-data-element="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m12 19-7-7 7-7M19 12H5"/></svg>
+      </button>
+      <p class="clip-view__caption" builder-data-element="text" aria-live="polite">
+        <span class="clip-view__title" builder-data-element="span"></span>
+        <span class="clip-view__count" builder-data-element="span"></span>
+      </p>
+      <button class="clip-view__next clip-view__knop" builder-data-element="button" type="button" aria-label="Next">
+        <svg class="clip-view__icon" builder-data-element="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </dialog>
+)}
 <style>
   /* PageDetail */
   .page-hero {
@@ -129,6 +156,9 @@ let nieuwsbrieven2Entries: Record<string, any>[] = [...(await nieuwsbrieven())];
   .page-body {
     --heading-color: var(--white);
     --text-color: var(--white-80);
+    /* The clippings turn a little as they come in: on a phone that must not widen the page. */
+    overflow: hidden;
+    overflow: clip;
     padding-inline: var(--site-padding);
     padding-block: var(--section-space-l) var(--section-space-xl);
     background: var(--neutral);
@@ -211,14 +241,10 @@ let nieuwsbrieven2Entries: Record<string, any>[] = [...(await nieuwsbrieven())];
   }
 
   .page-clip {
+    /* A clipping's place on the board: it comes in by itself when scrolled to (the runtime's inline transition stays here, so the hover of the sheet inside keeps its own). */
     --tilt: -1.5deg;
     break-inside: avoid;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
     margin: 0 0 var(--space-xl);
-    rotate: var(--tilt);
-    transition: rotate var(--hover-beweging) var(--motion-ease), scale var(--hover-beweging) var(--motion-ease);
 
     &:nth-child(3n + 2) {
       --tilt: 1.2deg;
@@ -230,22 +256,6 @@ let nieuwsbrieven2Entries: Record<string, any>[] = [...(await nieuwsbrieven())];
 
     &:nth-child(4n) {
       --tilt: 2deg;
-    }
-
-    &:focus-within {
-      rotate: 0deg;
-      scale: 1.03;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      &:hover {
-        rotate: 0deg;
-        scale: 1.03;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
     }
   }
 
@@ -394,7 +404,309 @@ let nieuwsbrieven2Entries: Record<string, any>[] = [...(await nieuwsbrieven())];
     background: var(--primary);
     box-shadow: 0 0.25rem 1rem var(--black-60);
   }
+
+  .page-clip__blad {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin: 0;
+    rotate: var(--tilt);
+    transition: rotate var(--hover-beweging) var(--motion-ease), scale var(--hover-beweging) var(--motion-ease);
+
+    &:has(:focus-visible) {
+      rotate: 0deg;
+      scale: 1.03;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        rotate: 0deg;
+        scale: 1.03;
+      }
+    }
+
+    &:has(.page-clip__link:active) {
+      scale: 0.98;
+      transition-duration: 160ms;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .clip-view {
+    /* The lightbox of the press page: opens as a peephole from the middle of the screen (0.4s), closes quicker (0.2s). A browser without dialog just opens the picture. */
+    --gat: inset(calc(50% - 1.2rem) round 0.5rem);
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100vh;
+    block-size: 100dvh;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    color: var(--white);
+    background: var(--black);
+    opacity: 0;
+    clip-path: var(--gat);
+    transition: clip-path 0.2s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s linear, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+
+    &:not([open]) {
+      display: none;
+    }
+
+    &[open] {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      opacity: 1;
+      clip-path: inset(0 round 0);
+      transition: clip-path 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.15s linear, display 0.4s allow-discrete, overlay 0.4s allow-discrete;
+
+      @starting-style {
+        opacity: 0;
+        clip-path: var(--gat);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      --gat: inset(0 round 0);
+    }
+  }
+
+  .clip-view__stage {
+    min-block-size: 0;
+    min-inline-size: 0;
+    overflow: hidden;
+    padding: var(--space-s);
+
+    &:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    .clip-view.is-zoom & {
+      padding: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+  }
+
+  .clip-view__image {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    cursor: zoom-in;
+
+    .clip-view.is-zoom & {
+      inline-size: var(--zoom-breed, 200%);
+      max-inline-size: none;
+      block-size: auto;
+      margin-inline: auto;
+      cursor: zoom-out;
+    }
+  }
+
+  .clip-view__knop {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: var(--border-width) solid var(--white-40);
+    border-radius: 50%;
+    color: var(--white);
+    background: var(--black-70);
+    cursor: pointer;
+    transition: background-color var(--hover-duur) ease, border-color var(--hover-duur) ease;
+
+    &:focus-visible {
+      outline: var(--focus-width) var(--focus-style) var(--focus-color);
+      outline-offset: var(--focus-offset);
+    }
+
+    &:is(:focus-visible, [aria-pressed="true"]) {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .clip-view__close {
+    position: absolute;
+    inset-block-start: var(--space-s);
+    inset-inline-end: var(--space-s);
+    z-index: 1;
+  }
+
+  .clip-view__zoom {
+    position: absolute;
+    inset-block-start: var(--space-s);
+    inset-inline-end: calc(var(--space-s) + 2.75rem + var(--space-xs));
+    z-index: 1;
+  }
+
+  .clip-view__icon {
+    display: block;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  .clip-view__bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-m);
+    padding: var(--space-xs) var(--site-padding) calc(var(--space-s) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .clip-view__caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-inline-size: min(16rem, 50vw);
+    margin: 0;
+    text-align: center;
+    font-size: var(--text-s);
+  }
+
+  .clip-view__count {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--white-60);
+  }
 </style>
+<script>
+  // @ts-check
+  /* PageDetail: the lightbox of the press page. A click on a clipping shows it full screen; arrows, arrow keys or a swipe go to the next one (at once, without a slide), a click on the picture zooms in where it was clicked, Escape or a click beside the picture closes. Reports (YouTube, target=_blank) keep opening YouTube. Without dialog support, or with a modifier key, the link simply opens the picture. */
+  (() => {
+    const view = /** @type {HTMLDialogElement | null} */ (document.querySelector('.clip-view'));
+    const links = /** @type {HTMLAnchorElement[]} */ ([...document.querySelectorAll('.page-clip__link:not([target])')]);
+    if (!view || !links.length || typeof view.showModal !== 'function') return;
+
+    const el = (/** @type {string} */ name) => /** @type {HTMLElement} */ (view.querySelector('.clip-view__' + name));
+    const stage = el('stage');
+    const image = /** @type {HTMLImageElement} */ (el('image'));
+    const zoomKnop = el('zoom');
+    let at = 0;
+    let zoomed = false;
+    let dragged = false;
+
+    /** The largest version of a clipping's picture. */
+    const largest = (/** @type {HTMLImageElement} */ img) => img.srcset.split(', ').map((s) => s.trim().split(/\s+/)).sort((a, b) => parseFloat(b[1]) - parseFloat(a[1]))[0]?.[0];
+
+    /** Where the picture itself is inside its box (object-fit: contain). */
+    const drawn = () => {
+      const box = image.getBoundingClientRect();
+      const k = Math.min(box.width / (image.naturalWidth || 1), box.height / (image.naturalHeight || 1));
+      const width = image.naturalWidth * k;
+      const height = image.naturalHeight * k;
+      return { left: box.left + (box.width - width) / 2, top: box.top + (box.height - height) / 2, width, height };
+    };
+
+    const zoom = (/** @type {boolean} */ on, x = 0.5, y = 0) => {
+      if (on && !zoomed) {
+        const { width } = drawn();
+        image.style.setProperty('--zoom-breed', Math.round(Math.max(width * 1.8, Math.min(image.naturalWidth, width * 3))) + 'px');
+      }
+      zoomed = on;
+      view.classList.toggle('is-zoom', on);
+      zoomKnop.setAttribute('aria-pressed', String(on));
+      /* Zoomed in, the keyboard can reach the picture to scroll it; it keeps the focus it may have when zoomed out. */
+      stage.tabIndex = on ? 0 : -1;
+      if (on) stage.scrollTo(x * image.offsetWidth - stage.clientWidth / 2, y * image.offsetHeight - stage.clientHeight / 2);
+    };
+
+    const show = (/** @type {number} */ i) => {
+      zoom(false);
+      at = (i + links.length) % links.length;
+      const mine = at;
+      const thumb = /** @type {HTMLImageElement} */ (links[at].querySelector('img'));
+      const big = largest(thumb) || links[at].href;
+      image.src = thumb.currentSrc || thumb.src;
+      image.alt = thumb.alt;
+      el('title').textContent = thumb.alt;
+      el('count').textContent = at + 1 + ' / ' + links.length;
+      const load = new Image();
+      load.src = big;
+      load.decode().then(() => { if (mine === at && view.open) image.src = big; }).catch(() => {});
+    };
+
+    links.forEach((link, i) => link.addEventListener('click', (e) => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      document.documentElement.setAttribute('data-popup-locked', '');
+      view.showModal();
+      show(i);
+    }));
+
+    view.addEventListener('close', () => {
+      document.documentElement.removeAttribute('data-popup-locked');
+      links[at].scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      links[at].focus({ preventScroll: true });
+    });
+    el('close').addEventListener('click', () => view.close());
+    el('prev').addEventListener('click', () => show(at - 1));
+    el('next').addEventListener('click', () => show(at + 1));
+    zoomKnop.addEventListener('click', () => zoom(!zoomed));
+
+    document.addEventListener('keydown', (e) => {
+      if (!view.open || zoomed || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      e.preventDefault();
+      show(at + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+
+    stage.addEventListener('click', (e) => {
+      if (dragged) { dragged = false; return; }
+      if (zoomed) { zoom(false); return; }
+      const p = drawn();
+      const x = (e.clientX - p.left) / p.width;
+      const y = (e.clientY - p.top) / p.height;
+      if (x < 0 || x > 1 || y < 0 || y > 1) view.close();
+      else zoom(true, x, y);
+    });
+
+    /* Zoomed in, the mouse drags the picture around. */
+    stage.addEventListener('pointerdown', (e) => {
+      dragged = false;
+      if (!zoomed || e.pointerType !== 'mouse' || e.button) return;
+      const from = { x: e.clientX, y: e.clientY, left: stage.scrollLeft, top: stage.scrollTop };
+      const move = (/** @type {PointerEvent} */ m) => {
+        if (Math.hypot(m.clientX - from.x, m.clientY - from.y) > 4) dragged = true;
+        stage.scrollTo(from.left - (m.clientX - from.x), from.top - (m.clientY - from.y));
+      };
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', () => window.removeEventListener('pointermove', move), { once: true });
+    });
+
+    /* A swipe goes to the next clipping; not while zoomed in or pinched. */
+    let touch = /** @type {{ x: number, y: number } | null} */ (null);
+    stage.addEventListener('touchstart', (e) => {
+      touch = e.touches.length === 1 && !zoomed && (window.visualViewport?.scale ?? 1) < 1.05 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (!touch) return;
+      const dx = e.changedTouches[0].clientX - touch.x;
+      const dy = e.changedTouches[0].clientY - touch.y;
+      touch = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(at + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  })();
+</script>
 <script>
   // @ts-nocheck — the runtimes sitereal adds for this markup: JavaScript, not checked
   (function () {

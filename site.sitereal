@@ -6494,9 +6494,7 @@
                   ],
                   "name": "clippings (pers)",
                   "attrs": {
-                    "builder-data-element": "div",
-                    "data-motion": "rise",
-                    "data-motion-stagger": "60"
+                    "builder-data-element": "div"
                   },
                   "cond": {
                     "mode": "custom",
@@ -6512,113 +6510,129 @@
                       "loop": {
                         "source": "custom",
                         "itemName": "clip",
-                        "custom": "[...String(props.page.content ?? '').matchAll(/<a[^>]+href=\"([^\"]+)\"[^>]*>([^<]*)<\\/a>/gi)].map((m) => { const title = m[2].trim(); const film = m[1].match(/(?:youtube\\.com\\/(?:watch\\?(?:.*&)?(?:amp;)?v=|shorts\\/)|youtu\\.be\\/)([\\w-]{11})/i); if (film) return { href: 'https://www.youtube.com/watch?v=' + film[1], src: '/images/pers/youtube-' + film[1] + '.jpg', title, film: true, target: '_blank', rel: 'noopener' }; return /\\.(?:jpe?g|png|webp)$/i.test(m[1]) ? { href: m[1], src: m[1], title } : null; }).filter(Boolean)"
+                        "custom": "[...String(props.page.content ?? '').matchAll(/<a[^>]+href=\"([^\"]+)\"[^>]*>([^<]*)<\\/a>/gi)].map((m) => { const title = m[2].trim(); const film = m[1].match(/(?:youtube\\.com\\/(?:watch\\?(?:.*&)?(?:amp;)?v=|shorts\\/)|youtu\\.be\\/)([\\w-]{11})/i); if (film) return { href: 'https://www.youtube.com/watch?v=' + film[1], src: '/images/pers/youtube-' + film[1] + '.jpg', title, film: true, target: '_blank', rel: 'noopener' }; return /\\.(?:jpe?g|png|webp)$/i.test(m[1]) ? { href: m[1], src: m[1], title } : null; }).filter(Boolean).map((c, i) => ({ ...c, wacht: (i % 4) * 60, draai: i % 2 ? 3 : -3 }))"
                       },
                       "children": [
                         {
-                          "tag": "figure",
-                          "name": "knipsel",
+                          "id": "div-clip-plek",
+                          "tag": "div",
+                          "name": "plek op het bord",
                           "classes": [
                             "page-clip"
                           ],
                           "attrs": {
-                            "builder-data-element": "figure"
+                            "builder-data-element": "div",
+                            "data-motion": "rise",
+                            "data-motion-rotate": "{clip.draai}",
+                            "data-motion-delay": "{clip.wacht}"
                           },
                           "children": [
                             {
-                              "tag": "a",
-                              "name": "link",
+                              "tag": "figure",
+                              "name": "knipsel",
                               "classes": [
-                                "page-clip__link"
+                                "page-clip__blad"
                               ],
                               "attrs": {
-                                "builder-data-element": "link",
-                                "href": "{clip.href}",
-                                "target": "{clip.target}",
-                                "rel": "{clip.rel}"
+                                "builder-data-element": "figure"
                               },
                               "children": [
                                 {
-                                  "tag": "img",
-                                  "name": "image",
+                                  "tag": "a",
+                                  "name": "link",
                                   "classes": [
-                                    "page-clip__image"
+                                    "page-clip__link"
                                   ],
                                   "attrs": {
-                                    "builder-data-element": "image",
-                                    "src": "{clip.src}",
-                                    "alt": "{clip.title}",
-                                    "loading": "lazy",
-                                    "data-image-widths": "auto",
-                                    "sizes": "(min-width: 56rem) 30vw, (min-width: 36rem) 45vw, 90vw"
-                                  },
-                                  "id": "img-mxemqpx8-3"
-                                },
-                                {
-                                  "tag": "span",
-                                  "name": "play",
-                                  "classes": [
-                                    "page-clip__play"
-                                  ],
-                                  "attrs": {
-                                    "builder-data-element": "span",
-                                    "aria-hidden": "true"
-                                  },
-                                  "cond": {
-                                    "mode": "custom",
-                                    "expr": "clip.film"
+                                    "builder-data-element": "link",
+                                    "href": "{clip.href}",
+                                    "target": "{clip.target}",
+                                    "rel": "{clip.rel}"
                                   },
                                   "children": [
                                     {
-                                      "tag": "svg",
-                                      "name": "icoon",
+                                      "tag": "img",
+                                      "name": "image",
                                       "classes": [
-                                        "page-clip__play-icon"
+                                        "page-clip__image"
                                       ],
                                       "attrs": {
-                                        "builder-data-element": "icon",
-                                        "viewBox": "0 0 24 24",
+                                        "builder-data-element": "image",
+                                        "src": "{clip.src}",
+                                        "alt": "{clip.title}",
+                                        "loading": "lazy",
+                                        "data-image-widths": "auto",
+                                        "sizes": "(min-width: 56rem) 30vw, (min-width: 36rem) 45vw, 90vw"
+                                      },
+                                      "id": "img-mxemqpx8-3"
+                                    },
+                                    {
+                                      "tag": "span",
+                                      "name": "play",
+                                      "classes": [
+                                        "page-clip__play"
+                                      ],
+                                      "attrs": {
+                                        "builder-data-element": "span",
                                         "aria-hidden": "true"
                                       },
-                                      "html": "<path fill=\"currentColor\" d=\"M8 5v14l11-7z\"/>",
-                                      "id": "svg-mxemqpx8-5"
+                                      "cond": {
+                                        "mode": "custom",
+                                        "expr": "clip.film"
+                                      },
+                                      "children": [
+                                        {
+                                          "tag": "svg",
+                                          "name": "icoon",
+                                          "classes": [
+                                            "page-clip__play-icon"
+                                          ],
+                                          "attrs": {
+                                            "builder-data-element": "icon",
+                                            "viewBox": "0 0 24 24",
+                                            "aria-hidden": "true"
+                                          },
+                                          "html": "<path fill=\"currentColor\" d=\"M8 5v14l11-7z\"/>",
+                                          "id": "svg-mxemqpx8-5"
+                                        }
+                                      ],
+                                      "id": "span-mxemqpx8-4"
+                                    },
+                                    {
+                                      "tag": "span",
+                                      "name": "nieuw venster",
+                                      "classes": [
+                                        "accessibly-hidden"
+                                      ],
+                                      "attrs": {
+                                        "builder-data-element": "span"
+                                      },
+                                      "cond": {
+                                        "mode": "custom",
+                                        "expr": "clip.film"
+                                      },
+                                      "text": "(video op YouTube, opent in een nieuw venster)",
+                                      "id": "span-mxemqpx8-6"
                                     }
                                   ],
-                                  "id": "span-mxemqpx8-4"
+                                  "id": "a-mxemqpx8-2"
                                 },
                                 {
-                                  "tag": "span",
-                                  "name": "nieuw venster",
+                                  "tag": "figcaption",
+                                  "name": "caption",
                                   "classes": [
-                                    "accessibly-hidden"
+                                    "page-clip__caption"
                                   ],
                                   "attrs": {
-                                    "builder-data-element": "span"
+                                    "builder-data-element": "text"
                                   },
-                                  "cond": {
-                                    "mode": "custom",
-                                    "expr": "clip.film"
-                                  },
-                                  "text": "(video op YouTube, opent in een nieuw venster)",
-                                  "id": "span-mxemqpx8-6"
+                                  "text": "{clip.title}",
+                                  "id": "figcaption-mxemqpx8-7"
                                 }
                               ],
-                              "id": "a-mxemqpx8-2"
-                            },
-                            {
-                              "tag": "figcaption",
-                              "name": "caption",
-                              "classes": [
-                                "page-clip__caption"
-                              ],
-                              "attrs": {
-                                "builder-data-element": "text"
-                              },
-                              "text": "{clip.title}",
-                              "id": "figcaption-mxemqpx8-7"
+                              "id": "figure-mxemqpx8-1"
                             }
-                          ],
-                          "id": "figure-mxemqpx8-1"
+                          ]
                         }
                       ],
                       "id": "r-code-i2"
@@ -6859,6 +6873,222 @@
             }
           ],
           "id": "section-mwtxjz2i-5070"
+        },
+        {
+          "id": "dialog-clip-view",
+          "tag": "dialog",
+          "name": "Lightbox (pers)",
+          "classes": [
+            "clip-view"
+          ],
+          "attrs": {
+            "builder-data-element": "div",
+            "aria-label": "Knipsel bekijken"
+          },
+          "cond": {
+            "mode": "custom",
+            "expr": "props.page.slug === 'pers'"
+          },
+          "children": [
+            {
+              "tag": "button",
+              "name": "sluiten",
+              "classes": [
+                "clip-view__close",
+                "clip-view__knop"
+              ],
+              "attrs": {
+                "builder-data-element": "button",
+                "type": "button",
+                "aria-label": "Sluiten"
+              },
+              "children": [
+                {
+                  "tag": "svg",
+                  "name": "icoon",
+                  "classes": [
+                    "clip-view__icon"
+                  ],
+                  "attrs": {
+                    "builder-data-element": "icon",
+                    "viewBox": "0 0 24 24",
+                    "aria-hidden": "true"
+                  },
+                  "html": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M18 6 6 18M6 6l12 12\"/>",
+                  "id": "svg-mxeoeqhm-9"
+                }
+              ],
+              "id": "button-mxeoeqhm-8"
+            },
+            {
+              "tag": "button",
+              "name": "inzoomen",
+              "classes": [
+                "clip-view__zoom",
+                "clip-view__knop"
+              ],
+              "attrs": {
+                "builder-data-element": "button",
+                "type": "button",
+                "aria-label": "Inzoomen",
+                "aria-pressed": "false"
+              },
+              "children": [
+                {
+                  "tag": "svg",
+                  "name": "icoon",
+                  "classes": [
+                    "clip-view__icon"
+                  ],
+                  "attrs": {
+                    "builder-data-element": "icon",
+                    "viewBox": "0 0 24 24",
+                    "aria-hidden": "true"
+                  },
+                  "html": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35M11 8v6M8 11h6\"/>",
+                  "id": "svg-mxeoeqhm-11"
+                }
+              ],
+              "id": "button-mxeoeqhm-10"
+            },
+            {
+              "tag": "div",
+              "name": "beeld",
+              "classes": [
+                "clip-view__stage"
+              ],
+              "attrs": {
+                "builder-data-element": "div",
+                "tabindex": "-1"
+              },
+              "children": [
+                {
+                  "tag": "img",
+                  "name": "foto",
+                  "classes": [
+                    "clip-view__image"
+                  ],
+                  "attrs": {
+                    "builder-data-element": "image",
+                    "src": "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==",
+                    "alt": "",
+                    "draggable": "false"
+                  },
+                  "id": "img-mxeoeqhm-13"
+                }
+              ],
+              "id": "div-mxeoeqhm-12"
+            },
+            {
+              "tag": "div",
+              "name": "balk",
+              "classes": [
+                "clip-view__bar"
+              ],
+              "attrs": {
+                "builder-data-element": "div"
+              },
+              "children": [
+                {
+                  "tag": "button",
+                  "name": "vorige",
+                  "classes": [
+                    "clip-view__prev",
+                    "clip-view__knop"
+                  ],
+                  "attrs": {
+                    "builder-data-element": "button",
+                    "type": "button",
+                    "aria-label": "Vorige"
+                  },
+                  "children": [
+                    {
+                      "tag": "svg",
+                      "name": "icoon",
+                      "classes": [
+                        "clip-view__icon"
+                      ],
+                      "attrs": {
+                        "builder-data-element": "icon",
+                        "viewBox": "0 0 24 24",
+                        "aria-hidden": "true"
+                      },
+                      "html": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"m12 19-7-7 7-7M19 12H5\"/>",
+                      "id": "svg-mxeoeqhm-16"
+                    }
+                  ],
+                  "id": "button-mxeoeqhm-15"
+                },
+                {
+                  "tag": "p",
+                  "name": "bijschrift",
+                  "classes": [
+                    "clip-view__caption"
+                  ],
+                  "attrs": {
+                    "builder-data-element": "text",
+                    "aria-live": "polite"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "name": "titel",
+                      "classes": [
+                        "clip-view__title"
+                      ],
+                      "attrs": {
+                        "builder-data-element": "span"
+                      },
+                      "id": "span-mxeoeqhm-18"
+                    },
+                    {
+                      "tag": "span",
+                      "name": "teller",
+                      "classes": [
+                        "clip-view__count"
+                      ],
+                      "attrs": {
+                        "builder-data-element": "span"
+                      },
+                      "id": "span-mxeoeqhm-19"
+                    }
+                  ],
+                  "id": "p-mxeoeqhm-17"
+                },
+                {
+                  "tag": "button",
+                  "name": "volgende",
+                  "classes": [
+                    "clip-view__next",
+                    "clip-view__knop"
+                  ],
+                  "attrs": {
+                    "builder-data-element": "button",
+                    "type": "button",
+                    "aria-label": "Volgende"
+                  },
+                  "children": [
+                    {
+                      "tag": "svg",
+                      "name": "icoon",
+                      "classes": [
+                        "clip-view__icon"
+                      ],
+                      "attrs": {
+                        "builder-data-element": "icon",
+                        "viewBox": "0 0 24 24",
+                        "aria-hidden": "true"
+                      },
+                      "html": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 12h14M12 5l7 7-7 7\"/>",
+                      "id": "svg-mxeoeqhm-21"
+                    }
+                  ],
+                  "id": "button-mxeoeqhm-20"
+                }
+              ],
+              "id": "div-mxeoeqhm-14"
+            }
+          ]
         }
       ],
       "stylesheets": [
@@ -6884,7 +7114,7 @@
             },
             {
               "selector": ".page-body",
-              "css": "--heading-color: var(--white);\n--text-color: var(--white-80);\npadding-inline: var(--site-padding);\npadding-block: var(--section-space-l) var(--section-space-xl);\nbackground: var(--neutral);\ncolor: var(--white);"
+              "css": "--heading-color: var(--white);\n--text-color: var(--white-80);\n/* The clippings turn a little as they come in: on a phone that must not widen the page. */\noverflow: hidden;\noverflow: clip;\npadding-inline: var(--site-padding);\npadding-block: var(--section-space-l) var(--section-space-xl);\nbackground: var(--neutral);\ncolor: var(--white);"
             },
             {
               "selector": ".page-body__container",
@@ -6912,7 +7142,7 @@
             },
             {
               "selector": ".page-clip",
-              "css": "--tilt: -1.5deg;\nbreak-inside: avoid;\ndisplay: flex;\nflex-direction: column;\ngap: var(--space-xs);\nmargin: 0 0 var(--space-xl);\nrotate: var(--tilt);\ntransition: rotate var(--hover-beweging) var(--motion-ease), scale var(--hover-beweging) var(--motion-ease);\n\n&:nth-child(3n + 2) {\n  --tilt: 1.2deg;\n}\n\n&:nth-child(3n) {\n  --tilt: -0.6deg;\n}\n\n&:nth-child(4n) {\n  --tilt: 2deg;\n}\n\n&:focus-within {\n  rotate: 0deg;\n  scale: 1.03;\n}\n\n@media (hover: hover) and (pointer: fine) {\n  &:hover {\n    rotate: 0deg;\n    scale: 1.03;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  transition: none;\n}"
+              "css": "/* A clipping's place on the board: it comes in by itself when scrolled to (the runtime's inline transition stays here, so the hover of the sheet inside keeps its own). */\n--tilt: -1.5deg;\nbreak-inside: avoid;\nmargin: 0 0 var(--space-xl);\n\n&:nth-child(3n + 2) {\n  --tilt: 1.2deg;\n}\n\n&:nth-child(3n) {\n  --tilt: -0.6deg;\n}\n\n&:nth-child(4n) {\n  --tilt: 2deg;\n}"
             },
             {
               "selector": ".page-clip__link",
@@ -6977,6 +7207,50 @@
             {
               "selector": ".page-clip__play-icon",
               "css": "display: block;\ninline-size: 4rem;\nblock-size: 4rem;\npadding: var(--space-s);\nborder-radius: 50%;\nbackground: var(--primary);\nbox-shadow: 0 0.25rem 1rem var(--black-60);"
+            },
+            {
+              "selector": ".page-clip__blad",
+              "css": "display: flex;\nflex-direction: column;\ngap: var(--space-xs);\nmargin: 0;\nrotate: var(--tilt);\ntransition: rotate var(--hover-beweging) var(--motion-ease), scale var(--hover-beweging) var(--motion-ease);\n\n&:has(:focus-visible) {\n  rotate: 0deg;\n  scale: 1.03;\n}\n\n@media (hover: hover) and (pointer: fine) {\n  &:hover {\n    rotate: 0deg;\n    scale: 1.03;\n  }\n}\n\n&:has(.page-clip__link:active) {\n  scale: 0.98;\n  transition-duration: 160ms;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  transition: none;\n}"
+            },
+            {
+              "selector": ".clip-view",
+              "css": "/* The lightbox of the press page: opens as a peephole from the middle of the screen (0.4s), closes quicker (0.2s). A browser without dialog just opens the picture. */\n--gat: inset(calc(50% - 1.2rem) round 0.5rem);\nposition: fixed;\ninset: 0;\ninline-size: 100%;\nblock-size: 100vh;\nblock-size: 100dvh;\nmax-inline-size: none;\nmax-block-size: none;\nmargin: 0;\npadding: 0;\nborder: 0;\noverflow: hidden;\ncolor: var(--white);\nbackground: var(--black);\nopacity: 0;\nclip-path: var(--gat);\ntransition: clip-path 0.2s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s linear, display 0.2s allow-discrete, overlay 0.2s allow-discrete;\n\n&:not([open]) {\n  display: none;\n}\n\n&[open] {\n  display: grid;\n  grid-template-rows: minmax(0, 1fr) auto;\n  opacity: 1;\n  clip-path: inset(0 round 0);\n  transition: clip-path 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.15s linear, display 0.4s allow-discrete, overlay 0.4s allow-discrete;\n\n  @starting-style {\n    opacity: 0;\n    clip-path: var(--gat);\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  --gat: inset(0 round 0);\n}"
+            },
+            {
+              "selector": ".clip-view__stage",
+              "css": "min-block-size: 0;\nmin-inline-size: 0;\noverflow: hidden;\npadding: var(--space-s);\n\n&:focus:not(:focus-visible) {\n  outline: none;\n}\n\n.clip-view.is-zoom & {\n  padding: 0;\n  overflow: auto;\n  overscroll-behavior: contain;\n}"
+            },
+            {
+              "selector": ".clip-view__image",
+              "css": "display: block;\ninline-size: 100%;\nblock-size: 100%;\nobject-fit: contain;\ncursor: zoom-in;\n\n.clip-view.is-zoom & {\n  inline-size: var(--zoom-breed, 200%);\n  max-inline-size: none;\n  block-size: auto;\n  margin-inline: auto;\n  cursor: zoom-out;\n}"
+            },
+            {
+              "selector": ".clip-view__knop",
+              "css": "display: grid;\nplace-items: center;\nflex: none;\ninline-size: 2.75rem;\nblock-size: 2.75rem;\npadding: 0;\nborder: var(--border-width) solid var(--white-40);\nborder-radius: 50%;\ncolor: var(--white);\nbackground: var(--black-70);\ncursor: pointer;\ntransition: background-color var(--hover-duur) ease, border-color var(--hover-duur) ease;\n\n&:focus-visible {\n  outline: var(--focus-width) var(--focus-style) var(--focus-color);\n  outline-offset: var(--focus-offset);\n}\n\n&:is(:focus-visible, [aria-pressed=\"true\"]) {\n  background: var(--accent);\n  border-color: var(--accent);\n}\n\n@media (hover: hover) and (pointer: fine) {\n  &:hover {\n    background: var(--accent);\n    border-color: var(--accent);\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  transition: none;\n}"
+            },
+            {
+              "selector": ".clip-view__close",
+              "css": "position: absolute;\ninset-block-start: var(--space-s);\ninset-inline-end: var(--space-s);\nz-index: 1;"
+            },
+            {
+              "selector": ".clip-view__zoom",
+              "css": "position: absolute;\ninset-block-start: var(--space-s);\ninset-inline-end: calc(var(--space-s) + 2.75rem + var(--space-xs));\nz-index: 1;"
+            },
+            {
+              "selector": ".clip-view__icon",
+              "css": "display: block;\ninline-size: 1.25rem;\nblock-size: 1.25rem;"
+            },
+            {
+              "selector": ".clip-view__bar",
+              "css": "display: flex;\nalign-items: center;\njustify-content: center;\ngap: var(--space-m);\npadding: var(--space-xs) var(--site-padding) calc(var(--space-s) + env(safe-area-inset-bottom, 0px));"
+            },
+            {
+              "selector": ".clip-view__caption",
+              "css": "display: flex;\nflex-direction: column;\nalign-items: center;\nmin-inline-size: min(16rem, 50vw);\nmargin: 0;\ntext-align: center;\nfont-size: var(--text-s);"
+            },
+            {
+              "selector": ".clip-view__count",
+              "css": "font-family: var(--font-mono);\nfont-size: var(--text-xs);\ncolor: var(--white-60);"
             }
           ]
         }
@@ -7050,6 +7324,61 @@
                   "by": "machine"
                 }
               }
+            },
+            "dialog-clip-view": {
+              "attrs": {
+                "aria-label": "View clipping"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "0z77is11",
+                  "by": "machine"
+                }
+              }
+            },
+            "button-mxeoeqhm-8": {
+              "attrs": {
+                "aria-label": "Close"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "131quzq0",
+                  "by": "machine"
+                }
+              }
+            },
+            "button-mxeoeqhm-10": {
+              "attrs": {
+                "aria-label": "Zoom in"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "0puqsy30",
+                  "by": "machine"
+                }
+              }
+            },
+            "button-mxeoeqhm-15": {
+              "attrs": {
+                "aria-label": "Previous"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "1obk71q1",
+                  "by": "machine"
+                }
+              }
+            },
+            "button-mxeoeqhm-20": {
+              "attrs": {
+                "aria-label": "Next"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "0bssnzi1",
+                  "by": "machine"
+                }
+              }
             }
           }
         },
@@ -7116,6 +7445,61 @@
               "marks": {
                 "text": {
                   "from": "0jucx4g1",
+                  "by": "machine"
+                }
+              }
+            },
+            "dialog-clip-view": {
+              "attrs": {
+                "aria-label": "Zeitungsausschnitt ansehen"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "0z77is11",
+                  "by": "machine"
+                }
+              }
+            },
+            "button-mxeoeqhm-8": {
+              "attrs": {
+                "aria-label": "Schließen"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "131quzq0",
+                  "by": "machine"
+                }
+              }
+            },
+            "button-mxeoeqhm-10": {
+              "attrs": {
+                "aria-label": "Vergrößern"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "0puqsy30",
+                  "by": "machine"
+                }
+              }
+            },
+            "button-mxeoeqhm-15": {
+              "attrs": {
+                "aria-label": "Vorheriger"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "1obk71q1",
+                  "by": "machine"
+                }
+              }
+            },
+            "button-mxeoeqhm-20": {
+              "attrs": {
+                "aria-label": "Nächster"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "0bssnzi1",
                   "by": "machine"
                 }
               }
@@ -7188,6 +7572,61 @@
                   "by": "machine"
                 }
               }
+            },
+            "dialog-clip-view": {
+              "attrs": {
+                "aria-label": "Voir la coupure de presse"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "0z77is11",
+                  "by": "machine"
+                }
+              }
+            },
+            "button-mxeoeqhm-8": {
+              "attrs": {
+                "aria-label": "Fermer"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "131quzq0",
+                  "by": "machine"
+                }
+              }
+            },
+            "button-mxeoeqhm-10": {
+              "attrs": {
+                "aria-label": "Agrandir"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "0puqsy30",
+                  "by": "machine"
+                }
+              }
+            },
+            "button-mxeoeqhm-15": {
+              "attrs": {
+                "aria-label": "Précédente"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "1obk71q1",
+                  "by": "machine"
+                }
+              }
+            },
+            "button-mxeoeqhm-20": {
+              "attrs": {
+                "aria-label": "Suivante"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "0bssnzi1",
+                  "by": "machine"
+                }
+              }
             }
           }
         },
@@ -7254,10 +7693,66 @@
                   "by": "machine"
                 }
               }
+            },
+            "dialog-clip-view": {
+              "attrs": {
+                "aria-label": "Ver recorte de prensa"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "0z77is11",
+                  "by": "machine"
+                }
+              }
+            },
+            "button-mxeoeqhm-8": {
+              "attrs": {
+                "aria-label": "Cerrar"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "131quzq0",
+                  "by": "machine"
+                }
+              }
+            },
+            "button-mxeoeqhm-10": {
+              "attrs": {
+                "aria-label": "Ampliar"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "0puqsy30",
+                  "by": "machine"
+                }
+              }
+            },
+            "button-mxeoeqhm-15": {
+              "attrs": {
+                "aria-label": "Anterior"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "1obk71q1",
+                  "by": "machine"
+                }
+              }
+            },
+            "button-mxeoeqhm-20": {
+              "attrs": {
+                "aria-label": "Siguiente"
+              },
+              "marks": {
+                "attr:aria-label": {
+                  "from": "0bssnzi1",
+                  "by": "machine"
+                }
+              }
             }
           }
         }
-      }
+      },
+      "js": "// @ts-check\n/* PageDetail: the lightbox of the press page. A click on a clipping shows it full screen; arrows, arrow keys or a swipe go to the next one (at once, without a slide), a click on the picture zooms in where it was clicked, Escape or a click beside the picture closes. Reports (YouTube, target=_blank) keep opening YouTube. Without dialog support, or with a modifier key, the link simply opens the picture. */\n(() => {\n  const view = /** @type {HTMLDialogElement | null} */ (document.querySelector('.clip-view'));\n  const links = /** @type {HTMLAnchorElement[]} */ ([...document.querySelectorAll('.page-clip__link:not([target])')]);\n  if (!view || !links.length || typeof view.showModal !== 'function') return;\n\n  const el = (/** @type {string} */ name) => /** @type {HTMLElement} */ (view.querySelector('.clip-view__' + name));\n  const stage = el('stage');\n  const image = /** @type {HTMLImageElement} */ (el('image'));\n  const zoomKnop = el('zoom');\n  let at = 0;\n  let zoomed = false;\n  let dragged = false;\n\n  /** The largest version of a clipping's picture. */\n  const largest = (/** @type {HTMLImageElement} */ img) => img.srcset.split(', ').map((s) => s.trim().split(/\\s+/)).sort((a, b) => parseFloat(b[1]) - parseFloat(a[1]))[0]?.[0];\n\n  /** Where the picture itself is inside its box (object-fit: contain). */\n  const drawn = () => {\n    const box = image.getBoundingClientRect();\n    const k = Math.min(box.width / (image.naturalWidth || 1), box.height / (image.naturalHeight || 1));\n    const width = image.naturalWidth * k;\n    const height = image.naturalHeight * k;\n    return { left: box.left + (box.width - width) / 2, top: box.top + (box.height - height) / 2, width, height };\n  };\n\n  const zoom = (/** @type {boolean} */ on, x = 0.5, y = 0) => {\n    if (on && !zoomed) {\n      const { width } = drawn();\n      image.style.setProperty('--zoom-breed', Math.round(Math.max(width * 1.8, Math.min(image.naturalWidth, width * 3))) + 'px');\n    }\n    zoomed = on;\n    view.classList.toggle('is-zoom', on);\n    zoomKnop.setAttribute('aria-pressed', String(on));\n    /* Zoomed in, the keyboard can reach the picture to scroll it; it keeps the focus it may have when zoomed out. */\n    stage.tabIndex = on ? 0 : -1;\n    if (on) stage.scrollTo(x * image.offsetWidth - stage.clientWidth / 2, y * image.offsetHeight - stage.clientHeight / 2);\n  };\n\n  const show = (/** @type {number} */ i) => {\n    zoom(false);\n    at = (i + links.length) % links.length;\n    const mine = at;\n    const thumb = /** @type {HTMLImageElement} */ (links[at].querySelector('img'));\n    const big = largest(thumb) || links[at].href;\n    image.src = thumb.currentSrc || thumb.src;\n    image.alt = thumb.alt;\n    el('title').textContent = thumb.alt;\n    el('count').textContent = at + 1 + ' / ' + links.length;\n    const load = new Image();\n    load.src = big;\n    load.decode().then(() => { if (mine === at && view.open) image.src = big; }).catch(() => {});\n  };\n\n  links.forEach((link, i) => link.addEventListener('click', (e) => {\n    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;\n    e.preventDefault();\n    document.documentElement.setAttribute('data-popup-locked', '');\n    view.showModal();\n    show(i);\n  }));\n\n  view.addEventListener('close', () => {\n    document.documentElement.removeAttribute('data-popup-locked');\n    links[at].scrollIntoView({ block: 'nearest', behavior: 'instant' });\n    links[at].focus({ preventScroll: true });\n  });\n  el('close').addEventListener('click', () => view.close());\n  el('prev').addEventListener('click', () => show(at - 1));\n  el('next').addEventListener('click', () => show(at + 1));\n  zoomKnop.addEventListener('click', () => zoom(!zoomed));\n\n  document.addEventListener('keydown', (e) => {\n    if (!view.open || zoomed || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;\n    e.preventDefault();\n    show(at + (e.key === 'ArrowRight' ? 1 : -1));\n  });\n\n  stage.addEventListener('click', (e) => {\n    if (dragged) { dragged = false; return; }\n    if (zoomed) { zoom(false); return; }\n    const p = drawn();\n    const x = (e.clientX - p.left) / p.width;\n    const y = (e.clientY - p.top) / p.height;\n    if (x < 0 || x > 1 || y < 0 || y > 1) view.close();\n    else zoom(true, x, y);\n  });\n\n  /* Zoomed in, the mouse drags the picture around. */\n  stage.addEventListener('pointerdown', (e) => {\n    dragged = false;\n    if (!zoomed || e.pointerType !== 'mouse' || e.button) return;\n    const from = { x: e.clientX, y: e.clientY, left: stage.scrollLeft, top: stage.scrollTop };\n    const move = (/** @type {PointerEvent} */ m) => {\n      if (Math.hypot(m.clientX - from.x, m.clientY - from.y) > 4) dragged = true;\n      stage.scrollTo(from.left - (m.clientX - from.x), from.top - (m.clientY - from.y));\n    };\n    window.addEventListener('pointermove', move);\n    window.addEventListener('pointerup', () => window.removeEventListener('pointermove', move), { once: true });\n  });\n\n  /* A swipe goes to the next clipping; not while zoomed in or pinched. */\n  let touch = /** @type {{ x: number, y: number } | null} */ (null);\n  stage.addEventListener('touchstart', (e) => {\n    touch = e.touches.length === 1 && !zoomed && (window.visualViewport?.scale ?? 1) < 1.05 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;\n  }, { passive: true });\n  stage.addEventListener('touchend', (e) => {\n    if (!touch) return;\n    const dx = e.changedTouches[0].clientX - touch.x;\n    const dy = e.changedTouches[0].clientY - touch.y;\n    touch = null;\n    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(at + (dx < 0 ? 1 : -1));\n  }, { passive: true });\n})();"
     },
     {
       "id": "cmp-sociallinks",
@@ -35058,11 +35553,11 @@
     "src/components/NewsletterSignup.en.astro": "48224430bd168278",
     "src/components/NewsletterSignup.es.astro": "8a3392bb82b7b34b",
     "src/components/NewsletterSignup.fr.astro": "e2a1ff94969f5682",
-    "src/components/PageDetail.astro": "42767142716b3d09*42767142716b3d09",
-    "src/components/PageDetail.de.astro": "e913e28af50866ba",
-    "src/components/PageDetail.en.astro": "74a49076c7fc6615",
-    "src/components/PageDetail.es.astro": "cbb16e85078e581d",
-    "src/components/PageDetail.fr.astro": "4eafaa68b598297b",
+    "src/components/PageDetail.astro": "f1aaeb11834c3baa*f1aaeb11834c3baa",
+    "src/components/PageDetail.de.astro": "7094379c6d3753d4",
+    "src/components/PageDetail.en.astro": "3542900309247738",
+    "src/components/PageDetail.es.astro": "d50b2d956ed6b981",
+    "src/components/PageDetail.fr.astro": "d08c42ecba4d9311",
     "src/components/popups/FilmModalPopup.astro": "d0c6646effb47aae",
     "src/components/popups/FilmModalPopup.de.astro": "f7323fca7b763724",
     "src/components/popups/FilmModalPopup.en.astro": "33d7a0fc0235a09d",
