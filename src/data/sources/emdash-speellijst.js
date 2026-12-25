@@ -109,6 +109,71 @@ function scanScheme(v = '') {
   return m ? m[1].toLowerCase() : '';
 }
 
+/** The elements scrub takes out with their text, up to their end tag (its
+    SCRUB_DROP, which sanitize:check holds this to): their text is skipped
+    here as there, so both read the same tags. */
+const CMS_FRAME_RAW = new Set(['script', 'style', 'object', 'noscript', 'template', 'textarea', 'title', 'xmp', 'noembed', 'noframes']);
+/** An attribute with another value, in the quotes it had. A quote in the
+    value is written as an address writes it, so the value ends where it did. */
+const scanWith = (a, value) => ({ ...a, value, whole: a.name + '=' + a.quote + String(value).split(a.quote).join(a.quote === '"' ? '%22' : '%27') + a.quote });
+/** The attributes of a tag as they are written back: each apart from the one
+    before it, whatever stood between them is gone, and none whose name
+    starts with '=', which would be the value of a bare name before it. */
+const scanWritten = (attrs, tail) => {
+  const kept = attrs.filter((a) => !a.key.startsWith('='));
+  const joins = tail.startsWith('/') && kept.length > 0 && !kept[kept.length - 1].quote;
+  return kept.map((a) => (/^[\t\n\f\r ]/.test(a.gap) ? '' : ' ') + a.gap + a.whole).join('') + (joins ? ' ' : '') + tail;
+};
+/** Markup with the attributes of some tags changed: change(tag) answers a
+    tag's attributes, or null to leave the tag as it is written. Read exactly
+    as scrub reads it, the same steps in the same order — a comment, a
+    doctype, the text of a raw text element and an iframe's own body skipped
+    as scrub skips them, and a tag cut off at the end stopping both — so
+    every tag scrub writes out is one looked at here. Where a raw text's end
+    tag is (or that it has none) is remembered, so markup of many unclosed
+    ones is read once, not once for each. With inside, a noscript's text is
+    gone through too: words to a page with scripts, markup to one without. */
+function scanTags(html, change, inside = false) {
+  const s = String(html);
+  const ends = new Map();
+  const rawEnd = (from, name) => {
+    const e = ends.get(name);
+    if (e && from >= e.from && (e.at < 0 || from <= e.at)) return e.at;
+    const at = scanRawEnd(s, from, name);
+    ends.set(name, { from, at });
+    return at;
+  };
+  let out = '';
+  let last = 0;
+  let i = 0;
+  while (i < s.length) {
+    const lt = s.indexOf('<', i);
+    if (lt < 0) break;
+    const t = scanTag(s, lt);
+    if (!t) {
+      const e = scanSkip(s, lt);
+      i = e < 0 ? lt + 1 : e;
+      continue;
+    }
+    const attrs = t.close ? null : change(t);
+    if (attrs) {
+      out += s.slice(last, lt) + '<' + t.written + scanWritten(attrs, t.tail) + (t.cut ? '' : '>');
+      last = t.end;
+    }
+    if (t.cut) break;
+    i = t.end;
+    const raw = CMS_FRAME_RAW.has(t.name);
+    if (t.close || (!raw && t.name !== 'iframe')) continue;
+    const e = rawEnd(i, t.name);
+    if (e < 0) continue;
+    if (inside && t.name === 'noscript') {
+      out += s.slice(last, i) + scanTags(s.slice(i, e), change, true);
+      last = e;
+    }
+    i = e;
+  }
+  return out + s.slice(last);
+}
 const CMS_FRAME_HOSTS = new Set(['www.youtube.com', 'youtube.com', 'www.youtube-nocookie.com', 'youtube-nocookie.com',
   'player.vimeo.com', 'www.dailymotion.com', 'geo.dailymotion.com', 'open.spotify.com', 'embed.spotify.com', 'w.soundcloud.com',
   'www.mixcloud.com', 'player-widget.mixcloud.com', 'embed.ted.com', 'www.kickstarter.com', 'e.issuu.com', 'www.scribd.com',
@@ -126,10 +191,6 @@ const cmsFrameOk = (src = '', own = '') => {
     return u.protocol === 'https:' && (CMS_FRAME_HOSTS.has(u.hostname) || (!!own && u.host === own));
   } catch { return false; }
 };
-/** The elements scrub takes out with their text, up to their end tag (its
-    SCRUB_DROP, which sanitize:check holds this to): their text is skipped
-    here as there, so both read the same tags. */
-const CMS_FRAME_RAW = new Set(['script', 'style', 'object', 'noscript', 'template', 'textarea', 'title', 'xmp', 'noembed', 'noframes']);
 /** Where the embeds held back came from, and how many, since a test last
     said so (cmsFramesSaid). */
 const CMS_FRAMES_HELD = new Map();
@@ -153,57 +214,19 @@ const cmsFramesSaid = () => {
   return [n + (n === 1 ? ' embed was' : ' embeds were') + ' held back, from ' + named
     + ': an iframe in a CMS’s content loads only from a player WordPress itself would embed, or the CMS’s own site, over https.'];
 };
-/** A CMS's markup with each iframe from anywhere else left without its src.
-    Read exactly as scrub reads it, the same steps in the same order — a
-    comment, a doctype, the text of a raw text element and an iframe's own
-    body skipped as scrub skips them, and a tag cut off at the end stopping
-    both — so every iframe scrub writes out is one looked at here. Where a
-    raw text's end tag is (or that it has none) is remembered, so markup of
-    many unclosed ones is read once, not once for each. */
+/** A CMS's markup with each iframe from anywhere else left without its src,
+    every one of them where it names two. A tag cut off at the end is dropped
+    by scrub and a browser alike, and loses its src all the same, in case
+    something is ever written after it. */
 function cmsFrames(html = '', own = '') {
   const s = String(html);
   if (!/<iframe/i.test(s)) return s;
-  const ends = new Map();
-  const rawEnd = (from = 0, name = '') => {
-    const e = ends.get(name);
-    if (e && from >= e.from && (e.at < 0 || from <= e.at)) return e.at;
-    const at = scanRawEnd(s, from, name);
-    ends.set(name, { from, at });
-    return at;
-  };
-  let out = '';
-  let last = 0;
-  let i = 0;
-  while (i < s.length) {
-    const lt = s.indexOf('<', i);
-    if (lt < 0) break;
-    const t = scanTag(s, lt);
-    if (!t) {
-      const e = scanSkip(s, lt);
-      i = e < 0 ? lt + 1 : e;
-      continue;
-    }
-    const frame = !t.close && t.name === 'iframe';
-    const bad = frame ? t.attrs.filter((a) => a.key === 'src' && !cmsFrameOk(a.bare ? '' : a.value, own)) : [];
-    if (bad.length) {
-      for (const a of bad) cmsFrameHeld(a.bare ? '' : a.value);
-      /* a tag cut off at the end is dropped by scrub and a browser alike, and
-         loses its src all the same, in case something is ever written after it */
-      out += s.slice(last, lt) + '<' + t.written + t.attrs.filter((a) => a.key !== 'src').map((a) => a.gap + a.whole).join('') + t.tail + (t.cut ? '' : '>');
-      last = t.end;
-    }
-    if (t.cut) break;
-    i = t.end;
-    if (CMS_FRAME_RAW.has(t.name)) {
-      const e = t.close ? -1 : rawEnd(i, t.name);
-      if (e >= 0) i = e;
-      continue;
-    }
-    if (!frame) continue;
-    const e = rawEnd(i, 'iframe');
-    if (e >= 0) i = e;
-  }
-  return out + s.slice(last);
+  return scanTags(s, (t) => {
+    if (t.name !== 'iframe') return null;
+    const bad = t.attrs.filter((a) => a.key === 'src' && !cmsFrameOk(a.bare ? '' : a.value, own));
+    for (const a of bad) cmsFrameHeld(a.bare ? '' : a.value);
+    return bad.length ? t.attrs.filter((a) => a.key !== 'src') : null;
+  });
 }
 
 /** A CMS's row with every string in it held to the embeds its content is
@@ -908,6 +931,14 @@ const emdashNotes = (items) => {
     .concat(cmsFramesSaid());
 };
 
+const RUNS = new RegExp('^[\0-\x20]*' + [...'javascript:'].join('[\t\n\r]*'), 'i');
+/** A value a browser would run as a link (javascript:…), made one it does not:
+    an invisible character before it, which an address cannot begin with. */
+const noScript = (v) => (typeof v === 'string' ? (RUNS.test(v) ? String.fromCharCode(0x2060) + v : v)
+  : Array.isArray(v) ? v.map(noScript)
+  : v && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, noScript(x)]))
+  : v);
+
 const withDates = (rows, keys, locale, style) => {
   let format;
   try { format = new Intl.DateTimeFormat(locale || 'en', { dateStyle: style, timeZone: 'UTC' }); }
@@ -917,7 +948,10 @@ const withDates = (rows, keys, locale, style) => {
     const out = { ...row };
     for (const key of keys) {
       const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(row[key] ?? ''));
-      if (m) out[key + '_text'] = format.format(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])));
+      if (!m) continue;
+      const d = new Date(0);
+      d.setUTCFullYear(+m[1], +m[2] - 1, +m[3]);
+      out[key + '_text'] = format.format(d);
     }
     return out;
   });
@@ -927,6 +961,8 @@ const withDates = (rows, keys, locale, style) => {
 const MEDIA_FILE = resolve(process.cwd(), "src/data/sources/emdash-speellijst.media.json");
 const MEDIA_PUBLIC = "media/sources/emdash-speellijst";
 const MEDIA_HOST = "cms.circusdrome.nl";
+/** Where this source is asked: its headers go to this host and port, and nowhere else. */
+const MEDIA_FROM = "https://cms.circusdrome.nl";
 const MEDIA_UPLOADS = "/_emdash/api/media/file/";
 /** Other hosts this source keeps its own files on, as its rows name them. */
 const MEDIA_ALSO = EMDASH_HOSTS;
@@ -967,7 +1003,7 @@ const mediaElsewhere = (rows) => {
   };
   eachString(rows, (s) => {
     if (/^https?:\/\//i.test(s.trim())) note(s);
-    if (s.includes('<')) for (const tag of s.match(MEDIA_TAG) ?? []) for (const m of tag.matchAll(MEDIA_ATTR)) note(m[3]);
+    mediaNamed(s, note);
     return s;
   });
   return hosts;
@@ -979,19 +1015,20 @@ const eachString = (v, fn) => (typeof v === 'string' ? fn(v)
   : v);
 /* Where markup names a file: a picture's src, a link's href, a video's poster,
    a source inside a video or an audio. Any tag, since what decides is the
-   address — a link to a post has no file extension and is never taken. */
-const MEDIA_TAG = /<[a-z][a-z0-9-]*\b[^>]*>/gi;
-const MEDIA_ATTR = /(\s(?:src|href|poster)=)(["'])(.*?)\2/gi;
+   address — a link to a post has no file extension and is never taken. Read
+   and changed on the tags themselves (scanTags), never by a search. */
+const MEDIA_ATTRS = new Set(['src', 'href', 'poster']);
+const mediaNames = (t, a) => !t.cut && !!a.quote && MEDIA_ATTRS.has(a.key);
+/** Every address markup names a file with, handed to fn. */
+const mediaNamed = (s, fn) => {
+  if (s.includes('<')) scanTags(s, (t) => { for (const a of t.attrs) if (mediaNames(t, a)) fn(a.value); return null; }, true);
+};
 /** The files the rows show: a field that is one, and every one named in markup. */
 const mediaIn = (rows) => {
   const found = new Set();
   eachString(rows, (s) => {
     if (isMedia(s)) found.add(mediaKey(s));
-    if (s.includes('<')) {
-      for (const tag of s.match(MEDIA_TAG) ?? []) {
-        for (const m of tag.matchAll(MEDIA_ATTR)) if (isMedia(m[3])) found.add(mediaKey(m[3]));
-      }
-    }
+    mediaNamed(s, (url) => { if (isMedia(url)) found.add(mediaKey(url)); });
     return s;
   });
   return [...found].sort();
@@ -1015,16 +1052,18 @@ const withLocalMedia = (rows, media) => {
     if (own) return own;
     if (isMedia(s)) missing++;
     if (!s.includes('<')) return s;
-    return s.replace(MEDIA_TAG, (tag) => {
-      let moved = false;
-      const next = tag.replace(MEDIA_ATTR, (whole, head, q, url) => {
-        const local = at(url);
-        if (!local) { if (isMedia(url)) missing++; return whole; }
-        if (/^\ssrc=/i.test(head)) moved = true;
-        return head + q + local + q;
+    return scanTags(s, (t) => {
+      const moved = new Set();
+      const attrs = t.attrs.map((a) => {
+        if (!mediaNames(t, a)) return a;
+        const local = at(a.value);
+        if (!local) { if (isMedia(a.value)) missing++; return a; }
+        moved.add(a.key);
+        return scanWith(a, local);
       });
-      return moved ? next.replace(/\s(srcset|sizes)=(["'])[\s\S]*?\2/gi, '') : next;
-    });
+      if (!moved.size) return null;
+      return moved.has('src') ? attrs.filter((a) => a.key !== 'srcset' && a.key !== 'sizes') : attrs;
+    }, true);
   };
   const out = rows.map((row) => {
     if (!row || typeof row !== 'object' || Array.isArray(row)) return row;
@@ -1035,6 +1074,97 @@ const withLocalMedia = (rows, media) => {
     return next;
   });
   return { rows: out, missing };
+};
+/** Is this an address only this computer or its network answers at (10.…,
+    localhost, a cloud host's 169.254.169.254)? Every address the name has. */
+let mediaNets;
+async function mediaInside(host) {
+  const net = await import('node:net');
+  if (!mediaNets) {
+    mediaNets = new net.BlockList();
+    for (const [a, n] of [['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16], ['172.16.0.0', 12],
+      ['192.0.0.0', 24], ['192.168.0.0', 16], ['198.18.0.0', 15], ['224.0.0.0', 3]]) mediaNets.addSubnet(a, n, 'ipv4');
+    for (const [a, n] of [['::', 127], ['fc00::', 7], ['fe80::', 10], ['ff00::', 8], ['64:ff9b::a00:0', 104], ['64:ff9b::7f00:0', 104],
+      ['64:ff9b::a9fe:0', 112], ['64:ff9b::ac10:0', 108], ['64:ff9b::c0a8:0', 112]]) mediaNets.addSubnet(a, n, 'ipv6');
+  }
+  const name = host.replace(/^\[|\]$/g, '');
+  const known = net.isIP(name) ? [{ address: name, family: net.isIP(name) }]
+    : await import('node:dns/promises').then((dns) => dns.lookup(name, { all: true })).catch(() => []);
+  return known.some((a) => mediaNets.check(a.address, a.family === 6 ? 'ipv6' : 'ipv4'));
+}
+/** A file of this source, asked one redirect at a time. What a row names and
+    where a server sends us on are the source's to choose, and what comes back
+    is published: so an address inside this network is asked only when it is
+    the source's own, or when the source is on this network itself. */
+async function mediaFetch(url, ask) {
+  const signal = AbortSignal.timeout(60_000);
+  let at = new URL(url);
+  for (let hop = 0; ; hop++) {
+    if (at.protocol !== 'http:' && at.protocol !== 'https:') throw new Error('leads to ' + at.protocol + ', which is not fetched');
+    if (at.hostname.toLowerCase().replace(/^www\./, '') !== MEDIA_HOST && await mediaInside(at.hostname) && !await mediaInside(MEDIA_HOST)) {
+      throw new Error('leads to ' + at.host + ', an address inside this network, which is not copied');
+    }
+    /* the source's own headers, its secret among them, only at its own address: the same
+       host and port, and never in the clear for a source that is asked over https */
+    const from = new URL(MEDIA_FROM);
+    const bare = (u) => u.host.toLowerCase().replace(/^www\./, '');
+    const own = bare(at) === bare(from) && (at.protocol === 'https:' || from.protocol === 'http:');
+    const headers = own ? { ...Object.fromEntries(Object.entries(HEADERS).filter(([k]) => k.toLowerCase() !== 'content-type')), ...ask } : ask;
+    const res = await fetch(at, { headers, redirect: 'manual', signal });
+    const to = res.status >= 300 && res.status < 400 && res.status !== 304 ? res.headers.get('location') : null;
+    if (!to) return res;
+    await res.body?.cancel();
+    if (hop >= 5) throw new Error('was redirected more than 5 times');
+    at = new URL(to, at);
+  }
+}
+/** What in an SVG runs, when the file is opened by its own address: there it is
+    a page of this site. References are read the way a browser reads them. */
+const svgRuns = (svg) => {
+  const s = svg.replace(/&#(x[0-9a-f]+|\d+);?/gi, (m, n) => {
+    const c = n[0].toLowerCase() === 'x' ? parseInt(n.slice(1), 16) : Number(n);
+    return c > 0 && c <= 0x10ffff ? String.fromCodePoint(c) : '';
+  });
+  return /<(?:[\w.-]+:)?(?:script|foreignObject|iframe|embed|object|handler|listener)\b|[\s"'/]on[a-z]+\s*=|<!ENTITY|<\?xml-stylesheet/i.test(s)
+    || /(?:java|vb)script:/i.test(s.replace(/[\0-\x20]+/g, ''));
+};
+/** The picture without it: most of what is found is an editor's onload. One
+    that still holds something is refused rather than guessed at. */
+const svgClean = (bytes) => {
+  let svg = bytes.toString('utf8');
+  if (!svgRuns(svg) && !svg.includes('\0')) return bytes;
+  /* Illustrator names its namespaces in the DOCTYPE and uses them as &names;:
+     written out, so nothing is spelled in pieces */
+  const type = /<!DOCTYPE[^[>]*(?:\[([\s\S]*?)\]\s*)?>/i.exec(svg);
+  if (type) {
+    const names = new Map([...(type[1] ?? '').matchAll(/<!ENTITY\s+([\w.:-]+)\s+(?:"([^"]*)"|'([^']*)')\s*>/g)].map((m) => [m[1], m[2] ?? m[3]]));
+    svg = svg.slice(0, type.index) + svg.slice(type.index + type[0].length);
+    for (let round = 0; names.size && round < 4; round++) {
+      svg = svg.replace(/&([\w.:-]+);/g, (m, n) => names.get(n) ?? m);
+      if (svg.length > MEDIA_MAX) throw new Error('is an SVG that unfolds to more than 25 MB');
+    }
+  }
+  const cut = (s, name) => {
+    const open = new RegExp('<(?:[\\w.-]+:)?' + name + '\\b', 'i');
+    const shut = new RegExp('</(?:[\\w.-]+:)?' + name + '\\s*>', 'i');
+    let out = '';
+    for (;;) {
+      const a = open.exec(s);
+      if (!a) return out + s;
+      out += s.slice(0, a.index);
+      const rest = s.slice(a.index);
+      const head = rest.indexOf('>');
+      if (head < 0) return out;
+      if (rest[head - 1] === '/') { s = rest.slice(head + 1); continue; }
+      const z = shut.exec(rest);
+      if (!z) return out;
+      s = rest.slice(z.index + z[0].length);
+    }
+  };
+  const out = ['script', 'foreignObject'].reduce(cut, svg.replace(/<\?xml-stylesheet[\s\S]*?\?>/gi, ''))
+    .replace(/([\s"'/])on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*')/gi, '$1');
+  if (svgRuns(out) || out.includes('\0')) throw new Error('is an SVG that holds a script');
+  return Buffer.from(out);
 };
 /** Copy the files the rows show into public/, and keep the manifest in step:
     a changed file is fetched again, an unchanged one is a 304, and a copy
@@ -1058,10 +1188,12 @@ async function copyMedia(rows) {
     const was = had[url];
     const file = resolve(process.cwd(), 'public' + rel);
     const before = await readFile(file).catch(() => null);
-    const ask = before && was?.path === rel
+    /* a copy made before it was looked at is asked for again, whole */
+    const svg = /\.svg$/i.test(rel);
+    const ask = before && was?.path === rel && !(svg && svgRuns(before.toString('utf8')))
       ? { ...(was.etag ? { 'If-None-Match': was.etag } : {}), ...(was.modified ? { 'If-Modified-Since': was.modified } : {}) } : {};
     try {
-      const res = await fetch(url, { headers: ask, signal: AbortSignal.timeout(60_000) });
+      const res = await mediaFetch(url, ask);
       if (res.status === 304) { next[url] = was; report.kept++; return; }
       if (!res.ok) throw new Error('answered ' + res.status);
       const type = (res.headers.get('content-type') || '').split(';')[0].trim();
@@ -1071,8 +1203,15 @@ async function copyMedia(rows) {
         throw new Error('is ' + (type || 'not the file it names'));
       }
       if (Number(res.headers.get('content-length')) > MEDIA_MAX) throw new Error('is larger than 25 MB');
-      const bytes = Buffer.from(await res.arrayBuffer());
-      if (bytes.length > MEDIA_MAX) throw new Error('is larger than 25 MB');
+      /* counted as it arrives: a server need not say how much it sends */
+      const parts = [];
+      let size = 0;
+      for await (const part of res.body ?? []) {
+        size += part.length;
+        if (size > MEDIA_MAX) throw new Error('is larger than 25 MB');
+        parts.push(part);
+      }
+      const bytes = svg ? svgClean(Buffer.concat(parts)) : Buffer.concat(parts);
       if (before && before.equals(bytes)) report.kept++;
       else {
         await mkdir(dirname(file), { recursive: true });

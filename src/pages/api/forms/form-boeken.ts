@@ -277,12 +277,29 @@ interface Upload { field: string; name: string; type: string; size: number; blob
 /* Where a key is read, asked at run time first: a Cloudflare Worker's own
    bindings (where a secret set on Cloudflare always arrives — process.env has
    it only with nodejs_compat on), then the process environment (Node,
-   Vercel, Netlify), and Astro's import.meta.env last — .env under astro dev,
-   and in a build whatever the building machine had, frozen into this file. */
+   Vercel, Netlify), then .env: Astro's import.meta.env under astro dev, the
+   file itself for a server started from this project. A build on your
+   computer never writes a key into this file. */
+/* Only in a build on Cloudflare, for a key set there as a build variable. */
+const BUILT: Record<string, string | undefined> = import.meta.env.WORKERS_CI ? { SMTP_URL: import.meta.env.SMTP_URL, BEVESTIGING_TOKEN: import.meta.env.BEVESTIGING_TOKEN } : {};
 let bindings: Record<string, unknown> = {};
+let file: Record<string, string | undefined> = {};
+let reading: Promise<void> | null = null;
+async function readDotEnv(): Promise<void> {
+  const [fs, util, path] = ['node:fs/promises', 'node:util', 'node:path'];
+  try {
+    const [{ readFile }, { parseEnv }, { resolve }] = await Promise.all([import(/* @vite-ignore */ fs), import(/* @vite-ignore */ util), import(/* @vite-ignore */ path)]);
+    const started = (globalThis as unknown as { process?: { argv?: string[] } }).process?.argv?.[1] ?? '';
+    // the folder it was started in, else the one dist/server/entry.mjs is in
+    for (const at of ['.env', resolve(started, '../../../.env')]) {
+      const text = await readFile(at, 'utf8').catch(() => null);
+      if (text !== null) { file = parseEnv(text); return; }
+    }
+  } catch { /* no files here: a function on Vercel or Netlify */ }
+}
 async function loadBindings(): Promise<void> {
   const agent = (globalThis as unknown as { navigator?: { userAgent?: string } }).navigator?.userAgent;
-  if (agent !== 'Cloudflare-Workers') return;
+  if (agent !== 'Cloudflare-Workers') return (reading ??= readDotEnv());
   /* A variable, as with nodemailer: the module exists only on Cloudflare,
      and a bare specifier would not typecheck anywhere else. */
   const pkg = 'cloudflare:workers';
@@ -292,8 +309,11 @@ async function loadBindings(): Promise<void> {
 const env = (name: string): string => {
   const bound = bindings[name];
   const proc = (globalThis as unknown as { process?: { env?: Record<string, string> } }).process?.env ?? {};
-  const meta = (import.meta as unknown as { env?: Record<string, string> }).env ?? {};
-  return String((typeof bound === 'string' ? bound : undefined) ?? proc[name] ?? meta[name] ?? '');
+  /* taken apart, never written as one object: a build writes the value of
+     every key this file names into that */
+  const { env: dev = {} } = import.meta as unknown as { env?: Record<string, string | undefined> };
+  const meta = import.meta.env.DEV ? dev : {};
+  return String((typeof bound === 'string' ? bound : undefined) ?? proc[name] ?? meta[name] ?? file[name] ?? BUILT[name] ?? '');
 };
 
 function check(values: Record<string, string[]>, w: Words): string | null {
@@ -379,6 +399,28 @@ async function callWebhook(data: Record<string, string>): Promise<void> {
   if (!res.ok) throw new Error('The webhook answered ' + res.status);
 }
 
+/* The most that is read of one submission, in bytes. A request says how large
+   it is; one that does not is counted while it comes in. */
+const MAX_BODY = 4194304;
+
+async function formOf(request: Request): Promise<FormData | null> {
+  const said = request.headers.get('content-length');
+  if (said !== null || !request.body) return Number(said ?? 0) > MAX_BODY ? null : request.formData();
+  const parts: BlobPart[] = [];
+  let size = 0;
+  const reader = request.body.getReader();
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    /* Left where it is, not cancelled: that would close the connection the
+       answer goes out on. */
+    if (size > MAX_BODY) return null;
+    parts.push(value as BlobPart);
+  }
+  return new Response(new Blob(parts), { headers: { 'content-type': request.headers.get('content-type') ?? '' } }).formData();
+}
+
 export const POST: APIRoute = async ({ request }) => {
   const wantsJson = (request.headers.get('accept') ?? '').includes('application/json');
   const back = request.headers.get('referer') ?? '/';
@@ -402,8 +444,9 @@ export const POST: APIRoute = async ({ request }) => {
 
   if (!OPEN) return reply(false, W.closed, 503);
 
-  let form: FormData;
-  try { form = await request.formData(); } catch { return reply(false, W.failed, 400); }
+  let form: FormData | null;
+  try { form = await formOf(request); } catch { return reply(false, W.failed, 400); }
+  if (!form) return reply(false, W.failed, 413);
 
   const values: Record<string, string[]> = {};
   const files: Upload[] = [];
@@ -419,8 +462,10 @@ export const POST: APIRoute = async ({ request }) => {
      bot it was caught is telling whoever wrote it what to change. */
   if (TRAP && (values[TRAP] ?? []).some((v) => v.trim())) return reply(true, W.sent, 200);
   if (MIN_MS) {
-    const started = Number((values._t ?? [])[0] ?? 0);
-    if (started && Date.now() - started < MIN_MS) return reply(true, W.sent, 200);
+    /* The visitor's own clock: one that is ahead of this one says nothing
+       about how long the form was open, and their message is not dropped. */
+    const age = Date.now() - Number((values._t ?? [])[0] || NaN);
+    if (age >= 0 && age < MIN_MS) return reply(true, W.sent, 200);
   }
 
   const problem = check(values, W);

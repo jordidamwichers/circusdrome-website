@@ -816,6 +816,11 @@
     inline-size: max(100%, var(--tap-target, 44px));
     block-size: max(100%, var(--tap-target, 44px));
   }
+
+  /* right to left the inline start is the right edge: pulled back the other way */
+  &:dir(rtl)::after {
+    translate: 50% -50%;
+  }
 }
 
 :where(.btn--primary) {
@@ -1170,6 +1175,10 @@
   transform: translateX(-50%);
 }
 
+:where([data-nav-align="center"]:dir(rtl) > [builder-data-element="nav-sub"]) {
+  transform: translateX(50%);
+}
+
 :where([data-nav-align="end"] > [builder-data-element="nav-sub"]), :where([data-nav-flip] > [builder-data-element="nav-sub"]) {
   inset-inline-start: auto;
   inset-inline-end: 0;
@@ -1217,10 +1226,18 @@
   translate: 0.35rem 0;
 }
 
+:where([data-nav-drop="side"]:dir(rtl) > [builder-data-element="nav-sub"]) {
+  translate: -0.35rem 0;
+}
+
 :where([data-nav-drop="side"][data-nav-flip] > [builder-data-element="nav-sub"]) {
   inset-inline-start: auto;
   inset-inline-end: calc(100% + 0.35rem);
   translate: -0.35rem 0;
+}
+
+:where([data-nav-drop="side"][data-nav-flip]:dir(rtl) > [builder-data-element="nav-sub"]) {
+  translate: 0.35rem 0;
 }
 
 :where([data-nav-drop="side"][data-nav-open] > [builder-data-element="nav-sub"]) {
@@ -1326,6 +1343,12 @@
   }
 }
 
+:where([builder-data-element="nav-panel"]:dir(rtl)) {
+  @media (max-width: 1000px) {
+    translate: -100% 0;
+  }
+}
+
 :where([data-nav-part="nav"][data-nav-open] > [builder-data-element="nav-panel"]) {
   @media (max-width: 1000px) {
     visibility: visible;
@@ -1338,6 +1361,12 @@
     inset-inline-end: auto;
     inset-inline-start: 0;
     translate: -100% 0;
+  }
+}
+
+:where([data-nav-mobile="start"]:dir(rtl) > [builder-data-element="nav-panel"]) {
+  @media (max-width: 1000px) {
+    translate: 100% 0;
   }
 }
 
@@ -1772,6 +1801,10 @@
 :where(.carousel--marquee [builder-data-element="carousel-slide"]) {
   inline-size: auto;
   align-items: center;
+}
+
+:where([builder-data-element="carousel-prev"]:dir(rtl) > svg), :where([builder-data-element="carousel-next"]:dir(rtl) > svg) {
+  scale: -1 1;
 }
 
 :where([builder-data-element="form-select-wrapper"]) {
@@ -2770,6 +2803,10 @@
   transition: translate 260ms ease, overlay 260ms allow-discrete, display 260ms allow-discrete;
 }
 
+:where([data-overlay="drawer"]:dir(rtl)) {
+  translate: -100% 0;
+}
+
 :where([data-overlay="drawer"]:popover-open) {
   translate: 0 0;
 }
@@ -2777,6 +2814,12 @@
 :where([data-overlay="drawer"]:popover-open) {
   @starting-style {
     translate: 100% 0;
+  }
+}
+
+:where([data-overlay="drawer"]:dir(rtl):popover-open) {
+  @starting-style {
+    translate: -100% 0;
   }
 }
 

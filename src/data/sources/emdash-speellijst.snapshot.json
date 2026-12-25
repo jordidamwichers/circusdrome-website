@@ -1,5 +1,40 @@
 [
  {
+  "title": "Gevleugelde Stad",
+  "optie": 1,
+  "start": "2027-04-09T09:15:00.000Z",
+  "einde": "2027-04-11T09:15:00.000Z",
+  "voorstelling": {
+   "id": "01M81BNJX5JX5M5AQ4TWY47398",
+   "slug": "drown-the-clown",
+   "title": "Drown the Clown",
+   "collection": "voorstellingen",
+   "url": ""
+  },
+  "evenement": {
+   "id": "01M9Z5DM9Q39FXWWMMC5SS72ZZ"
+  },
+  "id": "01M9Z5KNHYEAW1C7X68SDZ1V1F",
+  "slug": "gevleugelde-stad",
+  "publishedAt": "2026-12-16T10:16:00.541Z",
+  "updatedAt": "2026-12-16T10:16:00.541Z",
+  "createdAt": "2026-12-16T10:15:46.494Z",
+  "author": "",
+  "author_slug": "",
+  "author_bio": "",
+  "authors": [],
+  "locale": "nl",
+  "translationGroup": "01M9Z5KNHYEAW1C7X68SDZ1V1F",
+  "meta_title": "Gevleugelde Stad",
+  "meta_description": "",
+  "meta_image": "",
+  "start_text": "9 april 2027",
+  "einde_text": "11 april 2027",
+  "publishedAt_text": "16 december 2026",
+  "updatedAt_text": "16 december 2026",
+  "createdAt_text": "16 december 2026"
+ },
+ {
   "title": "Metamorfoso (try-out) – AEB",
   "optie": 0,
   "start": "2008-01-13T12:00:00.000Z",
@@ -12699,11 +12734,7 @@
    "url": ""
   },
   "evenement": {
-   "id": "01M82649CX38KW175ZQQDNAPP8",
-   "slug": "deventer-op-stelten-deventer",
-   "title": "Deventer op Stelten",
-   "collection": "evenementen",
-   "url": ""
+   "id": "01M82649CX38KW175ZQQDNAPP8"
   },
   "id": "01M8264QSMPD4P7FS0P1SAZWBV",
   "slug": "2024-07-12-ensemble-deventer-op-stelten",
@@ -12776,11 +12807,7 @@
    "url": ""
   },
   "evenement": {
-   "id": "01M82648YV4W35F2DVBMNNCYQ8",
-   "slug": "festival-bockesprongen-boxtel",
-   "title": "Festival Bockesprongen",
-   "collection": "evenementen",
-   "url": ""
+   "id": "01M82648YV4W35F2DVBMNNCYQ8"
   },
   "id": "01M8264QRWD1S2K1XC80T08R1Z",
   "slug": "2024-09-15-de-sleutel-van-het-circus-festival-bockesprongen",
@@ -14065,7 +14092,11 @@
   "start": "2026-05-09T12:00:00.000Z",
   "einde": "2026-05-10T12:00:00.000Z",
   "voorstelling": {
-   "id": "01M81BNJX5JX5M5AQ4TWY47398"
+   "id": "01M81BNJX5JX5M5AQ4TWY47398",
+   "slug": "drown-the-clown",
+   "title": "Drown the Clown",
+   "collection": "voorstellingen",
+   "url": ""
   },
   "evenement": {
    "id": "01M826492PHMW3SQE6K3V0GWA4"
@@ -14096,7 +14127,11 @@
   "start": "2026-05-14T12:00:00.000Z",
   "einde": "2026-05-17T12:00:00.000Z",
   "voorstelling": {
-   "id": "01M81BNJX5JX5M5AQ4TWY47398"
+   "id": "01M81BNJX5JX5M5AQ4TWY47398",
+   "slug": "drown-the-clown",
+   "title": "Drown the Clown",
+   "collection": "voorstellingen",
+   "url": ""
   },
   "evenement": {
    "id": "01M8264929295RQ8P56PJ38WR5",
@@ -14159,7 +14194,11 @@
   "optie": 0,
   "start": "2026-06-27T12:00:00.000Z",
   "voorstelling": {
-   "id": "01M81BNJX5JX5M5AQ4TWY47398"
+   "id": "01M81BNJX5JX5M5AQ4TWY47398",
+   "slug": "drown-the-clown",
+   "title": "Drown the Clown",
+   "collection": "voorstellingen",
+   "url": ""
   },
   "evenement": {
    "id": "01M82648WNNP5G9V82JHB730WV",
@@ -14355,7 +14394,11 @@
   "optie": 0,
   "start": "2026-08-26T12:00:00.000Z",
   "voorstelling": {
-   "id": "01M81BNJX5JX5M5AQ4TWY47398"
+   "id": "01M81BNJX5JX5M5AQ4TWY47398",
+   "slug": "drown-the-clown",
+   "title": "Drown the Clown",
+   "collection": "voorstellingen",
+   "url": ""
   },
   "evenement": {
    "id": "01M826490AMESX3G93KFQK1HQV"
@@ -14424,7 +14467,11 @@
   "start": "2026-08-28T12:00:00.000Z",
   "einde": "2026-08-30T12:00:00.000Z",
   "voorstelling": {
-   "id": "01M81BNJX5JX5M5AQ4TWY47398"
+   "id": "01M81BNJX5JX5M5AQ4TWY47398",
+   "slug": "drown-the-clown",
+   "title": "Drown the Clown",
+   "collection": "voorstellingen",
+   "url": ""
   },
   "evenement": {
    "id": "01M82648ZWVZE842GA2Y7QYBPT",
@@ -14566,11 +14613,7 @@
    "id": "01M81BNMN3EX2ZE0YGMAXDNACD"
   },
   "evenement": {
-   "id": "01M82648YV4W35F2DVBMNNCYQ8",
-   "slug": "festival-bockesprongen-boxtel",
-   "title": "Festival Bockesprongen",
-   "collection": "evenementen",
-   "url": ""
+   "id": "01M82648YV4W35F2DVBMNNCYQ8"
   },
   "id": "01M8264Q1FWBNTFVHY7A0KA0QR",
   "slug": "2026-09-20-la-fuente-del-amor-festival-bockesprongen",
@@ -14596,7 +14639,11 @@
   "optie": 0,
   "start": "2026-10-30T12:00:00.000Z",
   "voorstelling": {
-   "id": "01M81BNJX5JX5M5AQ4TWY47398"
+   "id": "01M81BNJX5JX5M5AQ4TWY47398",
+   "slug": "drown-the-clown",
+   "title": "Drown the Clown",
+   "collection": "voorstellingen",
+   "url": ""
   },
   "evenement": {
    "id": "01M82648YD7WG6E8JAZR7NB5GW",
@@ -14759,7 +14806,11 @@
   "optie": 1,
   "start": "2027-06-26T12:00:00.000Z",
   "voorstelling": {
-   "id": "01M81BNJX5JX5M5AQ4TWY47398"
+   "id": "01M81BNJX5JX5M5AQ4TWY47398",
+   "slug": "drown-the-clown",
+   "title": "Drown the Clown",
+   "collection": "voorstellingen",
+   "url": ""
   },
   "evenement": {
    "id": "01M82648WNNP5G9V82JHB730WV",
@@ -14920,7 +14971,11 @@
   "optie": 0,
   "start": "2026-12-13T12:00:00.000Z",
   "voorstelling": {
-   "id": "01M81BNJX5JX5M5AQ4TWY47398"
+   "id": "01M81BNJX5JX5M5AQ4TWY47398",
+   "slug": "drown-the-clown",
+   "title": "Drown the Clown",
+   "collection": "voorstellingen",
+   "url": ""
   },
   "evenement": {
    "id": "01M81GB1ZB5JCGJJG09W21XSGQ"

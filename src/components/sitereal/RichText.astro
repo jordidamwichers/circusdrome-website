@@ -19,7 +19,9 @@ import C_Voorstellingenwand from "../Voorstellingenwand.astro";
 const { html = '' } = Astro.props;
 const COMPONENTS: Record<string, (props: any) => any> = { "cmp-showdetail": C_ShowDetail, "cmp-gigrow": C_GigRow, "cmp-bookingform": C_BookingForm, "cmp-newslettersignup": C_NewsletterSignup, "cmp-pagedetail": C_PageDetail, "cmp-sociallinks": C_SocialLinks, "cmp-rentalcard": C_RentalCard, "cmp-wandkaart": C_Voorstellingskaart, "cmp-lichtbord": C_LichtBord, "cmp-afsluiter": C_Afsluiter, "cmp-voorstellingenwand": C_Voorstellingenwand };
 const CONSENT = null;
-const images = import.meta.glob('../../../public/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}', { eager: true, import: 'default' }) as Record<string, ImageMetadata>;
+const images = import.meta.glob(['../../../public/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}', '../../assets/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}'], { eager: true, import: 'default' }) as Record<string, ImageMetadata>;
+/* the built address of a picture of the site's own the service does not resize */
+const addresses = import.meta.glob('../../assets/**/*.{svg,gif,SVG,GIF}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 
 const SCAN_HEAD = /<(\/?)([a-zA-Z][^\t\n\f\r \/>]*)/y;
 const SCAN_GAP = /[\t\n\f\r \/]*/y;
@@ -120,6 +122,18 @@ const SCRUB_URL = new Set(['href', 'src', 'poster', 'action', 'xlink:href', 'bac
 /** What an SVG animation sets an attribute to, an href among them. */
 const SCRUB_ANIMATE = new Set(['values', 'to', 'from', 'by']);
 const scrubEsc = (v = '') => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+/** A tag's attributes, and its tail, written again once one was taken out or
+    changed, each read as it was read before. What was taken out may have been
+    all that kept two apart: after a value with no quotes the next name would
+    join it, its opening quote read as a character and its words as attributes.
+    So every one comes after a space, the slash of a '/>' too where it would
+    join a value, and a name that starts with '=' goes: it would give the name
+    before it a value. */
+const scrubAttrs = (attrs = [{ gap: '', whole: '', key: '', quote: '' }], tail = '') => {
+  const kept = attrs.filter((a) => !a.key.startsWith('='));
+  const joins = tail.startsWith('/') && kept.length > 0 && !kept[kept.length - 1].quote;
+  return kept.map((a) => (/^[\t\n\f\r ]/.test(a.gap) ? '' : ' ') + a.gap + a.whole).join('') + (joins ? ' ' : '') + tail;
+};
 /** An address that runs, or is a page of its own: javascript:, vbscript:, and a data: one other than a picture. */
 const scrubBad = (v = '') => {
   const scheme = scanScheme(v);
@@ -165,7 +179,9 @@ function scrub(s = '') {
     let changed = false;
     for (const a of t.attrs) {
       let put = a.whole;
-      if (/^on/.test(a.key) || a.key === 'srcdoc' || a.key === 'formaction') put = '';
+      /* a name that starts with '=' is nobody's, and gives the name before it a
+         value once what stood between them is taken out */
+      if (/^(on|=)/.test(a.key) || a.key === 'srcdoc' || a.key === 'formaction') put = '';
       else if (a.key === 'style' && !a.bare && scrubStyleBad(scanDecode(a.value))) put = '';
       /* an embed is somebody else's page, so only an https one, as the editor
          lets it be written: "#" would load this page inside itself */
@@ -212,15 +228,28 @@ const RESIZED = new Set(['src', 'srcset', 'sizes', 'width', 'height', 'alt', 'da
 /* A picture under public/ that the image service can resize: resized, with
    its intrinsic size written so the page does not jump while it loads. Its
    class, style, id and the rest stay as they were: a cover's picture is
-   placed behind the text by its class (wp-block-cover__image-background). */
+   placed behind the text by its class (wp-block-cover__image-background).
+   One of the site's own under src/assets is resized the same way, and one
+   that is not (an SVG, a GIF, the original asked for) gets the address the
+   build gave it: its own /src/assets/… is nothing on the built site. */
 async function picture(tag: string): Promise<string> {
   const src = attr(tag, 'src');
   if (!src || !src.startsWith('/') || src.startsWith('//')) return tag;
   let path = src.replace(/^\/+/, '');
   try { path = decodeURIComponent(path); } catch {}
-  const meta = images['../../../public/' + path];
+  const own = path.startsWith('src/assets/');
+  const meta = images[own ? '../../' + path.slice(4) : '../../../public/' + path];
   const res = attr(tag, 'data-resolution');
-  if (!meta || res === 'original') return tag.replace(/\sdata-resolution="[^"]*"/, '');
+  if (!meta || res === 'original') {
+    const built = !own ? undefined : meta ? meta.src : addresses['../../' + path.slice(4)];
+    /* written from the attributes as they were read, never by a search in the
+       tag's text: " src=" and " data-resolution=" can be the words of an alt */
+    const t = scanTag(tag, 0);
+    if (!t || (!built && !t.attrs.some((a) => a.key === 'data-resolution'))) return tag;
+    const from = t.attrs.find((a) => a.key === 'src' && !a.bare);
+    const kept = t.attrs.filter((a) => a.key !== 'data-resolution').map((a) => (built && a === from ? { ...a, whole: `src="${esc(built)}"`, quote: '"' } : a));
+    return `<${t.written}${scrubAttrs(kept, t.tail)}>`;
+  }
   const shown = Number(attr(tag, 'width')) || undefined;
   const n = Number(res);
   const img = await getImage(n > 0 ? { src: meta, width: n } : { src: meta, widths: [480, 768, 1200, 1600, 2000] });
@@ -241,8 +270,9 @@ const gate = (s: string) => {
   for (const { at, end, tag } of tagsNamed(s, 'iframe')) {
     const src = tag.attrs.find((a) => a.key === 'src' && !a.bare);
     if (!src) continue;
-    const rest = tag.attrs.filter((a) => a !== src).map((a) => a.gap + a.whole).join('');
-    out += s.slice(last, at) + `<${tag.written} data-consent-src="${src.value.replace(/"/g, '&quot;')}" data-consent-frame="${CONSENT}"${rest}${tag.tail}>`;
+    /* every src: a second one is the address once the first is parked */
+    const rest = scrubAttrs(tag.attrs.filter((a) => a.key !== 'src'), tag.tail);
+    out += s.slice(last, at) + `<${tag.written} data-consent-src="${src.value.replace(/"/g, '&quot;')}" data-consent-frame="${CONSENT}"${rest}>`;
     last = end;
   }
   return out + s.slice(last);
@@ -260,13 +290,19 @@ async function prepare(s: string): Promise<string> {
 
 const parts: { html?: string; c?: (props: any) => any; props?: Record<string, unknown> }[] = [];
 const source = scrub(String(html ?? ''));
+/* a component's place is a tag of its own: one written in a title is that title's words */
+const SHUT = /\s*<\/sitereal-component>/iy;
 let at = 0;
-for (const m of source.matchAll(/<sitereal-component\b(?:[^>"']|"[^"]*"|'[^']*')*>\s*<\/sitereal-component>/gi)) {
-  parts.push({ html: await prepare(source.slice(at, m.index)) });
+for (const { at: from, end } of tagsNamed(source, 'sitereal-component')) {
+  SHUT.lastIndex = end;
+  const shut = SHUT.exec(source);
+  if (!shut) continue;
+  const place = source.slice(from, end);
+  parts.push({ html: await prepare(source.slice(at, from)) });
   let props: Record<string, unknown> = {};
-  try { props = JSON.parse(decode(attr(m[0], 'data-props') ?? '{}')); } catch {}
-  parts.push({ c: COMPONENTS[attr(m[0], 'data-component') ?? ''], props });
-  at = m.index + m[0].length;
+  try { props = JSON.parse(decode(attr(place, 'data-props') ?? '{}')); } catch {}
+  parts.push({ c: COMPONENTS[attr(place, 'data-component') ?? ''], props });
+  at = end + shut[0].length;
 }
 parts.push({ html: await prepare(source.slice(at)) });
 ---

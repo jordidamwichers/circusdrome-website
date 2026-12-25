@@ -50,6 +50,19 @@
   if (link) link.setAttribute('href', alt[pick.lang.toLowerCase()]);
   pick.hidden = false;
   panel.setAttribute('lang', pick.lang);
+  /* each block's ids carry its language (suggestTree); the panel's name and
+     description point at the primary's, so they follow the block shown */
+  const own = (t) => {
+    const at = document.getElementById(t);
+    const from = at && at.closest('[data-lang-part="suggest"][lang]');
+    if (!from || from === pick || !t.endsWith('-' + from.lang)) return t;
+    const next = t.slice(0, t.length - from.lang.length) + pick.lang;
+    return document.getElementById(next) ? next : t;
+  };
+  for (const k of ['aria-labelledby', 'aria-describedby']) {
+    const v = panel.getAttribute(k);
+    if (v) panel.setAttribute(k, v.split(' ').filter(Boolean).map(own).join(' '));
+  }
   try { if (store) store.setItem(key, '1'); } catch {}
   try { panel.showPopover(); } catch {}
 })();

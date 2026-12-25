@@ -159,13 +159,147 @@
     return out;
   }
 
+  /* A formula is held to a grammar and never run as code: numbers, the
+     form's own field names, + - * / % ( ) , and the point of a number,
+     comparisons, && || !, ? : and Math.<name>. It is read token by token
+     and worked out by a tree of small functions, never compiled, so a
+     formula that came from anywhere, a row bound into data-form-calc
+     included, can only ever be arithmetic. Anything else and the output
+     keeps what it shows. */
+  var OPS3 = ['===', '!=='];
+  var OPS2 = ['<=', '>=', '==', '!=', '&&', '||'];
+  var OPS1 = '+-*/%(),?:<>!';
+  var BIN = { '||': 1, '&&': 2, '==': 3, '!=': 3, '===': 3, '!==': 3, '<': 4, '>': 4, '<=': 4, '>=': 4, '+': 5, '-': 5, '*': 6, '/': 6, '%': 6 };
+  var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+  function wordChar(c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c === '_' || c === '$'; }
+  function digit(c) { return c >= '0' && c <= '9'; }
+
+  function tokens(expr, names) {
+    var out = [];
+    var sorted = names.slice().sort(function (a, b) { return b.length - a.length; });
+    var i = 0;
+    while (i < expr.length) {
+      var c = expr.charAt(i);
+      if (expr.charCodeAt(i) <= 32) { i++; continue; }
+      /* a field's name, the longest first, as a whole word */
+      var name = null;
+      if (!(i > 0 && (wordChar(expr.charAt(i - 1)) || expr.charAt(i - 1) === '.'))) {
+        for (var k = 0; k < sorted.length; k++) {
+          var n = sorted[k];
+          if (n && expr.substr(i, n.length) === n && !wordChar(expr.charAt(i + n.length))) { name = n; break; }
+        }
+      }
+      if (name !== null) { out.push({ t: 'name', v: name }); i += name.length; continue; }
+      if (digit(c) || (c === '.' && digit(expr.charAt(i + 1)))) {
+        var j = i;
+        while (digit(expr.charAt(j))) j++;
+        if (expr.charAt(j) === '.') { j++; while (digit(expr.charAt(j))) j++; }
+        if (wordChar(expr.charAt(j)) || expr.charAt(j) === '.') return null;
+        out.push({ t: 'num', v: parseFloat(expr.slice(i, j)) });
+        i = j;
+        continue;
+      }
+      if (expr.substr(i, 5) === 'Math.') {
+        var e = i + 5;
+        while (wordChar(expr.charAt(e))) e++;
+        var key = expr.slice(i + 5, e);
+        if (!key || !has(Math, key) || (typeof Math[key] !== 'function' && typeof Math[key] !== 'number')) return null;
+        out.push({ t: 'math', v: Math[key] });
+        i = e;
+        continue;
+      }
+      var three = expr.substr(i, 3);
+      var two = expr.substr(i, 2);
+      if (OPS3.indexOf(three) >= 0) { out.push({ t: 'op', v: three }); i += 3; continue; }
+      if (OPS2.indexOf(two) >= 0) { out.push({ t: 'op', v: two }); i += 2; continue; }
+      if (OPS1.indexOf(c) >= 0) { out.push({ t: 'op', v: c }); i++; continue; }
+      return null;
+    }
+    return out;
+  }
+
+  function both(op, a, b) {
+    switch (op) {
+      case '+': return function (f) { return a(f) + b(f); };
+      case '-': return function (f) { return a(f) - b(f); };
+      case '*': return function (f) { return a(f) * b(f); };
+      case '/': return function (f) { return a(f) / b(f); };
+      case '%': return function (f) { return a(f) % b(f); };
+      case '<': return function (f) { return a(f) < b(f); };
+      case '>': return function (f) { return a(f) > b(f); };
+      case '<=': return function (f) { return a(f) <= b(f); };
+      case '>=': return function (f) { return a(f) >= b(f); };
+      case '==': case '===': return function (f) { return a(f) === b(f); };
+      case '!=': case '!==': return function (f) { return a(f) !== b(f); };
+      case '&&': return function (f) { return a(f) && b(f); };
+      default: return function (f) { return a(f) || b(f); };
+    }
+  }
+
+  function parse(toks) {
+    var p = 0;
+    var isOp = function (v) { var t = toks[p]; return !!t && t.t === 'op' && t.v === v; };
+    var take = function (v) { if (isOp(v)) { p++; return true; } return false; };
+    function primary() {
+      var t = toks[p++];
+      if (!t) throw new Error('formula');
+      if (t.t === 'num') return function () { return t.v; };
+      if (t.t === 'name') return function (f) { return (has(f, t.v) && f[t.v]) || 0; };
+      if (t.t === 'math') {
+        if (typeof t.v !== 'function') return function () { return t.v; };
+        if (!take('(')) throw new Error('formula');
+        var args = [];
+        if (!take(')')) {
+          do { args.push(choice()); } while (take(','));
+          if (!take(')')) throw new Error('formula');
+        }
+        return function (f) { return t.v.apply(Math, args.map(function (x) { return x(f); })); };
+      }
+      if (t.t === 'op' && t.v === '(') {
+        var inner = choice();
+        if (!take(')')) throw new Error('formula');
+        return inner;
+      }
+      throw new Error('formula');
+    }
+    function unary() {
+      var t = toks[p];
+      if (t && t.t === 'op' && (t.v === '-' || t.v === '+' || t.v === '!')) {
+        p++;
+        var a = unary();
+        if (t.v === '-') return function (f) { return -a(f); };
+        if (t.v === '+') return function (f) { return +a(f); };
+        return function (f) { return !a(f); };
+      }
+      return primary();
+    }
+    function binary(min) {
+      var left = unary();
+      for (;;) {
+        var t = toks[p];
+        if (!t || t.t !== 'op' || !has(BIN, t.v) || BIN[t.v] < min) return left;
+        p++;
+        left = both(t.v, left, binary(BIN[t.v] + 1));
+      }
+    }
+    function choice() {
+      var test = binary(1);
+      if (!take('?')) return test;
+      var yes = choice();
+      if (!take(':')) throw new Error('formula');
+      var no = choice();
+      return function (f) { return test(f) ? yes(f) : no(f); };
+    }
+    var whole = choice();
+    if (p !== toks.length) throw new Error('formula');
+    return whole;
+  }
+
   function compile(expr, names) {
-    var body = expr;
-    names.slice().sort(function (a, b) { return b.length - a.length; }).forEach(function (name) {
-      var safe = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      body = body.replace(new RegExp('(^|[^\\w.$])' + safe + '(?![\\w$])', 'g'), '$1(f[' + JSON.stringify(name) + ']||0)');
-    });
-    try { return new Function('f', 'Math', 'return (' + body + ');'); } catch (e) { return null; }
+    try {
+      var toks = tokens(String(expr == null ? '' : expr), names);
+      return toks && toks.length ? parse(toks) : null;
+    } catch (e) { return null; }
   }
 
   function formatNumber(n, format) {

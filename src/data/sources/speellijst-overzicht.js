@@ -7,6 +7,14 @@
    Fetched while the site is built, once per build however many pages ask.
    The rows are as of that build; a source that cannot be reached fails it. */
 
+const RUNS = new RegExp('^[\0-\x20]*' + [...'javascript:'].join('[\t\n\r]*'), 'i');
+/** A value a browser would run as a link (javascript:…), made one it does not:
+    an invisible character before it, which an address cannot begin with. */
+const noScript = (v) => (typeof v === 'string' ? (RUNS.test(v) ? String.fromCharCode(0x2060) + v : v)
+  : Array.isArray(v) ? v.map(noScript)
+  : v && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, noScript(x)]))
+  : v);
+
 /* Your code, as typed under Content → Sources: whatever it returns is the rows. */
 async function ask() {
   /* Boekingen gekoppeld aan evenementen (plaats, land, website) en voorstellingen (adres per taal), gesplitst in komend en een archief per jaar. Datums en landnamen in elke taal van de site.
@@ -176,5 +184,5 @@ let asked = 0;
 export function speellijstOverzicht() {
   if (DEV && rows && Date.now() - asked > 2000) rows = undefined;
   if (!rows) asked = Date.now();
-  return (rows ??= load().catch(named));
+  return (rows ??= load().then(noScript).catch(named));
 }
